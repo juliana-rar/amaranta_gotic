@@ -84,31 +84,16 @@
             </div>
 
             <div class="adm-nav__group">
-                <span class="adm-nav__label">Contenido</span>
-                <a href="/admin/contenido" class="adm-nav__item" data-active="{{ request()->routeIs('admin.content*') ? 'true' : 'false' }}" title="Contenido web">
-                    <span class="adm-nav__icon"><x-admin.icon name="file-text" :size="19" /></span>
-                    <span class="adm-nav__text">Contenido web</span>
-                </a>
-                <a href="/admin/textos" class="adm-nav__item" data-active="{{ request()->routeIs('admin.texts*') ? 'true' : 'false' }}" title="Textos de la web">
-                    <span class="adm-nav__icon"><x-admin.icon name="type" :size="19" /></span>
-                    <span class="adm-nav__text">Textos de la web</span>
-                </a>
-            </div>
-
-            <div class="adm-nav__group adm-nav__group--system">
                 <span class="adm-nav__label">Sistema</span>
-                <a href="/admin/horarios" class="adm-nav__item" data-active="{{ request()->routeIs('admin.hours*') ? 'true' : 'false' }}" title="Horarios">
-                    <span class="adm-nav__icon"><x-admin.icon name="clock" :size="19" /></span>
-                    <span class="adm-nav__text">Horarios</span>
-                </a>
-                <a href="/admin/perfil" class="adm-nav__item" data-active="{{ request()->routeIs('admin.profile*') ? 'true' : 'false' }}" title="Mi perfil">
-                    <span class="adm-nav__icon"><x-admin.icon name="user" :size="19" /></span>
-                    <span class="adm-nav__text">Mi perfil</span>
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="{{ request()->routeIs('admin.settings', 'admin.hours*', 'admin.profile*', 'admin.content*', 'admin.texts*') ? 'true' : 'false' }}" title="Configuración">
+                    <span class="adm-nav__icon"><x-admin.icon name="settings" :size="19" /></span>
+                    <span class="adm-nav__text">Configuración</span>
                 </a>
             </div>
         </nav>
 
         <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <span class="adm-sidebar__utility-label">Preferencias y cuenta</span>
             <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
                     aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
                 <span class="adm-nav__icon">
@@ -143,19 +128,15 @@
                 </div>
             </div>
 
-            <a href="/" target="_blank" rel="noopener" class="adm-nav__item" title="Ver la web">
-                <span class="adm-nav__icon"><x-admin.icon name="external" :size="18" /></span><span class="adm-nav__text">Ver la web</span>
-            </a>
-
             <div class="adm-pop" data-pop>
                 <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
                     <span class="adm-nav__icon"><span class="adm-avatar">{{ $adminInitials }}</span></span>
-                    <span class="adm-nav__text">{{ $adminUser->name }}</span><x-admin.icon name="chevron-down" :size="15" />
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>{{ $adminUser->name }}</strong><small>Administración</small></span><x-admin.icon name="chevron-down" :size="15" />
                 </button>
                 <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
                     <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">{{ $adminInitials }}</span><div><strong>{{ $adminUser->name }}</strong><small>{{ $adminUser->email }}</small></div></div>
                     <a href="/admin/perfil" class="adm-menu-item"><x-admin.icon name="user" :size="17" /><span>Mi perfil</span></a>
-                    <a href="/admin/contenido" class="adm-menu-item"><x-admin.icon name="settings" :size="17" /><span>Configuración del sitio</span></a>
+                    <a href="/admin/configuracion" class="adm-menu-item"><x-admin.icon name="settings" :size="17" /><span>Configuración</span></a>
                     <form method="POST" action="/logout" class="adm-menu-form">@csrf<button type="submit" class="adm-menu-item adm-menu-item--danger"><x-admin.icon name="logout" :size="17" /><span>Cerrar sesión</span></button></form>
                 </div>
             </div>

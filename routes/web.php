@@ -58,6 +58,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::delete('/calendario/reservas/{reservation}', [AdminReservationController::class, 'destroy'])->name('admin.calendar.reservations.destroy');
     Route::get('/clientes', [ClientController::class, 'index'])->name('admin.clients');
 
+    Route::view('/configuracion', 'admin.settings')->name('admin.settings');
+
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('admin.profile');
     Route::post('/perfil', [ProfileController::class, 'update'])->name('admin.profile.update');
 

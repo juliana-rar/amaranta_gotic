@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>frame-debug</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;display:block}</style>
+</head><body>
+<pre id="out">loading</pre>
+<div id="frames"></div>
+<script>
+const widths = [375, 768, 1024, 1440];
+const results = [];
+function measure(width) {
+  return new Promise((resolve) => {
+    const iframe = document.createElement('iframe');
+    iframe.width = width;
+    iframe.height = 900;
+    iframe.src = '/';
+    iframe.onload = () => {
+      setTimeout(() => {
+        try {
+          const d = iframe.contentDocument;
+          const w = iframe.contentWindow;
+          const pick = (el) => {
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            const s = w.getComputedStyle(el);
+            return {l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height), display: s.display, pos: s.position, z: s.zIndex, overflow: s.overflow};
+          };
+          const frame = d.querySelector('.victorian-frame');
+          const outline = d.querySelector('.victorian-frame__outline');
+          const railR = d.querySelector('.victorian-frame__rail--right');
+          const railT = d.querySelector('.victorian-frame__rail--top');
+          const header = d.querySelector('.site-header');
+          const htmlCS = w.getComputedStyle(d.documentElement);
+          results.push({
+            width,
+            innerW: w.innerWidth,
+            innerH: w.innerHeight,
+            scrollW: d.documentElement.scrollWidth,
+            edge: htmlCS.getPropertyValue('--vf-edge'),
+            band: htmlCS.getPropertyValue('--vf-band'),
+            frame: pick(frame),
+            outline: pick(outline),
+            railR: pick(railR),
+            railT: pick(railT),
+            header: pick(header),
+            scrollbar: w.innerWidth - d.documentElement.clientWidth,
+            bodyBg: w.getComputedStyle(d.body).backgroundColor,
+          });
+        } catch (err) { results.push({width, error: String(err)}); }
+        iframe.remove();
+        resolve();
+      }, 400);
+    };
+    document.getElementById('frames').appendChild(iframe);
+  });
+}
+(async () => {
+  for (const w of widths) await measure(w);
+  document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+  document.title = 'done';
+})();
+</script>
+</body></html>

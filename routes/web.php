@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\CalendarController;
+use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DishController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\HourController;
+use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\ReservationController as AdminReservationController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TextController;
 use App\Http\Controllers\AuthController;
@@ -37,10 +42,26 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::get('/calendar', fn () => redirect()->route('admin.calendar'))
+    ->middleware('auth')
+    ->name('calendar.alias');
+
 Route::middleware('auth')->prefix('admin')->group(function () {
-    Route::get('/', [DishController::class, 'index'])->name('admin.dishes');
+    Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/platos', [DishController::class, 'index'])->name('admin.dishes');
     Route::post('/platos', [DishController::class, 'store'])->name('admin.dishes.store');
     Route::delete('/platos/{dish}', [DishController::class, 'destroy'])->name('admin.dishes.destroy');
+
+    Route::get('/reservas', [AdminReservationController::class, 'index'])->name('admin.reservations');
+    Route::patch('/reservas/{reservation}', [AdminReservationController::class, 'update'])->name('admin.reservations.update');
+    Route::patch('/reservas/{reservation}/estado', [AdminReservationController::class, 'updateStatus'])->name('admin.reservations.status');
+    Route::delete('/reservas/{reservation}', [AdminReservationController::class, 'destroy'])->name('admin.reservations.destroy');
+
+    Route::get('/calendario', [CalendarController::class, 'index'])->name('admin.calendar');
+    Route::get('/clientes', [ClientController::class, 'index'])->name('admin.clients');
+
+    Route::get('/perfil', [ProfileController::class, 'edit'])->name('admin.profile');
+    Route::post('/perfil', [ProfileController::class, 'update'])->name('admin.profile.update');
 
     Route::get('/galeria', [GalleryController::class, 'index'])->name('admin.gallery');
     Route::post('/galeria', [GalleryController::class, 'store'])->name('admin.gallery.store');

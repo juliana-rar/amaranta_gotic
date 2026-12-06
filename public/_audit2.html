@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>audit2</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;display:block}</style>
+</head><body>
+<pre id="out">loading</pre>
+<div id="frames"></div>
+<script>
+const pages = ['/', '/menu', '/contacto', '/grupos', '/ubicacion', '/reservar'];
+const widths = [500, 768, 1024, 1280, 1440, 1920];
+const results = [];
+function hasDirectText(el) {
+  for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim().length > 1) return true;
+  return false;
+}
+function measure(path, width) {
+  return new Promise((resolve) => {
+    const iframe = document.createElement('iframe');
+    iframe.width = width; iframe.height = 900; iframe.src = path;
+    iframe.onload = () => setTimeout(() => {
+      const row = { path, width };
+      try {
+        const d = iframe.contentDocument, w = iframe.contentWindow;
+        const cs = w.getComputedStyle(d.documentElement);
+        const edge = parseFloat(cs.getPropertyValue('--vf-edge')) || 0;
+        const band = parseFloat(cs.getPropertyValue('--vf-band')) || 0;
+        const bandEnd = edge + band;
+        const W = d.documentElement.clientWidth;
+        const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); if (!r.width || !r.height) return null; const s = w.getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return null; return { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
+        const hits = [];
+        d.querySelectorAll('main *, .site-footer *').forEach((el) => {
+          if (!hasDirectText(el)) return;
+          const r = rect(el); if (!r) return;
+          if (r.l < bandEnd - 1 || r.r > W - bandEnd + 1) {
+            hits.push({ tag: el.tagName.toLowerCase(), cls: (typeof el.className === 'string' ? el.className : '').split(' ')[0], l: r.l, r: r.r, t: r.t, b: r.b, text: el.textContent.trim().slice(0, 30) });
+          }
+        });
+        row.bandHits = hits.slice(0, 10);
+        row.header = rect(d.querySelector('.site-header'));
+        row.brand = rect(d.querySelector('.site-header__brand'));
+        row.toTop = rect(d.querySelector('.to-top'));
+        const br = [...d.querySelectorAll('.victorian-frame__corner--br, .victorian-frame__cap--br')].map(rect).filter(Boolean)[0];
+        row.brCorner = br;
+        row.toTopHits = row.toTop && br ? (row.toTop.l < br.r && row.toTop.r > br.l && row.toTop.t < br.b && row.toTop.b > br.t) : false;
+        row.crest = rect(d.querySelector('.victorian-frame__crest'));
+        row.gems = [...d.querySelectorAll('.victorian-frame__gem')].map((el) => ({ name: el.className, ...rect(el) }));
+        row.z = w.getComputedStyle(d.querySelector('.victorian-frame')).zIndex;
+      } catch (err) { row.error = String(err); }
+      results.push(row); iframe.remove(); resolve();
+    }, 400);
+    document.getElementById('frames').appendChild(iframe);
+  });
+}
+(async () => {
+  for (const width of widths) for (const path of pages) await measure(path, width);
+  document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+  document.title = 'done';
+})();
+</script>
+</body></html>

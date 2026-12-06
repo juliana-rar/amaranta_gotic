@@ -1,62 +1,135 @@
 @extends('layouts.admin')
 
+@section('title', 'Contenido web · Amaranta Gótico')
+@section('crumb', 'Contenido web')
+
 @section('content')
 @php
     $sections = [
         'Portada' => [
-            'hero_eyebrow' => ['Etiqueta', 'text'],
-            'hero_title' => ['Título', 'text'],
-            'hero_subtitle' => ['Texto', 'textarea'],
+            'description' => 'El mensaje principal que recibe cada visitante al entrar.',
+            'icon' => 'home',
+            'fields' => [
+                'hero_eyebrow' => ['Etiqueta superior', 'text'],
+                'hero_title' => ['Título principal', 'text'],
+                'hero_subtitle' => ['Subtítulo', 'textarea'],
+            ],
         ],
         'Cifras' => [
-            'stat1_number' => ['Cifra 1', 'text'], 'stat1_label' => ['Etiqueta 1', 'text'],
-            'stat2_number' => ['Cifra 2', 'text'], 'stat2_label' => ['Etiqueta 2', 'text'],
-            'stat3_number' => ['Cifra 3', 'text'], 'stat3_label' => ['Etiqueta 3', 'text'],
-            'stat4_number' => ['Cifra 4', 'text'], 'stat4_label' => ['Etiqueta 4', 'text'],
+            'description' => 'Los datos destacados que resumen la experiencia del local.',
+            'icon' => 'chart',
+            'fields' => [
+                'stat1_number' => ['Cifra 1', 'text'], 'stat1_label' => ['Etiqueta 1', 'text'],
+                'stat2_number' => ['Cifra 2', 'text'], 'stat2_label' => ['Etiqueta 2', 'text'],
+                'stat3_number' => ['Cifra 3', 'text'], 'stat3_label' => ['Etiqueta 3', 'text'],
+                'stat4_number' => ['Cifra 4', 'text'], 'stat4_label' => ['Etiqueta 4', 'text'],
+            ],
         ],
         'Valores' => [
-            'feature1_icon' => ['Icono 1', 'text'], 'feature1_title' => ['Título 1', 'text'], 'feature1_description' => ['Texto 1', 'textarea'],
-            'feature2_icon' => ['Icono 2', 'text'], 'feature2_title' => ['Título 2', 'text'], 'feature2_description' => ['Texto 2', 'textarea'],
-            'feature3_icon' => ['Icono 3', 'text'], 'feature3_title' => ['Título 3', 'text'], 'feature3_description' => ['Texto 3', 'textarea'],
+            'description' => 'Aquello que hace diferente a Amaranta Gótico.',
+            'icon' => 'sparkles',
+            'fields' => [
+                'feature1_icon' => ['Icono 1', 'text'], 'feature1_title' => ['Título 1', 'text'], 'feature1_description' => ['Texto 1', 'textarea'],
+                'feature2_icon' => ['Icono 2', 'text'], 'feature2_title' => ['Título 2', 'text'], 'feature2_description' => ['Texto 2', 'textarea'],
+                'feature3_icon' => ['Icono 3', 'text'], 'feature3_title' => ['Título 3', 'text'], 'feature3_description' => ['Texto 3', 'textarea'],
+            ],
         ],
         'Categorías de la carta' => [
-            'category1_image' => ['Imagen 1', 'text'], 'category1_title' => ['Título 1', 'text'], 'category1_description' => ['Texto 1', 'textarea'],
-            'category2_image' => ['Imagen 2', 'text'], 'category2_title' => ['Título 2', 'text'], 'category2_description' => ['Texto 2', 'textarea'],
-            'category3_image' => ['Imagen 3', 'text'], 'category3_title' => ['Título 3', 'text'], 'category3_description' => ['Texto 3', 'textarea'],
-            'category4_image' => ['Imagen 4', 'text'], 'category4_title' => ['Título 4', 'text'], 'category4_description' => ['Texto 4', 'textarea'],
+            'description' => 'Las imágenes y títulos que organizan la carta en la portada.',
+            'icon' => 'grid',
+            'fields' => [
+                'category1_image' => ['Imagen 1', 'text'], 'category1_title' => ['Título 1', 'text'], 'category1_description' => ['Texto 1', 'textarea'],
+                'category2_image' => ['Imagen 2', 'text'], 'category2_title' => ['Título 2', 'text'], 'category2_description' => ['Texto 2', 'textarea'],
+                'category3_image' => ['Imagen 3', 'text'], 'category3_title' => ['Título 3', 'text'], 'category3_description' => ['Texto 3', 'textarea'],
+                'category4_image' => ['Imagen 4', 'text'], 'category4_title' => ['Título 4', 'text'], 'category4_description' => ['Texto 4', 'textarea'],
+            ],
         ],
         'Historia' => [
-            'story_eyebrow' => ['Etiqueta', 'text'], 'story_title' => ['Título', 'text'],
-            'story_paragraph1' => ['Párrafo 1', 'textarea'], 'story_paragraph2' => ['Párrafo 2', 'textarea'],
-            'story_quote' => ['Cita', 'text'], 'story_quote_author' => ['Autor de la cita', 'text'],
+            'description' => 'El relato del barrio, la brasa y la firma del restaurante.',
+            'icon' => 'book-open',
+            'fields' => [
+                'story_eyebrow' => ['Etiqueta', 'text'], 'story_title' => ['Título', 'text'],
+                'story_paragraph1' => ['Párrafo 1', 'textarea'], 'story_paragraph2' => ['Párrafo 2', 'textarea'],
+                'story_quote' => ['Cita', 'text'], 'story_quote_author' => ['Autor de la cita', 'text'],
+            ],
         ],
         'Contacto' => [
-            'location_address' => ['Dirección', 'textarea'],
-            'contact_phone' => ['Teléfono', 'text'], 'contact_email' => ['Email', 'text'], 'contact_instagram' => ['Instagram', 'text'],
+            'description' => 'Dirección y canales de contacto visibles en toda la web.',
+            'icon' => 'mail',
+            'fields' => [
+                'location_address' => ['Dirección', 'textarea'],
+                'contact_phone' => ['Teléfono', 'text'], 'contact_email' => ['Email', 'text'], 'contact_instagram' => ['Instagram', 'text'],
+            ],
         ],
     ];
 @endphp
 
-<div>
-    <h1>{{ t('admin.nav.contenido') }}</h1>
-    <p>Textos y datos de la portada; las rutas de imagen pueden empezar por <code>/</code>. Los horarios se editan en su propio apartado.</p>
+<x-admin.page-head
+    eyebrow="Contenido"
+    title="Contenido web"
+    subtitle="Edita los textos e imágenes que dan forma a la portada y a la información del local."
+>
+    <x-slot:actions>
+        <a href="/" target="_blank" rel="noopener" class="adm-btn" data-variant="secondary">
+            <x-admin.icon name="external" :size="16" />
+            Ver portada
+        </a>
+    </x-slot:actions>
+</x-admin.page-head>
+
+<div class="adm-content-layout">
+    <aside class="adm-content-nav" aria-label="Secciones de contenido">
+        <span class="adm-content-nav__label">Secciones</span>
+        @foreach($sections as $title => $section)
+            <a href="#seccion-{{ $loop->index }}" data-content-nav>
+                <x-admin.icon :name="$section['icon']" :size="16" />
+                {{ $title }}
+            </a>
+        @endforeach
+    </aside>
+
+    <form method="POST" action="/admin/contenido" class="adm-form" data-content-form>
+        @csrf
+
+        @foreach($sections as $title => $section)
+            <section class="adm-card adm-content-section" id="seccion-{{ $loop->index }}" data-content-section>
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon">
+                        <x-admin.icon :name="$section['icon']" :size="19" />
+                    </div>
+                    <div>
+                        <h2 class="adm-card__title">{{ $title }}</h2>
+                        <p class="adm-card__subtitle">{{ $section['description'] }}</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                        @foreach($section['fields'] as $field => $definition)
+                            <x-admin.field
+                                :name="$field"
+                                :label="$definition[0]"
+                                :type="$definition[1]"
+                                :value="$content->{$field}"
+                                :hint="str_ends_with($field, '_image') ? 'Ruta local (/images/…) o URL completa de la imagen.' : null"
+                            />
+                            @if(str_ends_with($field, '_image') && filled($content->{$field}))
+                                <div class="adm-field-preview">
+                                    <img src="{{ $content->{$field} }}" alt="Vista previa de {{ $definition[0] }}">
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endforeach
+
+        <div class="adm-form-actions adm-form-actions--sticky">
+            <button type="submit" class="adm-btn" data-variant="primary">
+                <x-admin.icon name="save" :size="16" />
+                Guardar contenido
+            </button>
+            <span class="adm-form-actions__hint">Los cambios se publican al guardar.</span>
+        </div>
+    </form>
 </div>
-
-@if(session('saved'))<div class="notice">{{ session('saved') }}</div>@endif
-
-<form method="POST" action="/admin/contenido" data-card>
-    @csrf
-    @foreach($sections as $title => $fields)
-        <fieldset>
-            <legend>{{ $title }}</legend>
-            <div data-field-grid>
-                @foreach($fields as $field => $definition)
-                    <x-field :name="$field" :label="$definition[0]" :type="$definition[1]" :value="$content->{$field}" />
-                @endforeach
-            </div>
-        </fieldset>
-    @endforeach
-
-    <div data-nav><button type="submit" class="btn">Guardar contenido</button></div>
-</form>
 @endsection

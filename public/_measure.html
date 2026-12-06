@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>measure</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;display:block}</style>
+</head><body>
+<pre id="out">loading</pre>
+<div id="frames"></div>
+<script>
+const widths = [375, 768, 960, 1024, 1280, 1366, 1440, 1920];
+const results = [];
+function measure(width, path) {
+  return new Promise((resolve) => {
+    const iframe = document.createElement('iframe');
+    iframe.width = width;
+    iframe.height = 900;
+    iframe.src = path;
+    iframe.onload = () => {
+      setTimeout(() => {
+        try {
+          const d = iframe.contentDocument;
+          const w = iframe.contentWindow;
+          const cs = w.getComputedStyle(d.documentElement);
+          const edge = parseFloat(cs.getPropertyValue('--vf-edge')) || 0;
+          const band = parseFloat(cs.getPropertyValue('--vf-band')) || 0;
+          const bandEnd = edge + band;
+          const rect = (el) => el ? el.getBoundingClientRect() : null;
+          const pick = (r) => r ? {l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height)} : null;
+          const header = d.querySelector('.site-header');
+          const inner = d.querySelector('.site-header__inner');
+          const brand = d.querySelector('.site-header__brand');
+          const nav = d.querySelector('.site-nav');
+          const burger = d.querySelector('.site-header__burger');
+          const hero = d.querySelector('.hero, [data-page-hero], .menu-hero, [data-reserve] > .container');
+          const eyebrow = d.querySelector('.hero .eyebrow, .eyebrow, h1');
+          const footer = d.querySelector('.site-footer__bottom');
+          const frame = d.querySelector('.victorian-frame');
+          const frameStyle = frame ? w.getComputedStyle(frame) : null;
+          let intruders = [];
+          d.querySelectorAll('main *, .site-footer *').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) return;
+            const style = w.getComputedStyle(el);
+            if (style.visibility === 'hidden' || style.display === 'none') return;
+            if (!el.textContent || !el.textContent.trim()) return;
+            if (r.left < bandEnd - 0.5 && r.right > bandEnd) {
+              intruders.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
+            }
+          });
+          results.push({
+            width, path,
+            docScroll: d.documentElement.scrollWidth,
+            innerW: w.innerWidth,
+            edge: Math.round(edge * 10) / 10,
+            band: Math.round(band * 10) / 10,
+            bandEnd: Math.round(bandEnd * 10) / 10,
+            header: pick(rect(header)),
+            brand: pick(rect(brand)),
+            navDisplay: nav ? w.getComputedStyle(nav).display : null,
+            nav: pick(rect(nav)),
+            burgerDisplay: burger ? w.getComputedStyle(burger).display : null,
+            hero: pick(rect(hero)),
+            eyebrow: pick(rect(eyebrow)),
+            footer: pick(rect(footer)),
+            headerOverflow: inner ? inner.scrollWidth > inner.clientWidth : null,
+            navOverflow: nav ? nav.scrollWidth > nav.clientWidth : null,
+            frameZ: frameStyle ? frameStyle.zIndex : null,
+            intruders: [...new Set(intruders)].slice(0, 8),
+          });
+        } catch (err) {
+          results.push({width, path, error: String(err)});
+        }
+        iframe.remove();
+        resolve();
+      }, 400);
+    };
+    document.getElementById('frames').appendChild(iframe);
+  });
+}
+(async () => {
+  for (const w of widths) {
+    await measure(w, '/');
+    await measure(w, '/menu');
+  }
+  document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+  document.title = 'done';
+})();
+</script>
+</body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>audit</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;display:block}</style>
+</head><body>
+<pre id="out">loading</pre>
+<div id="frames"></div>
+<script>
+const pages = ['/', '/menu', '/contacto', '/grupos', '/ubicacion', '/reservar'];
+const widths = [500, 768, 1024, 1280, 1440, 1920];
+const results = [];
+
+function hasDirectText(el) {
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3 && n.textContent.trim().length > 1) return true;
+  }
+  return false;
+}
+
+function measure(path, width) {
+  return new Promise((resolve) => {
+    const iframe = document.createElement('iframe');
+    iframe.width = width;
+    iframe.height = 900;
+    iframe.src = path;
+    iframe.onload = () => {
+      setTimeout(() => {
+        const row = { path, width };
+        try {
+          const d = iframe.contentDocument;
+          const w = iframe.contentWindow;
+          const cs = w.getComputedStyle(d.documentElement);
+          const px = (v) => parseFloat(v) || 0;
+          const edge = px(cs.getPropertyValue('--vf-edge'));
+          const band = px(cs.getPropertyValue('--vf-band'));
+          const bandEnd = edge + band;
+          row.layoutW = d.documentElement.clientWidth;
+          row.scrollW = d.documentElement.scrollWidth;
+          row.hOverflow = d.documentElement.scrollWidth > d.documentElement.clientWidth;
+
+          const rect = (el) => {
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return null;
+            const s = w.getComputedStyle(el);
+            if (s.display === 'none' || s.visibility === 'hidden') return null;
+            return { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) };
+          };
+          const inter = (a, b) => {
+            if (!a || !b) return false;
+            return a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+          };
+
+          const header = d.querySelector('.site-header');
+          const brand = d.querySelector('.site-header__brand');
+          const nav = d.querySelector('.site-nav');
+          const burger = d.querySelector('.site-header__burger');
+          const navVisible = nav && w.getComputedStyle(nav).display !== 'none';
+
+          row.header = rect(header);
+          row.brand = rect(brand);
+          row.nav = navVisible ? rect(nav) : null;
+          row.burger = rect(burger);
+
+          const corners = [...d.querySelectorAll('.victorian-frame__corner, .victorian-frame__cap')]
+            .map((el) => ({ name: el.className.baseVal || el.className, ...rect(el) }))
+            .filter((c) => c.l !== undefined);
+          const crest = rect(d.querySelector('.victorian-frame__crest'));
+          const gems = [...d.querySelectorAll('.victorian-frame__gem')]
+            .map((el) => ({ name: el.className, ...rect(el) }))
+            .filter((g) => g.l !== undefined);
+          row.corners = corners.map((c) => `${c.name.replace('victorian-frame__', '')}:${c.l},${c.t},${c.w}x${c.h}`);
+          row.crest = crest;
+          row.gems = gems.length;
+
+          row.headerHits = [];
+          for (const c of corners) {
+            if (inter(row.brand, c)) row.headerHits.push('brand~' + c.name);
+            if (inter(row.nav, c)) row.headerHits.push('nav~' + c.name);
+            if (inter(row.header, c)) row.hitsHeaderBox = true;
+          }
+
+          // Text-bearing elements clashing with frame band / ornaments.
+          const textEls = [];
+          d.querySelectorAll('main *, .site-footer *').forEach((el) => {
+            if (!hasDirectText(el)) return;
+            const r = rect(el);
+            if (!r) return;
+            textEls.push({ el, r });
+          });
+          row.textBandHits = [];
+          row.ornamentHits = [];
+          for (const { el, r } of textEls) {
+            const label = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '');
+            if (r.l < bandEnd - 1 || r.r > row.layoutW - bandEnd + 1) {
+              row.textBandHits.push(label);
+            }
+            for (const c of [...corners, ...(crest ? [{ name: 'crest', ...crest }] : []), ...gems]) {
+              if (inter(r, c)) row.ornamentHits.push(label + '~' + c.name.replace('victorian-frame__', ''));
+            }
+          }
+          row.textBandHits = [...new Set(row.textBandHits)].slice(0, 6);
+          row.ornamentHits = [...new Set(row.ornamentHits)].slice(0, 6);
+
+          // Header content vs band
+          row.headerBand = row.header && (row.header.l < bandEnd - 1 || row.header.r > row.layoutW - bandEnd + 1);
+          // to-top vs bottom corner
+          const toTop = rect(d.querySelector('.to-top'));
+          const br = corners.find((c) => /corner--br|cap--br/.test(c.name));
+          row.toTop = toTop;
+          row.toTopHitsCorner = inter(toTop, br);
+          row.hero = rect(d.querySelector('.hero, .menu-hero, [data-page-hero]'));
+          row.heroTitle = rect(d.querySelector('.hero h1, .menu-hero h1, [data-page-hero] h1'));
+        } catch (err) {
+          row.error = String(err && err.stack || err);
+        }
+        results.push(row);
+        iframe.remove();
+        resolve();
+      }, 400);
+    };
+    document.getElementById('frames').appendChild(iframe);
+  });
+}
+(async () => {
+  for (const width of widths) {
+    for (const path of pages) await measure(path, width);
+  }
+  document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+  document.title = 'done';
+})();
+</script>
+</body></html>

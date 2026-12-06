@@ -199,7 +199,7 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--copp
 }
 .site-nav a.site-nav__cta:hover { background: #a96535; border-color: #a96535; color: var(--ink); }
 
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
     .site-header__burger { display: none; }
     .site-header__toggle { display: none; }
     .site-nav {
@@ -290,7 +290,7 @@ main > [data-section] > div:last-child .btn { margin-top: 24px; }
 }
 .menu-category__head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
 .menu-category__index { color: var(--copper); font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
-.menu-category h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.4rem); white-space: nowrap; }
+.menu-category h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.4rem); }
 .menu-category__rule { flex: 1; height: 1px; background: var(--line); transform: translateY(-.25rem); }
 .menu-category__items { border-top: 1px solid var(--line); }
 .menu-dish { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
@@ -517,6 +517,7 @@ footer > div:last-child > a { color: var(--copper); text-transform: uppercase; l
     .menu-hero__inner { grid-template-columns: 1fr; gap: 1.5rem; }
     .menu-hero p { padding-left: 1rem; }
     .menu-content { grid-template-columns: 1fr; gap: 3.5rem; }
+    body[data-page="contacto"] [data-section] .grid { grid-template-columns: 1fr; }
     .menu-groups { grid-template-columns: 1fr; gap: 1.5rem; }
     .menu-dish { grid-template-columns: 56px minmax(0, 1fr); }
     .menu-dish__thumb { width: 56px; height: 56px; }

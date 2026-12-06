@@ -24,7 +24,7 @@ class SmokeTest extends TestCase
 
         $this->post('/login', ['username' => 'admin', 'password' => 'admin1234'])->assertRedirect('/admin');
 
-        foreach (['/admin', '/admin/galeria', '/admin/testimonios', '/admin/horarios', '/admin/contenido', '/admin/textos'] as $uri) {
+        foreach (['/admin', '/admin/platos', '/admin/reservas', '/admin/calendario', '/admin/clientes', '/admin/perfil', '/admin/galeria', '/admin/testimonios', '/admin/horarios', '/admin/contenido', '/admin/textos'] as $uri) {
             $this->get($uri)->assertOk();
         }
     }
@@ -52,6 +52,56 @@ class SmokeTest extends TestCase
             'id' => 1,
             'location_hours' => 'Lun–Dom · 12:00–16:00 y 19:00–23:00',
         ]);
+    }
+
+    public function test_admin_can_manage_reservations(): void
+    {
+        $this->seed();
+
+        $this->post('/login', ['username' => 'admin', 'password' => 'admin1234'])->assertRedirect('/admin');
+
+        $reservation = \App\Models\Reservation::create([
+            'customer_name' => 'Mesa de prueba',
+            'phone' => '600000000',
+            'date' => now()->addDay()->toDateString(),
+            'time' => '20:30',
+            'party_size' => 4,
+            'status' => 'pendiente',
+        ]);
+
+        $this->patch('/admin/reservas/'.$reservation->id.'/estado', ['status' => 'confirmada'])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('reservations', [
+            'id' => $reservation->id,
+            'status' => 'confirmada',
+        ]);
+
+        $this->delete('/admin/reservas/'.$reservation->id)->assertRedirect();
+
+        $this->assertDatabaseMissing('reservations', ['id' => $reservation->id]);
+    }
+
+    public function test_admin_can_update_profile_and_password(): void
+        $this->seed();
+
+        $this->post('/login', ['username' => 'admin', 'password' => 'admin1234'])->assertRedirect('/admin');
+
+        $user = \App\Models\User::where('username', 'admin')->firstOrFail();
+
+        $this->post('/admin/perfil', [
+            'name' => 'Administrador',
+            'username' => 'admin',
+            'email' => $user->email,
+            'current_password' => 'admin1234',
+            'password' => 'nueva-clave-123',
+            'password_confirmation' => 'nueva-clave-123',
+        ])->assertRedirect();
+
+        $fresh = $user->fresh();
+
+        $this->assertSame('Administrador', $fresh->name);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('nueva-clave-123', $fresh->password));
     }
 
     public function test_reservation_wizard_saves_locally(): void

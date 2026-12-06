@@ -7,13 +7,13 @@
 @php
     $site = site_content();
     $fallbacks = ['🔥', '🍚', '🥘', '🍸'];
-    $heroImages = collect(['/media/2.jpg', '/media/4.jpg', '/media/5.jpg', '/media/local1.jpg', '/media/local3.jpg', '/media/local5.jpg'])
-        ->filter(fn ($path) => is_file(base_path('media' . DIRECTORY_SEPARATOR . basename($path))))
-        ->values();
-    if ($heroImages->isEmpty()) {
-        $heroImages = collect([$gallery->get(0)?->image_url
-            ?: ($dishes->first(fn ($dish) => filled($dish->image_url))?->image_url ?: '/images/amaranta-ambiente.jpg')]);
-    }
+    $heroBackdrop = is_file(base_path('media' . DIRECTORY_SEPARATOR . 'catedral.JPG'))
+        ? '/media/catedral.JPG'
+        : ($gallery->get(0)?->image_url
+            ?: ($dishes->first(fn ($dish) => filled($dish->image_url))?->image_url ?: '/images/amaranta-ambiente.jpg'));
+    $heroEmblem = is_file(base_path('media' . DIRECTORY_SEPARATOR . 'amarantalogo.JPG'))
+        ? '/media/amarantalogo.JPG'
+        : null;
     $brasaSlides = collect([
         ['src' => '/images/amaranta-brasa.jpg', 'file' => public_path('images/amaranta-brasa.jpg'), 'alt' => 'Brasa encendida en la cocina de Amaranta Gótico'],
         ['src' => '/media/2.jpg', 'file' => base_path('media/2.jpg'), 'alt' => 'Producto marcado por el fuego en Amaranta Gótico'],
@@ -27,16 +27,24 @@
 @endphp
 
 <section class="hero">
-    @foreach ($heroImages as $index => $heroImage)
-        <div class="hero__bg" style="background-image: url('{{ $heroImage }}')" data-active="{{ $index === 0 ? 'true' : 'false' }}"></div>
-    @endforeach
+    <div class="hero__bg" style="background-image: url('{{ $heroBackdrop }}')"></div>
     <div class="hero__overlay"></div>
+    @if ($heroEmblem)
+        <figure class="hero__emblem">
+            <img src="{{ $heroEmblem }}" alt="Logotipo de Amaranta Gótico" fetchpriority="high">
+        </figure>
+    @endif
     <div class="container hero__inner">
-        <span class="eyebrow hero__eyebrow">{{ $site->hero_eyebrow }}</span>
-        <h1>{{ $site->hero_title }}</h1>
-        <div class="hero__actions">
-            <a class="button" data-size="lg" href="/reservar">{{ t('home.hero.cta') }}</a>
-            <a class="hero__link" href="/menu">{{ t('home.hero.secondary') }} <span aria-hidden="true">↗</span></a>
+        <div class="hero__content">
+            <span class="eyebrow hero__eyebrow">{{ $site->hero_eyebrow }}</span>
+            <h1>{{ $site->hero_title }}</h1>
+            @if (filled($site->hero_subtitle))
+                <p class="hero__subtitle">{{ $site->hero_subtitle }}</p>
+            @endif
+            <div class="hero__actions">
+                <a class="button" data-size="lg" href="/reservar">{{ t('home.hero.cta') }}</a>
+                <a class="hero__link" href="/menu">{{ t('home.hero.secondary') }} <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
     </div>
 </section>
@@ -46,13 +54,15 @@
         <div class="menu-band__grid stagger">
             @foreach(range(1, 4) as $i)
                 <article class="menu-band__item reveal">
-                    <div class="menu-band__arch">
-                        <div class="menu-band__arch-inner">
-                            @if(filled($site->{"category{$i}_image"}))
-                                <img src="{{ $site->{"category{$i}_image"} }}" alt="{{ $site->{"category{$i}_title"} }}">
-                            @else
-                                <span class="menu-band__fallback" data-empty="true">{{ $fallbacks[$i - 1] }}</span>
-                            @endif
+                    <div class="menu-band__figure">
+                        <div class="menu-band__arch">
+                            <div class="menu-band__arch-inner">
+                                @if(filled($site->{"category{$i}_image"}))
+                                    <img src="{{ $site->{"category{$i}_image"} }}" alt="{{ $site->{"category{$i}_title"} }}">
+                                @else
+                                    <span class="menu-band__fallback" data-empty="true">{{ $fallbacks[$i - 1] }}</span>
+                                @endif
+                            </div>
                         </div>
                     </div>
                     <span class="menu-band__index">0{{ $i }}</span>

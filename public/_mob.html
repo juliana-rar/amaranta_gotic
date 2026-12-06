@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>mob</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;display:block}</style>
+</head><body>
+<pre id="out">loading</pre>
+<div id="frames"></div>
+<script>
+const jobs = [['/contacto', 500], ['/menu', 500], ['/contacto', 375], ['/menu', 375], ['/grupos', 500]];
+const results = [];
+function m(path, width) {
+  return new Promise((resolve) => {
+    const f = document.createElement('iframe');
+    f.width = width; f.height = 900; f.src = path;
+    f.onload = () => setTimeout(() => {
+      const row = { path, width };
+      try {
+        const d = f.contentDocument, w = f.contentWindow;
+        const pick = (sel, all) => {
+          const els = all ? [...d.querySelectorAll(sel)] : [d.querySelector(sel)];
+          return els.filter(Boolean).map((el) => {
+            const r = el.getBoundingClientRect();
+            const s = w.getComputedStyle(el);
+            return { tag: el.tagName, cls: el.className, l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width), cols: s.gridTemplateColumns, ws: s.whiteSpace, ml: s.marginLeft, pl: s.paddingLeft };
+          });
+        };
+        row.client = d.documentElement.clientWidth;
+        row.container = pick('.container');
+        row.grid = pick('[data-section] .grid');
+        row.menuContent = pick('.menu-content');
+        row.menuCat = pick('.menu-category', true).slice(0, 2);
+        row.h2 = pick('.menu-category h2', true).slice(0, 3);
+        row.body = pick('.menu-dish__body', true).slice(0, 2);
+      } catch (e) { row.error = String(e); }
+      results.push(row); f.remove(); resolve();
+    }, 400);
+    document.getElementById('frames').appendChild(f);
+  });
+}
+(async () => {
+  for (const [p, w] of jobs) await m(p, w);
+  document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+  document.title = 'done';
+})();
+</script>
+</body></html>

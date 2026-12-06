@@ -42,13 +42,13 @@ class DishController extends Controller
             Dish::create($validated);
         }
 
-        return redirect('/admin')->with('saved', 'Cambios guardados.');
+        return redirect('/admin/platos')->with('saved', 'Cambios guardados.');
     }
 
     public function destroy(Dish $dish): RedirectResponse
     {
         $dish->delete();
 
-        return redirect('/admin')->with('saved', 'Plato eliminado.');
+        return redirect('/admin/platos')->with('saved', 'Plato eliminado.');
     }
 }

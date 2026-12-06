@@ -67,27 +67,8 @@
                                         <button type="button" class="adm-client-open" data-client-open
                                                 data-client-name="{{ $client['name'] }}"
                                                 data-client-phone="{{ $client['phone'] }}"
-                                                data-client-total="{{ $client['total'] }}"
-                                                data-client-guests="{{ $client['guests'] }}"
-                                                data-client-past="{{ $client['past'] }}"
-                                                data-client-upcoming="{{ $client['upcoming'] }}"
-                                                data-client-cancelled="{{ $client['cancelled'] }}"
-                                                data-client-children="{{ $client['children'] }}"
-                                                data-client-high-chairs="{{ $client['high_chairs'] }}"
-                                                data-client-first="{{ $client['first_date']->format('Y-m-d') }}"
-                                                data-client-last="{{ $client['last_date']->format('Y-m-d') }}"
-                                                data-client-pending="{{ $client['status_counts']['pendiente'] }}"
-                                                data-client-confirmed="{{ $client['status_counts']['confirmada'] }}"
-                                                data-client-completed="{{ $client['status_counts']['completada'] }}"
-                                                data-client-reservations="{{ $client['reservations']->map(fn ($reservation) => [
-                                                    'date' => $reservation->date->format('Y-m-d'),
-                                                    'time' => substr((string) $reservation->time, 0, 5),
-                                                    'party_size' => $reservation->party_size,
-                                                    'children_count' => $reservation->children_count,
-                                                    'high_chair_count' => $reservation->high_chair_count,
-                                                    'status' => $reservation->status,
-                                                    'comments' => $reservation->comments,
-                                                ])->values()->toJson() }}">
+                                                data-client-detail-url="{{ route('admin.clients.show', $client['id']) }}"
+                                                data-client-notes-url="{{ route('admin.clients.notes', $client['id']) }}">
                                             <strong>{{ $client['name'] }}</strong>
                                             <x-admin.icon name="arrow-up-right" :size="12" />
                                         </button>
@@ -120,27 +101,14 @@
                                 <span class="adm-table__sub"><x-admin.status :status="$client['last_status']" /></span>
                             </td>
                             <td>
-                                <details class="adm-history">
-                                    <summary>
-                                        <x-admin.icon name="clock" :size="13" />
-                                        Ver fechas ({{ $client['total'] }})
-                                    </summary>
-                                    <div class="adm-history__panel">
-                                        <div class="adm-history__range">
-                                            Primera: {{ $client['first_date']->format('d/m/Y') }} · Última: {{ $client['last_date']->format('d/m/Y') }}
-                                        </div>
-                                        <ul>
-                                            @foreach($client['reservations'] as $reservation)
-                                                <li class="adm-history__item">
-                                                    <span class="adm-history__date">{{ $reservation->date->format('d/m/Y') }}</span>
-                                                    <span class="adm-history__time">{{ substr((string) $reservation->time, 0, 5) }}</span>
-                                                    <span class="adm-history__party">{{ $reservation->party_size }} pers.</span>
-                                                    <x-admin.status :status="$reservation->status" />
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                </details>
+                                <button type="button" class="adm-client-open adm-client-open--history" data-client-open
+                                        data-client-name="{{ $client['name'] }}"
+                                        data-client-phone="{{ $client['phone'] }}"
+                                        data-client-detail-url="{{ route('admin.clients.show', $client['id']) }}"
+                                        data-client-notes-url="{{ route('admin.clients.notes', $client['id']) }}">
+                                    <x-admin.icon name="clock" :size="14" />
+                                    Ver ficha y visitas
+                                </button>
                             </td>
                         </tr>
                     @endforeach
@@ -166,8 +134,16 @@
                 <span class="adm-eyebrow">Ficha del cliente</span>
                 <h2 id="adm-client-modal-title" data-client-title></h2>
                 <a data-client-phone></a>
+                <a data-client-email hidden></a>
             </div>
         </div>
+        <div class="adm-client-modal__loading" data-client-loading hidden>
+            <span class="adm-client-modal__spinner" aria-hidden="true"></span>
+            <strong>Cargando historial</strong>
+            <small>Estamos preparando las visitas de este cliente.</small>
+        </div>
+        <p class="adm-client-modal__error" data-client-error hidden></p>
+        <div data-client-detail-content hidden>
         <div class="adm-client-modal__stats">
             <div><strong data-client-total></strong><span>Reservas</span></div>
             <div><strong data-client-past></strong><span>Pasadas</span></div>
@@ -189,6 +165,15 @@
             <div class="adm-client-modal__history-head"><h3>Historial completo</h3><span data-client-history-count></span></div>
             <ol data-client-reservations-list></ol>
         </section>
+        <section class="adm-client-modal__notes">
+            <div class="adm-client-modal__notes-head"><div><h3>Notas internas</h3><small>Información privada del equipo</small></div><x-admin.icon name="edit" :size="15" /></div>
+            <form method="POST" data-client-notes-form>
+                @csrf
+                <textarea class="adm-textarea" name="notes" data-client-notes aria-label="Notas internas del cliente" maxlength="4000" placeholder="Preferencias, alergias o detalles importantes…"></textarea>
+                <div class="adm-client-modal__notes-actions"><span data-client-notes-state></span><button type="submit" class="adm-btn" data-variant="primary" data-client-notes-save>Guardar notas</button></div>
+            </form>
+        </section>
+        </div>
     </section>
 </div>
 @endsection

@@ -15,6 +15,22 @@
         .replace(/[\u0300-\u036f]/g, '')
         .trim();
 
+    // Warm likely admin destinations in the browser cache once the user shows intent.
+    const prefetchedAdminPages = new Set();
+    $$('a[href^="/admin"]', document).forEach((link) => {
+        const prefetch = () => {
+            const url = new URL(link.href, window.location.href);
+            if (url.origin !== window.location.origin || url.pathname === window.location.pathname || prefetchedAdminPages.has(url.href)) return;
+            prefetchedAdminPages.add(url.href);
+            const hint = document.createElement('link');
+            hint.rel = 'prefetch';
+            hint.href = url.href;
+            document.head.append(hint);
+        };
+        link.addEventListener('pointerenter', prefetch, { once: true });
+        link.addEventListener('focus', prefetch, { once: true });
+    });
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* -----------------------------------------------------
@@ -166,11 +182,13 @@
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
+            const confirmationWasOpen = confirmModal && !confirmModal.hidden;
             closePops();
             closeConfirm();
             closeReservationModal();
             closeCreateReservation();
             closeClientModal();
+            if (!confirmationWasOpen) closeDishModal();
             closeMobileSidebar();
         }
     });
@@ -216,7 +234,7 @@
 
         confirmModal.hidden = true;
         pendingForm = null;
-        document.body.style.overflow = '';
+        document.body.style.overflow = dishModal && !dishModal.hidden ? 'hidden' : '';
 
         if (confirmLastFocus && typeof confirmLastFocus.focus === 'function') {
             confirmLastFocus.focus();
@@ -247,17 +265,10 @@
         if (reservationDeleteForm) reservationDeleteForm.hidden = editing;
         if (reservationModalDialog) {
             if (editing) {
-                const left = Math.max(12, (window.innerWidth - reservationModalDialog.offsetWidth) / 2);
-                reservationModalDialog.style.left = `${left}px`;
-                reservationModalDialog.style.top = '12px';
-                reservationModalDialog.style.maxHeight = 'calc(100vh - 24px)';
-                reservationModalDialog.scrollTop = 0;
+                const top = Math.max(12, reservationModalAnchorPosition?.top ?? 12);
+                reservationModalDialog.style.maxHeight = `calc(100vh - ${top + 12}px)`;
             } else {
                 reservationModalDialog.style.maxHeight = '';
-                if (reservationModalAnchorPosition) {
-                    reservationModalDialog.style.left = `${reservationModalAnchorPosition.left}px`;
-                    reservationModalDialog.style.top = `${reservationModalAnchorPosition.top}px`;
-                }
             }
         }
     }
@@ -560,6 +571,7 @@
         const count = $('[data-table-count]', block);
         const empty = $('[data-table-empty]', block);
         const filters = $$('[data-row-filter]', block);
+        const filterChips = $$('[data-row-filter-chip]', block);
 
         if (!table) {
             return;
@@ -571,6 +583,7 @@
         }
 
         const rows = Array.from(tbody.rows).filter((row) => row.hasAttribute('data-row'));
+        const chipKeys = [...new Set(filterChips.map((chip) => chip.dataset.filterKey))];
         let sortColumn = -1;
         let sortDirection = 'asc';
 
@@ -600,6 +613,13 @@
 
                     matches = norm(row.dataset[key]) === norm(value) ||
                         norm(row.dataset[key] || '').includes(norm(value));
+                });
+
+                chipKeys.forEach((key) => {
+                    if (!matches) return;
+                    const selectedChip = filterChips.find((chip) => chip.dataset.filterKey === key && chip.getAttribute('aria-pressed') === 'true');
+                    const value = selectedChip ? selectedChip.dataset.filterValue || '' : '';
+                    if (value) matches = norm(row.dataset[key]) === norm(value);
                 });
 
                 row.hidden = !matches;
@@ -660,6 +680,17 @@
             search.addEventListener('input', apply);
         }
         filters.forEach((filter) => filter.addEventListener('change', apply));
+        filterChips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+                filterChips.forEach((candidate) => {
+                    if (candidate.dataset.filterKey !== chip.dataset.filterKey) return;
+                    const active = candidate === chip;
+                    candidate.classList.toggle('is-active', active);
+                    candidate.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+                apply();
+            });
+        });
     }
 
     /* -----------------------------------------------------
@@ -668,7 +699,106 @@
 
     const createReservationModal = $('[data-create-reservation-modal]');
     const createReservationDialog = $('.adm-create-reservation__dialog', createReservationModal || document);
+    const clientSearch = $('[data-client-search]', createReservationModal || document);
+    const clientIdInput = $('[data-client-id]', createReservationModal || document);
+    const clientHint = $('[data-client-hint]', createReservationModal || document);
+    const clientPhoneInput = $('[data-client-phone]', createReservationModal || document);
+    const clientEmailInput = $('[data-client-email]', createReservationModal || document);
+    const clientPicker = $('[data-client-picker]', createReservationModal || document);
+    const clientMenu = $('[data-client-menu]', createReservationModal || document);
+    const clientEmpty = $('[data-client-empty]', createReservationModal || document);
     let createReservationReturnFocus = null;
+
+    if (clientSearch && clientIdInput && clientPicker && clientMenu) {
+        const clientOptions = $$('[data-client-option]', clientMenu);
+        let activeClientOption = -1;
+
+        const normalizeClientSearch = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+        const closeClientMenu = () => {
+            clientMenu.hidden = true;
+            clientSearch.setAttribute('aria-expanded', 'false');
+            clientSearch.removeAttribute('aria-activedescendant');
+            activeClientOption = -1;
+            clientOptions.forEach((option) => option.classList.remove('is-active'));
+        };
+        const openClientMenu = () => {
+            clientMenu.hidden = false;
+            clientSearch.setAttribute('aria-expanded', 'true');
+        };
+        const visibleClientOptions = () => clientOptions.filter((option) => !option.hidden);
+        const activateClientOption = (index) => {
+            const visible = visibleClientOptions();
+            if (!visible.length) return;
+            activeClientOption = (index + visible.length) % visible.length;
+            visible.forEach((option, optionIndex) => {
+                option.classList.toggle('is-active', optionIndex === activeClientOption);
+            });
+            const active = visible[activeClientOption];
+            clientSearch.setAttribute('aria-activedescendant', active.id || (active.id = `adm-calendar-client-${active.dataset.clientId}`));
+            active.scrollIntoView({ block: 'nearest' });
+        };
+        const filterClientOptions = () => {
+            const query = normalizeClientSearch(clientSearch.value.trim());
+            clientOptions.forEach((option) => {
+                const searchText = normalizeClientSearch(`${option.dataset.clientName || ''} ${option.dataset.clientPhone || ''} ${option.dataset.clientEmail || ''}`);
+                option.hidden = Boolean(query) && !searchText.includes(query);
+            });
+            if (clientEmpty) clientEmpty.hidden = visibleClientOptions().length > 0;
+            activeClientOption = -1;
+        };
+        const selectClient = (option) => {
+            clientIdInput.value = option.dataset.clientId || '';
+            clientSearch.value = option.dataset.clientName || '';
+            clientOptions.forEach((item) => item.setAttribute('aria-selected', item === option ? 'true' : 'false'));
+            if (clientPhoneInput) clientPhoneInput.value = option.dataset.clientPhone || '';
+            if (clientEmailInput) clientEmailInput.value = option.dataset.clientEmail || '';
+            if (clientHint) clientHint.textContent = 'Cliente seleccionado. Sus datos de contacto se han completado.';
+            closeClientMenu();
+        };
+
+        clientSearch.addEventListener('focus', () => {
+            filterClientOptions();
+            openClientMenu();
+        });
+        clientSearch.addEventListener('input', () => {
+            clientIdInput.value = '';
+            clientOptions.forEach((option) => option.setAttribute('aria-selected', 'false'));
+            if (clientPhoneInput) clientPhoneInput.value = '';
+            if (clientEmailInput) clientEmailInput.value = '';
+            if (clientHint) clientHint.textContent = clientSearch.value.trim()
+                ? 'Se creará una ficha nueva para este cliente al guardar la reserva.'
+                : 'Selecciona un cliente para completar sus datos o escribe uno nuevo.';
+            filterClientOptions();
+            openClientMenu();
+        });
+        clientSearch.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (clientMenu.hidden) openClientMenu();
+                activateClientOption(activeClientOption + 1);
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                activateClientOption(activeClientOption < 0 ? visibleClientOptions().length - 1 : activeClientOption - 1);
+            } else if (event.key === 'Enter' && !clientMenu.hidden && activeClientOption >= 0) {
+                event.preventDefault();
+                const active = visibleClientOptions()[activeClientOption];
+                if (active) selectClient(active);
+            } else if (event.key === 'Escape' && !clientMenu.hidden) {
+                event.stopPropagation();
+                closeClientMenu();
+            }
+        });
+        clientOptions.forEach((option) => {
+            option.addEventListener('click', () => selectClient(option));
+            option.addEventListener('mousemove', () => {
+                const index = visibleClientOptions().indexOf(option);
+                if (index >= 0) activateClientOption(index);
+            });
+        });
+        document.addEventListener('click', (event) => {
+            if (!clientPicker.contains(event.target)) closeClientMenu();
+        });
+    }
 
     function openCreateReservation() {
         if (!createReservationModal) return;
@@ -714,12 +844,205 @@
 
     $$('[data-table-block]').forEach(initTable);
 
-    $$('[data-calendar-filter]').forEach((select) => {
-        select.addEventListener('change', () => {
-            const filter = select.closest('.adm-cal__filter');
-            if (filter) filter.dataset.status = select.value;
-            if (select.form) select.form.requestSubmit();
+    /* -----------------------------------------------------
+       Ficha y edición de platos en modal
+       ----------------------------------------------------- */
+
+    const dishModal = $('[data-dish-modal]');
+    const dishModalDialog = $('.adm-dish-modal__dialog', dishModal || document);
+    const dishDetails = $('[data-dish-details]', dishModal || document);
+    const dishEditForm = $('[data-dish-edit-form]', dishModal || document);
+    const dishDeleteForm = $('[data-dish-delete-form]', dishModal || document);
+    const dishModalTitle = $('[data-dish-title]', dishModal || document);
+    const dishModalReturnFocus = { element: null };
+
+    function setDishEditMode(editing) {
+        if (dishDetails) dishDetails.hidden = editing;
+        if (dishEditForm) dishEditForm.hidden = !editing;
+        if (dishModalDialog) dishModalDialog.setAttribute('aria-labelledby', editing ? 'adm-dish-edit-title' : 'adm-dish-modal-title');
+        const editHeading = $('[data-dish-edit-heading]', dishEditForm || document);
+        if (editHeading && dishModalTitle) editHeading.textContent = `Editar ${dishModalTitle.textContent}`;
+        if (editing) window.requestAnimationFrame(() => $('[data-dish-field="title"]', dishEditForm)?.focus());
+        else window.requestAnimationFrame(() => $('[data-dish-edit]', dishModal)?.focus());
+    }
+
+    function closeDishModal() {
+        if (!dishModal || dishModal.hidden) return;
+        dishModal.hidden = true;
+        document.body.style.overflow = '';
+        const returnFocus = dishModalReturnFocus.element;
+        if (returnFocus && returnFocus.isConnected) returnFocus.focus();
+    }
+
+    function openDishModal(button, editing = false) {
+        if (!dishModal || !dishEditForm || !button) return;
+        const row = button.closest('[data-dish-row]');
+        if (!row) return;
+        const id = row.dataset.dishId || '';
+        const title = row.dataset.dishTitle || '';
+        const category = row.dataset.dishCategory || '';
+        const price = row.dataset.dishPrice || '';
+        const order = row.dataset.dishOrder || '0';
+        const description = row.dataset.dishDescription || '';
+        const imageUrl = row.dataset.dishImage || '';
+        const featured = row.dataset.dishHome === '1';
+        const restoringValidation = editing
+            && dishModal.dataset.autoOpenId === id
+            && dishModal.dataset.hasEditErrors === 'true';
+
+        if (dishModalTitle) dishModalTitle.textContent = title;
+        const text = (selector, value, fallback = '') => {
+            const element = $(selector, dishModal);
+            if (element) element.textContent = value || fallback;
+        };
+        text('[data-dish-category]', category, 'Sin categoría');
+        text('[data-dish-description]', description, 'Sin descripción disponible.');
+        text('[data-dish-price]', price, '—');
+        text('[data-dish-order]', order, '0');
+        text('[data-dish-home]', featured ? 'Destacado' : 'No destacado');
+
+        const imageWrap = $('[data-dish-image-wrap]', dishModal);
+        const imageEmpty = $('[data-dish-image-empty]', dishModal);
+        const image = $('[data-dish-image-preview]', dishModal);
+        if (imageWrap && imageEmpty && image) {
+            imageWrap.hidden = !imageUrl;
+            imageEmpty.hidden = Boolean(imageUrl);
+            if (imageUrl) image.src = imageUrl;
+            else image.removeAttribute('src');
+            image.alt = title ? `Fotografía de ${title}` : '';
+        }
+
+        const editId = $('[data-dish-edit-id]', dishEditForm);
+        if (editId) editId.value = id;
+        dishEditForm.action = `/admin/platos?edit=${encodeURIComponent(id)}`;
+        if (!restoringValidation) {
+            $$('[data-dish-field]', dishEditForm).forEach((field) => {
+                const key = field.dataset.dishField;
+                const value = {
+                    title,
+                    category,
+                    price_text: price,
+                    display_order: order,
+                    description,
+                    show_on_home: featured,
+                }[key];
+                if (field.type === 'checkbox') field.checked = Boolean(value);
+                else field.value = value ?? '';
+            });
+            const fileInput = $('input[type="file"]', dishEditForm);
+            if (fileInput) fileInput.value = '';
+        }
+        const preview = $('[data-preview-container]', dishEditForm);
+        const previewImage = preview && $('[data-preview-image]', preview);
+        if (preview && previewImage) {
+            preview.hidden = !imageUrl;
+            if (imageUrl) previewImage.src = imageUrl;
+            else previewImage.removeAttribute('src');
+        }
+
+        if (dishDeleteForm) {
+            dishDeleteForm.action = row.dataset.dishDeleteUrl || '';
+            dishDeleteForm.dataset.confirm = `Se eliminará «${title}» de la carta. Esta acción no se puede deshacer.`;
+        }
+        dishModalReturnFocus.element = button;
+        dishModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        setDishEditMode(editing);
+        if (!editing) window.requestAnimationFrame(() => $('[data-dish-close]:not(.adm-dish-modal__backdrop)', dishModal)?.focus());
+        dishModal.dataset.autoOpenId = '';
+    }
+
+    $$('[data-dish-open]').forEach((button) => button.addEventListener('click', () => openDishModal(button)));
+    $$('[data-dish-close]').forEach((button) => button.addEventListener('click', closeDishModal));
+    $('[data-dish-edit]', dishModal || document)?.addEventListener('click', () => setDishEditMode(true));
+    $('[data-dish-edit-cancel]', dishModal || document)?.addEventListener('click', () => setDishEditMode(false));
+
+    if (dishModalDialog) {
+        dishModalDialog.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab') return;
+            const focusable = $$('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]', dishModalDialog)
+                .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         });
+    }
+
+    if (dishModal && dishModal.dataset.autoOpenId) {
+        const row = $(`[data-dish-row][data-dish-id="${CSS.escape(dishModal.dataset.autoOpenId)}"]`);
+        const trigger = row && $('[data-dish-open]', row);
+        if (trigger) openDishModal(trigger, true);
+    }
+
+    const calendarDropdowns = $$('[data-calendar-dropdown]');
+
+    function closeCalendarDropdowns(except) {
+        calendarDropdowns.forEach((dropdown) => {
+            if (dropdown === except) return;
+            const trigger = $('[data-dropdown-trigger]', dropdown);
+            const menu = $('[data-dropdown-menu]', dropdown);
+            if (menu) menu.hidden = true;
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    calendarDropdowns.forEach((dropdown) => {
+        const trigger = $('[data-dropdown-trigger]', dropdown);
+        const menu = $('[data-dropdown-menu]', dropdown);
+        const valueInput = $('[data-dropdown-value]', dropdown);
+        const currentLabel = $('[data-dropdown-current]', dropdown);
+        if (!trigger || !menu || !valueInput) return;
+
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const shouldOpen = menu.hidden;
+            closeCalendarDropdowns(dropdown);
+            menu.hidden = !shouldOpen;
+            trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            if (shouldOpen) {
+                const selected = $('[aria-selected="true"]', menu) || $('[data-calendar-dropdown-option]', menu);
+                if (selected) window.requestAnimationFrame(() => selected.focus());
+            }
+        });
+
+        menu.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const option = event.target.closest('[data-calendar-dropdown-option]');
+            if (!option) return;
+
+            valueInput.value = option.dataset.value || '';
+            if (currentLabel) currentLabel.textContent = option.dataset.label || option.textContent.trim();
+            menu.querySelectorAll('[data-calendar-dropdown-option]').forEach((item) => {
+                item.setAttribute('aria-selected', item === option ? 'true' : 'false');
+            });
+
+            if (dropdown.dataset.dropdownKind === 'status') {
+                dropdown.dataset.status = valueInput.value;
+            }
+
+            menu.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.focus();
+            if (valueInput.form) valueInput.form.requestSubmit();
+        });
+    });
+
+    document.addEventListener('click', () => closeCalendarDropdowns());
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            const openDropdown = calendarDropdowns.find((dropdown) => {
+                const menu = $('[data-dropdown-menu]', dropdown);
+                return menu && !menu.hidden;
+            });
+            closeCalendarDropdowns();
+            if (openDropdown) $('[data-dropdown-trigger]', openDropdown)?.focus();
+        }
     });
 
     /* -----------------------------------------------------
@@ -729,10 +1052,22 @@
     const clientModal = $('[data-client-modal]');
     const clientModalDialog = $('.adm-client-modal__dialog', clientModal || document);
     const clientHistoryList = $('[data-client-reservations-list]', clientModal || document);
+    const clientDetailContent = $('[data-client-detail-content]', clientModal || document);
+    const clientLoading = $('[data-client-loading]', clientModal || document);
+    const clientError = $('[data-client-error]', clientModal || document);
+    const clientNotesForm = $('[data-client-notes-form]', clientModal || document);
+    const clientNotes = $('[data-client-notes]', clientModal || document);
+    const clientNotesState = $('[data-client-notes-state]', clientModal || document);
+    let clientDetailController = null;
+    let clientNotesController = null;
+    let clientDetailRequest = 0;
     let clientModalReturnFocus = null;
 
     function closeClientModal() {
         if (!clientModal || clientModal.hidden) return;
+        if (clientDetailController) clientDetailController.abort();
+        if (clientNotesController) clientNotesController.abort();
+        clientDetailRequest += 1;
         clientModal.hidden = true;
         document.body.style.overflow = '';
         if (clientModalReturnFocus && typeof clientModalReturnFocus.focus === 'function') {
@@ -740,26 +1075,86 @@
         }
     }
 
-    function openClientModal(button) {
-        if (!clientModal) return;
-        const get = (key) => button.dataset[`client${key}`] || '';
+    const formatClientDate = (value) => {
+        if (!value) return '—';
+        const date = new Date(`${value}T12:00:00`);
+        return new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }).format(date);
+    };
+
+    function renderClientReservations(reservations) {
+        if (!clientHistoryList) return;
+        clientHistoryList.replaceChildren();
+        const labels = {
+            pendiente: ['Pendiente', 'warning'],
+            confirmada: ['Confirmada', 'success'],
+            cancelada: ['Cancelada', 'danger'],
+            completada: ['Completada', 'info'],
+        };
+        const occasionLabels = {
+            cumpleanos: 'Cumpleaños',
+            aniversario: 'Aniversario',
+            cena_empresa: 'Cena de empresa',
+            celebracion: 'Celebración',
+            comunion: 'Comunión / bautizo',
+            otro: 'Otro evento',
+        };
+
+        reservations.forEach((reservation) => {
+            const item = document.createElement('li');
+            item.className = 'adm-client-modal__reservation';
+            const primary = document.createElement('div');
+            primary.className = 'adm-client-modal__reservation-main';
+            const dateTime = document.createElement('strong');
+            dateTime.textContent = `${formatClientDate(reservation.date)} · ${reservation.time}`;
+            const party = document.createElement('span');
+            party.textContent = `${reservation.party_size} comensales`;
+            const [statusText, tone] = labels[reservation.status] || [reservation.status, 'neutral'];
+            const status = document.createElement('span');
+            status.className = 'adm-badge';
+            status.dataset.tone = tone;
+            const dot = document.createElement('span');
+            dot.className = 'adm-badge__dot';
+            status.append(dot, document.createTextNode(statusText));
+            primary.append(dateTime, party, status);
+            item.append(primary);
+
+            const extras = [];
+            if (Number(reservation.children_count) > 0) extras.push(`Niños: ${reservation.children_count}`);
+            if (Number(reservation.high_chair_count) > 0) extras.push(`Tronas: ${reservation.high_chair_count}`);
+            if (reservation.occasion) extras.push(`Ocasión: ${occasionLabels[reservation.occasion] || reservation.occasion}`);
+            if (extras.length > 0) {
+                const extraLine = document.createElement('small');
+                extraLine.textContent = extras.join(' · ');
+                item.append(extraLine);
+            }
+            if (reservation.comments) {
+                const comments = document.createElement('small');
+                comments.textContent = `Nota de reserva: ${reservation.comments}`;
+                item.append(comments);
+            }
+            clientHistoryList.append(item);
+        });
+    }
+
+    function fillClientDetail(data, button) {
         const setText = (selector, value) => {
             const element = $(selector, clientModal);
-            if (element) element.textContent = value;
+            if (element) element.textContent = value ?? '';
         };
-        const name = get('Name');
-        const phone = get('Phone');
+        const { client, stats, reservations } = data;
+        const name = client.name || button.dataset.clientName || '';
+        const phone = client.phone || '';
         setText('[data-client-title]', name);
-        setText('[data-client-total]', get('Total'));
-        setText('[data-client-past]', get('Past'));
-        setText('[data-client-upcoming]', get('Upcoming'));
-        setText('[data-client-guests]', get('Guests'));
-        setText('[data-client-cancelled]', get('Cancelled'));
-        setText('[data-client-children]', get('Children'));
-        setText('[data-client-high-chairs]', get('HighChairs'));
-        setText('[data-client-pending]', get('Pending'));
-        setText('[data-client-confirmed]', get('Confirmed'));
-        setText('[data-client-completed]', get('Completed'));
+        setText('[data-client-total]', stats.total);
+        setText('[data-client-past]', stats.past);
+        setText('[data-client-upcoming]', stats.upcoming);
+        setText('[data-client-guests]', stats.guests);
+        setText('[data-client-cancelled]', stats.cancelled);
+        setText('[data-client-children]', stats.children);
+        setText('[data-client-high-chairs]', stats.high_chairs);
+        setText('[data-client-pending]', stats.statuses.pendiente);
+        setText('[data-client-confirmed]', stats.statuses.confirmada);
+        setText('[data-client-completed]', stats.statuses.completada);
 
         const avatar = $('[data-client-avatar]', clientModal);
         if (avatar) {
@@ -771,69 +1166,78 @@
             phoneLink.textContent = phone;
             phoneLink.href = `tel:${phone.replace(/[^+\d]/g, '')}`;
         }
-
-        const formatDate = (value) => {
-            if (!value) return '—';
-            const date = new Date(`${value}T12:00:00`);
-            return new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
-        };
-        setText('[data-client-first]', formatDate(get('First')));
-        setText('[data-client-last]', formatDate(get('Last')));
-
-        let reservations = [];
-        try {
-            reservations = JSON.parse(get('Reservations'));
-        } catch (error) {
-            reservations = [];
+        const emailLink = $('[data-client-email]', clientModal);
+        if (emailLink) {
+            emailLink.hidden = !client.email;
+            emailLink.textContent = client.email || '';
+            emailLink.href = client.email ? `mailto:${client.email}` : '';
         }
-        if (clientHistoryList) {
-            clientHistoryList.replaceChildren();
-            const labels = {
-                pendiente: ['Pendiente', 'warning'],
-                confirmada: ['Confirmada', 'success'],
-                cancelada: ['Cancelada', 'danger'],
-                completada: ['Completada', 'info'],
-            };
-            reservations.forEach((reservation) => {
-                const item = document.createElement('li');
-                item.className = 'adm-client-modal__reservation';
-                const primary = document.createElement('div');
-                primary.className = 'adm-client-modal__reservation-main';
-                const dateTime = document.createElement('strong');
-                dateTime.textContent = `${formatDate(reservation.date)} · ${reservation.time}`;
-                const party = document.createElement('span');
-                party.textContent = `${reservation.party_size} comensales`;
-                const [statusText, tone] = labels[reservation.status] || [reservation.status, 'neutral'];
-                const status = document.createElement('span');
-                status.className = 'adm-badge';
-                status.dataset.tone = tone;
-                const dot = document.createElement('span');
-                dot.className = 'adm-badge__dot';
-                status.append(dot, document.createTextNode(statusText));
-                primary.append(dateTime, party, status);
-                item.append(primary);
-
-                const extraLabels = [];
-                if (Number(reservation.children_count) > 0) extraLabels.push(`Niños: ${reservation.children_count}`);
-                if (Number(reservation.high_chair_count) > 0) extraLabels.push(`Tronas: ${reservation.high_chair_count}`);
-                if (extraLabels.length > 0) {
-                    const extras = document.createElement('small');
-                    extras.textContent = extraLabels.join(' · ');
-                    item.append(extras);
-                }
-                if (reservation.comments) {
-                    const notes = document.createElement('small');
-                    notes.textContent = `Nota: ${reservation.comments}`;
-                    item.append(notes);
-                }
-                clientHistoryList.append(item);
-            });
-        }
+        setText('[data-client-first]', formatClientDate(stats.first_date));
+        setText('[data-client-last]', formatClientDate(stats.last_date));
         setText('[data-client-history-count]', `${reservations.length} reserva${reservations.length === 1 ? '' : 's'}`);
+        renderClientReservations(reservations);
+        if (clientNotes) clientNotes.value = client.notes || '';
+        if (clientNotesState) clientNotesState.textContent = 'Las notas solo las ve el equipo.';
+        if (clientNotesForm) clientNotesForm.action = button.dataset.clientNotesUrl || '';
+    }
 
+    async function loadClientDetail(button, requestId) {
+        if (!button.dataset.clientDetailUrl) return;
+        clientDetailController = new AbortController();
+        try {
+            const response = await fetch(button.dataset.clientDetailUrl, {
+                headers: { Accept: 'application/json' },
+                credentials: 'same-origin',
+                signal: clientDetailController.signal,
+            });
+            if (!response.ok) throw new Error('No se pudo cargar el historial del cliente.');
+            const data = await response.json();
+            if (requestId !== clientDetailRequest || !clientModal) return;
+            fillClientDetail(data, button);
+            if (clientLoading) clientLoading.hidden = true;
+            if (clientDetailContent) clientDetailContent.hidden = false;
+        } catch (error) {
+            if (error.name === 'AbortError' || requestId !== clientDetailRequest) return;
+            if (clientLoading) clientLoading.hidden = true;
+            if (clientError) {
+                clientError.textContent = error.message || 'No se pudo cargar la ficha. Inténtalo de nuevo.';
+                clientError.hidden = false;
+            }
+        }
+    }
+
+    function openClientModal(button) {
+        if (!clientModal) return;
+        if (clientDetailController) clientDetailController.abort();
+        if (clientNotesController) clientNotesController.abort();
+        const requestId = ++clientDetailRequest;
         clientModalReturnFocus = document.activeElement;
         clientModal.hidden = false;
         document.body.style.overflow = 'hidden';
+        if (clientLoading) clientLoading.hidden = false;
+        if (clientError) clientError.hidden = true;
+        if (clientDetailContent) clientDetailContent.hidden = true;
+
+        const previewName = button.dataset.clientName || '';
+        const title = $('[data-client-title]', clientModal);
+        if (title) title.textContent = previewName;
+        const avatar = $('[data-client-avatar]', clientModal);
+        if (avatar) avatar.textContent = previewName.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part.slice(0, 1)).join('').toUpperCase();
+        const phoneLink = $('[data-client-phone]', clientModal);
+        const phone = button.dataset.clientPhone || '';
+        if (phoneLink) {
+            phoneLink.hidden = phone === '';
+            phoneLink.textContent = phone;
+            phoneLink.href = `tel:${phone.replace(/[^+\d]/g, '')}`;
+        }
+        const emailLink = $('[data-client-email]', clientModal);
+        if (emailLink) {
+            emailLink.hidden = true;
+            emailLink.textContent = '';
+            emailLink.removeAttribute('href');
+        }
+
+        loadClientDetail(button, requestId);
         window.requestAnimationFrame(() => {
             const close = $('[data-client-modal-close]:not(.adm-client-modal__backdrop)', clientModal);
             if (close) close.focus();
@@ -844,10 +1248,37 @@
         button.addEventListener('click', () => openClientModal(button));
     });
     $$('[data-client-modal-close]').forEach((element) => element.addEventListener('click', closeClientModal));
+    if (clientNotesForm) {
+        clientNotesForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!clientNotesForm.getAttribute('action')) return;
+            if (clientNotesController) clientNotesController.abort();
+            clientNotesController = new AbortController();
+            const button = $('[data-client-notes-save]', clientNotesForm);
+            const token = $('[name="_token"]', clientNotesForm)?.value || '';
+            if (button) button.disabled = true;
+            if (clientNotesState) clientNotesState.textContent = 'Guardando…';
+            try {
+                const response = await fetch(clientNotesForm.action, {
+                    method: 'PATCH',
+                    credentials: 'same-origin',
+                    signal: clientNotesController.signal,
+                    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                    body: JSON.stringify({ notes: clientNotes ? clientNotes.value : '' }),
+                });
+                if (!response.ok) throw new Error('No se pudieron guardar las notas.');
+                if (clientNotesState) clientNotesState.textContent = 'Notas guardadas';
+            } catch (error) {
+                if (error.name !== 'AbortError' && clientNotesState) clientNotesState.textContent = error.message || 'Error al guardar.';
+            } finally {
+                if (button) button.disabled = false;
+            }
+        });
+    }
     if (clientModalDialog) {
         clientModalDialog.addEventListener('keydown', (event) => {
             if (event.key === 'Tab') {
-                const focusable = $$('button:not([disabled]), a[href]', clientModalDialog)
+                const focusable = $$('button:not([disabled]), a[href], textarea:not([disabled])', clientModalDialog)
                     .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
@@ -1100,26 +1531,24 @@
 
         let dirty = false;
         let submitting = false;
-
-        form.addEventListener('input', () => {
+        const warnBeforeLeaving = (event) => {
+            if (!dirty || submitting) return;
+            event.preventDefault();
+            event.returnValue = '';
+        };
+        const markDirty = () => {
+            if (dirty) return;
             dirty = true;
-        });
+            window.addEventListener('beforeunload', warnBeforeLeaving);
+        };
 
-        form.addEventListener('change', () => {
-            dirty = true;
-        });
+        form.addEventListener('input', markDirty);
+        form.addEventListener('change', markDirty);
 
         form.addEventListener('submit', () => {
             submitting = true;
-        });
-
-        window.addEventListener('beforeunload', (event) => {
-            if (!dirty || submitting) {
-                return;
-            }
-
-            event.preventDefault();
-            event.returnValue = '';
+            dirty = false;
+            window.removeEventListener('beforeunload', warnBeforeLeaving);
         });
     });
 })();

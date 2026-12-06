@@ -17,8 +17,17 @@ const updateScroll = () => {
     }
 };
 
+let scrollFrame = 0;
+const scheduleScrollUpdate = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateScroll();
+    });
+};
+
 updateScroll();
-window.addEventListener('scroll', updateScroll, { passive: true });
+window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 
 if (toTop) {
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -46,20 +55,6 @@ if ('IntersectionObserver' in window) {
 }
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero = document.querySelector('.hero');
-
-if (hero) {
-    const layers = [...hero.children].filter((element) => element.classList.contains('hero__bg'));
-    let heroIndex = Math.max(0, layers.findIndex((layer) => layer.dataset.active === 'true'));
-
-    if (layers.length > 1 && !prefersReducedMotion) {
-        window.setInterval(() => {
-            layers[heroIndex].setAttribute('data-active', 'false');
-            heroIndex = (heroIndex + 1) % layers.length;
-            layers[heroIndex].setAttribute('data-active', 'true');
-        }, 4500);
-    }
-}
 
 document.querySelectorAll('.carousel').forEach((carousel) => {
     const slides = [...carousel.querySelectorAll('.carousel__slide')];
@@ -69,18 +64,30 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
     const counterCurrent = carousel.querySelector('[data-carousel-current]');
     let index = Math.max(0, slides.findIndex((slide) => slide.dataset.active === 'true'));
     let timer;
+    let isVisible = !('IntersectionObserver' in window);
+
+    const loadSlideImage = (slide) => {
+        const image = slide && slide.querySelector('img[data-src]');
+        if (!image) return;
+        image.src = image.dataset.src;
+        image.removeAttribute('data-src');
+    };
 
     const render = () => {
-        slides.forEach((slide, i) => slide.setAttribute('data-active', i === index ? 'true' : 'false'));
+        slides.forEach((slide, i) => {
+            slide.setAttribute('data-active', i === index ? 'true' : 'false');
+            if (i === index) loadSlideImage(slide);
+        });
         dots.forEach((dot, i) => dot.setAttribute('data-active', i === index ? 'true' : 'false'));
         if (counterCurrent) counterCurrent.textContent = String(index + 1).padStart(2, '0');
         if (counter && slides.length) {
-            counter.style.setProperty('--carousel-progress', `${((index + 1) / slides.length) * 100}%`);
+            counter.style.setProperty('--carousel-progress', String((index + 1) / slides.length));
         }
     };
 
     const start = () => {
-        if (slides.length > 1 && !prefersReducedMotion) {
+        stop();
+        if (slides.length > 1 && !prefersReducedMotion && isVisible && !document.hidden) {
             timer = window.setInterval(() => {
                 index = (index + 1) % slides.length;
                 render();
@@ -111,6 +118,18 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
 
     render();
     start();
+    if ('IntersectionObserver' in window) {
+        const carouselObserver = new IntersectionObserver(([entry]) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) start();
+            else stop();
+        }, { rootMargin: '120px' });
+        carouselObserver.observe(carousel);
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+    });
 });
 
 const reservation = document.querySelector('.resv[data-wizard]');
@@ -259,28 +278,4 @@ if (reservation) {
             }
         });
     }
-}
-
-const mapNodes = document.querySelectorAll('[data-map-lat][data-map-lng]');
-
-if (window.L && mapNodes.length) {
-    mapNodes.forEach((node) => {
-        const lat = Number(node.dataset.mapLat);
-        const lng = Number(node.dataset.mapLng);
-        const map = L.map(node, { scrollWheelZoom: false }).setView([lat, lng], 16);
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-            maxZoom: 19
-        }).addTo(map);
-
-        L.marker([lat, lng], {
-            icon: L.divIcon({
-                className: 'restaurant-marker',
-                html: '<span></span>',
-                iconSize: [34, 34],
-                iconAnchor: [17, 17]
-            })
-        }).addTo(map);
-    });
 }

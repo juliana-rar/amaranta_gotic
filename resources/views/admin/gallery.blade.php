@@ -45,7 +45,7 @@
                 @foreach($images as $image)
                     <figure class="adm-gallery__item" data-gallery-item data-search="{{ $image->caption }}">
                         <div class="adm-gallery__media">
-                            <img src="{{ $image->image_url }}" alt="{{ $image->caption ?: 'Foto de la galería' }}" loading="lazy">
+                            <img src="{{ $image->image_url }}" alt="{{ $image->caption ?: 'Foto de la galería' }}" loading="lazy" decoding="async">
                             <div class="adm-gallery__overlay">
                                 <span class="adm-gallery__order">#{{ $image->display_order }}</span>
                                 <div class="adm-gallery__actions">
@@ -104,7 +104,7 @@
                            @if(! $editing->exists) required @endif>
                     <p class="adm-hint">Recomendado: horizontal, mínimo 1600 px de ancho · máximo 5 MB.</p>
                     <div class="adm-preview" id="gallery-image-preview" data-preview-container @if(! filled($editing->image_url)) hidden @endif>
-                        <img src="{{ $editing->image_url ?: '' }}" alt="Vista previa" data-preview-image>
+                        <img src="{{ $editing->image_url ?: '' }}" alt="Vista previa" data-preview-image loading="lazy" decoding="async">
                     </div>
                 </div>
 

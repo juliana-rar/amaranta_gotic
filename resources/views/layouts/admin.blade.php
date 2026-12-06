@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/admin.css?v={{ filemtime(public_path('css/admin.css')) }}">
 </head>
 <body data-page="admin" data-admin-app>
 <a class="adm-skip" href="#adm-main">Saltar al contenido</a>
@@ -201,6 +201,6 @@
     @endif
 </div>
 
-<script src="/js/admin.js" defer></script>
+<script src="/js/admin.js?v={{ filemtime(public_path('js/admin.js')) }}" defer></script>
 </body>
 </html>

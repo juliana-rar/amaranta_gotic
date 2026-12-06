@@ -24,7 +24,7 @@
                 @foreach($items as $dish)
                     <article class="menu-dish">
                         <div class="menu-dish__thumb{{ filled($dish->image_url) ? '' : ' menu-dish__thumb--empty' }}">
-                            @if(filled($dish->image_url))<img src="{{ $dish->image_url }}" alt="{{ $dish->title }}" loading="lazy">@endif
+                            @if(filled($dish->image_url))<img src="{{ $dish->image_url }}" alt="{{ $dish->title }}" loading="lazy" decoding="async">@endif
                         </div>
                         <div class="menu-dish__body">
                             <div class="menu-dish__line">

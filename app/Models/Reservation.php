@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Reservation extends Model
 {
     protected $fillable = [
-        'customer_name', 'phone', 'date', 'time', 'party_size',
+        'client_id', 'customer_name', 'phone', 'date', 'time', 'party_size',
         'children_count', 'high_chair_count', 'comments', 'occasion', 'status',
     ];
 
@@ -17,4 +18,9 @@ class Reservation extends Model
         'children_count' => 'integer',
         'high_chair_count' => 'integer',
     ];
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
 }

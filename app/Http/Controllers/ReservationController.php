@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Reservation;
+use App\Models\Client;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReservationController extends Controller
 {
@@ -75,16 +77,34 @@ class ReservationController extends Controller
                 'date.after_or_equal' => 'La fecha no puede ser anterior a hoy.',
             ])->validate();
 
-            $reservation = Reservation::create([
-                'customer_name' => trim($validated['customer_name']),
-                'phone' => filled($validated['phone'] ?? null) ? trim($validated['phone']) : null,
-                'date' => $validated['date'],
-                'time' => $validated['time'],
-                'party_size' => $validated['party_size'],
-                'children_count' => $validated['children_count'] ?? 0,
-                'high_chair_count' => $validated['high_chair_count'] ?? 0,
-                'comments' => $validated['comments'] ?? null,
-            ]);
+            $reservation = DB::transaction(function () use ($validated): Reservation {
+                $name = trim($validated['customer_name']);
+                $phone = filled($validated['phone'] ?? null) ? trim($validated['phone']) : null;
+                $clientQuery = Client::query();
+                $client = $phone ? $clientQuery->where('phone', $phone)->first() : null;
+
+                if (! $client) {
+                    $clientQuery = Client::query()->whereRaw('LOWER(name) = ?', [mb_strtolower($name)]);
+                    $phone ? $clientQuery->where('phone', $phone) : $clientQuery->whereNull('phone');
+                    $client = $clientQuery->first() ?? new Client();
+                }
+
+                $client->name = $name;
+                $client->phone = $phone;
+                $client->save();
+
+                return Reservation::create([
+                    'client_id' => $client->id,
+                    'customer_name' => $name,
+                    'phone' => $phone,
+                    'date' => $validated['date'],
+                    'time' => $validated['time'],
+                    'party_size' => $validated['party_size'],
+                    'children_count' => $validated['children_count'] ?? 0,
+                    'high_chair_count' => $validated['high_chair_count'] ?? 0,
+                    'comments' => $validated['comments'] ?? null,
+                ]);
+            });
 
             $request->session()->forget(['reserva', 'reserva_step', 'reserva_max_step']);
 

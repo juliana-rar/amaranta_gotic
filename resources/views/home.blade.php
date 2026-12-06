@@ -24,10 +24,11 @@
     $mapLink = "https://www.google.com/maps?q={$mapQuery}&z=16";
     $mapLat = 41.3814694;
     $mapLng = 2.1767447;
+    $mapEmbed = "https://www.openstreetmap.org/export/embed.html?bbox=2.1707%2C41.3775%2C2.1830%2C41.3855&layer=mapnik&marker={$mapLat}%2C{$mapLng}";
 @endphp
 
 <section class="hero">
-    <div class="hero__bg" style="background-image: url('{{ $heroBackdrop }}')"></div>
+    <img class="hero__bg" src="{{ $heroBackdrop }}" alt="" fetchpriority="high" decoding="async">
     <div class="hero__overlay"></div>
     @if ($heroEmblem)
         <figure class="hero__emblem">
@@ -58,7 +59,7 @@
                         <div class="menu-band__arch">
                             <div class="menu-band__arch-inner">
                                 @if(filled($site->{"category{$i}_image"}))
-                                    <img src="{{ $site->{"category{$i}_image"} }}" alt="{{ $site->{"category{$i}_title"} }}">
+                                    <img src="{{ $site->{"category{$i}_image"} }}" alt="{{ $site->{"category{$i}_title"} }}" loading="lazy" decoding="async">
                                 @else
                                     <span class="menu-band__fallback" data-empty="true">{{ $fallbacks[$i - 1] }}</span>
                                 @endif
@@ -81,7 +82,7 @@
             <div class="carousel__track">
                 @foreach($brasaSlides as $i => $slide)
                     <div class="carousel__slide" @if($i === 0) data-active="true" @endif>
-                        <img src="{{ $slide['src'] }}" alt="{{ $slide['alt'] }}" @if($i > 0) loading="lazy" @endif>
+                        <img @if($i === 0) src="{{ $slide['src'] }}" loading="lazy" @else data-src="{{ $slide['src'] }}" @endif alt="{{ $slide['alt'] }}" decoding="async">
                     </div>
                 @endforeach
             </div>
@@ -134,7 +135,7 @@
 </section>
 
 <section class="home-map">
-    <div class="home-map__canvas" id="home-map" data-map-lat="{{ $mapLat }}" data-map-lng="{{ $mapLng }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel"></div>
+    <iframe class="home-map__canvas" src="{{ $mapEmbed }}" title="Mapa de Amaranta Gótico en la Baixada de Sant Miquel" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <a class="home-map__link" href="{{ $mapLink }}" target="_blank" rel="noopener">Ver en Google Maps</a>
 </section>
 
@@ -148,7 +149,7 @@
             @foreach($dishes as $dish)
                 <div class="dish-card reveal">
                     @if(filled($dish->image_url))
-                        <div class="dish-card__image-wrap"><img src="{{ $dish->image_url }}" alt="{{ $dish->title }}"></div>
+                        <div class="dish-card__image-wrap"><img src="{{ $dish->image_url }}" alt="{{ $dish->title }}" loading="lazy" decoding="async"></div>
                     @else
                         <div class="dish-card__image-wrap" data-empty="true">🔥</div>
                     @endif
@@ -172,7 +173,7 @@
                 <div class="carousel__track">
                     @foreach($gallery as $i => $image)
                         <div class="carousel__slide" @if($i === 0) data-active="true" @endif>
-                            <img src="{{ $image->image_url }}" alt="{{ $image->caption }}">
+                            <img @if($loop->first) src="{{ $image->image_url }}" loading="lazy" @else data-src="{{ $image->image_url }}" @endif alt="{{ $image->caption }}" decoding="async">
                             @if(filled($image->caption))<div class="carousel__caption"><span>{{ $image->caption }}</span></div>@endif
                         </div>
                     @endforeach
@@ -204,20 +205,18 @@
         </div>
         <div class="testimonial-viewport">
             <div class="testimonial-track">
-                @for($copy = 0; $copy < 2; $copy++)
-                    <div class="testimonial-group" @if($copy === 1) aria-hidden="true" @endif>
-                        @foreach($testimonials as $testimonial)
-                            <article class="testimonial-card">
-                                <div class="testimonial-card__stars">★★★★★</div>
-                                <p class="testimonial-card__quote">“{{ $testimonial->quote }}”</p>
-                                <p class="testimonial-card__author">
-                                    <span class="testimonial-card__avatar">{{ mb_substr($testimonial->author_name, 0, 1) }}</span>
-                                    {{ $testimonial->author_name }}
-                                </p>
-                            </article>
-                        @endforeach
-                    </div>
-                @endfor
+                <div class="testimonial-group">
+                    @foreach($testimonials as $testimonial)
+                        <article class="testimonial-card">
+                            <div class="testimonial-card__stars">★★★★★</div>
+                            <p class="testimonial-card__quote">“{{ $testimonial->quote }}”</p>
+                            <p class="testimonial-card__author">
+                                <span class="testimonial-card__avatar">{{ mb_substr($testimonial->author_name, 0, 1) }}</span>
+                                {{ $testimonial->author_name }}
+                            </p>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

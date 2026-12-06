@@ -114,7 +114,7 @@
                             />
                             @if(str_ends_with($field, '_image') && filled($content->{$field}))
                                 <div class="adm-field-preview">
-                                    <img src="{{ $content->{$field} }}" alt="Vista previa de {{ $definition[0] }}">
+                                    <img src="{{ $content->{$field} }}" alt="Vista previa de {{ $definition[0] }}" loading="lazy" decoding="async">
                                 </div>
                             @endif
                         @endforeach

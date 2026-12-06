@@ -5,20 +5,22 @@
 
 @section('content')
 @php($occasionLabels = ['cumpleanos' => 'Cumpleaños', 'aniversario' => 'Aniversario', 'cena_empresa' => 'Cena de empresa', 'celebracion' => 'Celebración', 'comunion' => 'Comunión / bautizo', 'otro' => 'Otro evento'])
+@php($calendarUrl = fn (array $overrides = []) => route('admin.calendar', array_filter(array_merge($periodQuery, ['estado' => $selectedStatus, 'ocasion' => $selectedOccasion], $overrides))))
+@php($weekdayIndexes = $selectedView === 'dia' ? [$days[0]['date']->dayOfWeekIso - 1] : range(0, 6))
 
 <div class="adm-calendar-layout">
     <aside class="adm-calendar-sidebar" aria-label="Herramientas del calendario">
-        <button type="button" class="adm-btn adm-calendar-create" data-variant="primary" data-create-reservation-open>
-            <x-admin.icon name="plus" :size="18" />
-            Crear reserva
+        <button type="button" class="adm-btn adm-calendar-create" data-variant="primary" data-create-reservation-open aria-label="Crear una nueva reserva" title="Crear una nueva reserva">
+            <span class="adm-calendar-create__icon"><x-admin.icon name="plus" :size="18" /></span>
+            <span class="adm-calendar-create__copy"><strong>Crear reserva</strong></span>
         </button>
 
         <section class="adm-calendar-side-card adm-calendar-mini" aria-label="Mini calendario">
             <div class="adm-calendar-mini__head">
                 <strong>{{ ucfirst($monthStart->translatedFormat('F Y')) }}</strong>
                 <div>
-                    <a href="{{ route('admin.calendar', array_filter(['mes' => $prevMonth, 'estado' => $selectedStatus, 'ocasion' => $selectedOccasion])) }}" aria-label="Mes anterior"><x-admin.icon name="chevron-left" :size="14" /></a>
-                    <a href="{{ route('admin.calendar', array_filter(['mes' => $nextMonth, 'estado' => $selectedStatus, 'ocasion' => $selectedOccasion])) }}" aria-label="Mes siguiente"><x-admin.icon name="chevron-right" :size="14" /></a>
+                    <a href="{{ $calendarUrl($previousQuery) }}" aria-label="Periodo anterior"><x-admin.icon name="chevron-left" :size="14" /></a>
+                    <a href="{{ $calendarUrl($nextQuery) }}" aria-label="Periodo siguiente"><x-admin.icon name="chevron-right" :size="14" /></a>
                 </div>
             </div>
             <div class="adm-calendar-mini__grid adm-calendar-mini__weekdays">
@@ -27,12 +29,13 @@
                 @endforeach
             </div>
             <div class="adm-calendar-mini__grid">
-                @foreach($days as $miniDay)
+                @foreach($miniDays as $miniDay)
                     @php($miniDateKey = $miniDay['date']->toDateString())
-                    @if($miniDay['in_month'])
+                    @if($selectedView === 'mes' && $miniDay['in_month'])
                         <a href="#cal-day-{{ $miniDateKey }}" data-today="{{ $miniDay['is_today'] ? 'true' : 'false' }}">{{ $miniDay['date']->format('j') }}</a>
                     @else
-                        <a href="{{ route('admin.calendar', array_filter(['mes' => $miniDay['date']->format('Y-m'), 'estado' => $selectedStatus, 'ocasion' => $selectedOccasion])) }}" data-outside="true">{{ $miniDay['date']->format('j') }}</a>
+                        @php($miniQuery = $selectedView === 'mes' ? ['vista' => 'mes', 'mes' => $miniDay['date']->format('Y-m')] : ['vista' => $selectedView, 'fecha' => $miniDateKey])
+                        <a href="{{ route('admin.calendar', array_filter(array_merge($miniQuery, ['estado' => $selectedStatus, 'ocasion' => $selectedOccasion]))) }}" data-outside="{{ $miniDay['in_month'] ? 'false' : 'true' }}" data-today="{{ $miniDay['is_today'] ? 'true' : 'false' }}">{{ $miniDay['date']->format('j') }}</a>
                     @endif
                 @endforeach
             </div>
@@ -41,20 +44,20 @@
         <section class="adm-calendar-side-card">
             <h2>Estados</h2>
             <nav class="adm-calendar-side-links" aria-label="Filtrar calendario por estado">
-                <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'ocasion' => $selectedOccasion])) }}" data-active="{{ $selectedStatus === '' ? 'true' : 'false' }}"><i data-status="todos"></i>Todos <span>{{ $allMonthCount }}</span></a>
-                <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'estado' => 'pendiente', 'ocasion' => $selectedOccasion])) }}" data-active="{{ $selectedStatus === 'pendiente' ? 'true' : 'false' }}"><i data-status="pendiente"></i>Pendientes <span>{{ $monthStatusCounts->get('pendiente', 0) }}</span></a>
-                <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'estado' => 'confirmada', 'ocasion' => $selectedOccasion])) }}" data-active="{{ $selectedStatus === 'confirmada' ? 'true' : 'false' }}"><i data-status="confirmada"></i>Confirmadas <span>{{ $monthStatusCounts->get('confirmada', 0) }}</span></a>
-                <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'estado' => 'cancelada', 'ocasion' => $selectedOccasion])) }}" data-active="{{ $selectedStatus === 'cancelada' ? 'true' : 'false' }}"><i data-status="cancelada"></i>Canceladas <span>{{ $monthStatusCounts->get('cancelada', 0) }}</span></a>
-                <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'estado' => 'completada', 'ocasion' => $selectedOccasion])) }}" data-active="{{ $selectedStatus === 'completada' ? 'true' : 'false' }}"><i data-status="completada"></i>Completadas <span>{{ $monthStatusCounts->get('completada', 0) }}</span></a>
+                <a href="{{ $calendarUrl(['estado' => null]) }}" data-active="{{ $selectedStatus === '' ? 'true' : 'false' }}"><i data-status="todos"></i>Todos <span>{{ $allMonthCount }}</span></a>
+                <a href="{{ $calendarUrl(['estado' => 'pendiente']) }}" data-active="{{ $selectedStatus === 'pendiente' ? 'true' : 'false' }}"><i data-status="pendiente"></i>Pendientes <span>{{ $monthStatusCounts->get('pendiente', 0) }}</span></a>
+                <a href="{{ $calendarUrl(['estado' => 'confirmada']) }}" data-active="{{ $selectedStatus === 'confirmada' ? 'true' : 'false' }}"><i data-status="confirmada"></i>Confirmadas <span>{{ $monthStatusCounts->get('confirmada', 0) }}</span></a>
+                <a href="{{ $calendarUrl(['estado' => 'cancelada']) }}" data-active="{{ $selectedStatus === 'cancelada' ? 'true' : 'false' }}"><i data-status="cancelada"></i>Canceladas <span>{{ $monthStatusCounts->get('cancelada', 0) }}</span></a>
+                <a href="{{ $calendarUrl(['estado' => 'completada']) }}" data-active="{{ $selectedStatus === 'completada' ? 'true' : 'false' }}"><i data-status="completada"></i>Completadas <span>{{ $monthStatusCounts->get('completada', 0) }}</span></a>
             </nav>
         </section>
 
         <section class="adm-calendar-side-card">
             <h2>Etiquetas de eventos</h2>
             <div class="adm-calendar-side-tags">
-                <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'estado' => $selectedStatus])) }}" data-occasion="todos" data-active="{{ $selectedOccasion === '' ? 'true' : 'false' }}">Todas las ocasiones <span>{{ $allMonthCount }}</span></a>
+                <a href="{{ $calendarUrl(['ocasion' => null]) }}" data-occasion="todos" data-active="{{ $selectedOccasion === '' ? 'true' : 'false' }}">Todas las ocasiones <span>{{ $allMonthCount }}</span></a>
                 @foreach($occasionLabels as $occasionValue => $occasionLabel)
-                    <a href="{{ route('admin.calendar', array_filter(['mes' => $monthStart->format('Y-m'), 'estado' => $selectedStatus, 'ocasion' => $occasionValue])) }}" data-occasion="{{ $occasionValue }}" data-active="{{ $selectedOccasion === $occasionValue ? 'true' : 'false' }}"><x-admin.icon name="{{ $occasionValue === 'aniversario' ? 'star' : ($occasionValue === 'celebracion' ? 'sparkles' : 'tag') }}" :size="14" />{{ $occasionLabel }}<span>{{ $monthOccasionCounts->get($occasionValue, 0) }}</span></a>
+                    <a href="{{ $calendarUrl(['ocasion' => $occasionValue]) }}" data-occasion="{{ $occasionValue }}" data-active="{{ $selectedOccasion === $occasionValue ? 'true' : 'false' }}"><x-admin.icon name="{{ $occasionValue === 'aniversario' ? 'star' : ($occasionValue === 'celebracion' ? 'sparkles' : 'tag') }}" :size="14" />{{ $occasionLabel }}<span>{{ $monthOccasionCounts->get($occasionValue, 0) }}</span></a>
                 @endforeach
             </div>
         </section>
@@ -64,32 +67,55 @@
 <section class="adm-card adm-card--calendar">
     <div class="adm-cal__toolbar">
         <div class="adm-cal__month">
-            <span class="adm-eyebrow">{{ $stats['total'] }} reserva{{ $stats['total'] === 1 ? '' : 's' }} en el mes</span>
-            <h2>{{ ucfirst($monthStart->translatedFormat('F Y')) }}</h2>
+            <span class="adm-eyebrow">{{ $stats['total'] }} reserva{{ $stats['total'] === 1 ? '' : 's' }} {{ $periodPhrase }}</span>
+            <h2>{{ $periodTitle }}</h2>
         </div>
         <div class="adm-cal__nav">
-            <a href="{{ route('admin.calendar', array_filter(['mes' => $prevMonth, 'estado' => $selectedStatus, 'ocasion' => $selectedOccasion])) }}" class="adm-icon-btn" title="Mes anterior" aria-label="Mes anterior">
+            <a href="{{ $calendarUrl($previousQuery) }}" class="adm-icon-btn" title="Periodo anterior" aria-label="Periodo anterior">
                 <x-admin.icon name="chevron-left" :size="18" />
             </a>
-            <a href="{{ route('admin.calendar', array_filter(['mes' => $currentMonth, 'estado' => $selectedStatus, 'ocasion' => $selectedOccasion])) }}" class="adm-btn {{ $isCurrentMonth ? 'is-current' : '' }}" data-variant="ghost">
+            <a href="{{ $calendarUrl($todayQuery) }}" class="adm-btn {{ $isCurrentPeriod ? 'is-current' : '' }}" data-variant="ghost">
                 Hoy
             </a>
-            <a href="{{ route('admin.calendar', array_filter(['mes' => $nextMonth, 'estado' => $selectedStatus, 'ocasion' => $selectedOccasion])) }}" class="adm-icon-btn" title="Mes siguiente" aria-label="Mes siguiente">
+            <a href="{{ $calendarUrl($nextQuery) }}" class="adm-icon-btn" title="Periodo siguiente" aria-label="Periodo siguiente">
                 <x-admin.icon name="chevron-right" :size="18" />
             </a>
+            <form method="GET" action="{{ route('admin.calendar') }}" class="adm-cal__view-form">
+                <input type="hidden" name="fecha" value="{{ $anchorDate->toDateString() }}">
+                <input type="hidden" name="mes" value="{{ $monthStart->format('Y-m') }}">
+                @if($selectedStatus !== '')<input type="hidden" name="estado" value="{{ $selectedStatus }}">@endif
+                @if($selectedOccasion !== '')<input type="hidden" name="ocasion" value="{{ $selectedOccasion }}">@endif
+                <div class="adm-cal__dropdown adm-cal__dropdown--view" data-calendar-dropdown data-dropdown-kind="view">
+                    <button type="button" class="adm-cal__dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar vista del calendario">
+                        <span class="adm-cal__dropdown-copy"><small>Vista</small><strong data-dropdown-current>{{ ['mes' => 'Mes', 'semana' => 'Semana', 'dia' => 'Día'][$selectedView] }}</strong></span>
+                        <x-admin.icon name="chevron-down" :size="15" />
+                    </button>
+                    <input type="hidden" name="vista" value="{{ $selectedView }}" data-dropdown-value>
+                    <div class="adm-cal__dropdown-menu" data-dropdown-menu role="listbox" aria-label="Vista del calendario" hidden>
+                        @foreach(['mes' => 'Mes', 'semana' => 'Semana', 'dia' => 'Día'] as $viewValue => $viewLabel)
+                            <button type="button" role="option" class="adm-cal__dropdown-option" data-calendar-dropdown-option data-value="{{ $viewValue }}" data-label="{{ $viewLabel }}" aria-selected="{{ $selectedView === $viewValue ? 'true' : 'false' }}">{{ $viewLabel }}</button>
+                        @endforeach
+                    </div>
+                </div>
+            </form>
             <form method="GET" action="{{ route('admin.calendar') }}" class="adm-cal__filter-form">
                 <input type="hidden" name="mes" value="{{ $monthStart->format('Y-m') }}">
+                <input type="hidden" name="fecha" value="{{ $anchorDate->toDateString() }}">
+                <input type="hidden" name="vista" value="{{ $selectedView }}">
                 <input type="hidden" name="ocasion" value="{{ $selectedOccasion }}">
-                <label class="adm-cal__filter" data-status="{{ $selectedStatus }}">
-                    <span class="adm-cal__filter-dot" aria-hidden="true"></span>
-                    <select class="adm-select adm-select--sm" name="estado" aria-label="Filtrar reservas por estado" data-calendar-filter>
-                        <option value="" @selected($selectedStatus === '')>Todos los estados</option>
-                        <option value="pendiente" @selected($selectedStatus === 'pendiente')>Pendientes</option>
-                        <option value="confirmada" @selected($selectedStatus === 'confirmada')>Confirmadas</option>
-                        <option value="cancelada" @selected($selectedStatus === 'cancelada')>Canceladas</option>
-                        <option value="completada" @selected($selectedStatus === 'completada')>Completadas</option>
-                    </select>
-                </label>
+                <div class="adm-cal__dropdown adm-cal__filter" data-calendar-dropdown data-dropdown-kind="status" data-status="{{ $selectedStatus }}">
+                    <button type="button" class="adm-cal__dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Filtrar reservas por estado">
+                        <span class="adm-cal__filter-dot" aria-hidden="true"></span>
+                        <span class="adm-cal__dropdown-current" data-dropdown-current>{{ ['' => 'Todos los estados', 'pendiente' => 'Pendientes', 'confirmada' => 'Confirmadas', 'cancelada' => 'Canceladas', 'completada' => 'Completadas'][$selectedStatus] }}</span>
+                        <x-admin.icon name="chevron-down" :size="15" />
+                    </button>
+                    <input type="hidden" name="estado" value="{{ $selectedStatus }}" data-dropdown-value>
+                    <div class="adm-cal__dropdown-menu" data-dropdown-menu role="listbox" aria-label="Filtrar por estado" hidden>
+                        @foreach(['' => 'Todos los estados', 'pendiente' => 'Pendientes', 'confirmada' => 'Confirmadas', 'cancelada' => 'Canceladas', 'completada' => 'Completadas'] as $statusValue => $statusLabel)
+                            <button type="button" role="option" class="adm-cal__dropdown-option" data-calendar-dropdown-option data-value="{{ $statusValue }}" data-label="{{ $statusLabel }}" data-status-option="{{ $statusValue ?: 'todos' }}" aria-selected="{{ $selectedStatus === $statusValue ? 'true' : 'false' }}"><i></i>{{ $statusLabel }}</button>
+                        @endforeach
+                    </div>
+                </div>
             </form>
         </div>
     </div>
@@ -102,14 +128,14 @@
     </div>
 
     <div class="adm-cal__scroll">
-        <div class="adm-cal__inner">
-            <div class="adm-cal__weekdays" aria-hidden="true">
-                @foreach(day_names() as $dayName)
-                    <span>{{ mb_substr($dayName, 0, 3) }}</span>
+        <div class="adm-cal__inner" data-view="{{ $selectedView }}">
+            <div class="adm-cal__weekdays" data-view="{{ $selectedView }}" aria-hidden="true">
+                @foreach($weekdayIndexes as $dayIndex)
+                    <span>{{ mb_substr(day_names()[$dayIndex], 0, 3) }}</span>
                 @endforeach
             </div>
 
-            <div class="adm-cal__grid">
+                <div class="adm-cal__grid" data-view="{{ $selectedView }}">
                 @foreach($days as $day)
                     @php($dateKey = $day['date']->toDateString())
                     <div class="adm-cal__day"
@@ -218,8 +244,8 @@
                 <label class="adm-field adm-field--full"><span>Comentarios</span><textarea class="adm-textarea" name="comments" data-edit-field="comments" maxlength="2000"></textarea></label>
             </div>
             <div class="adm-reservation-edit-form__actions">
-                <button type="button" class="adm-btn" data-variant="ghost" data-reservation-edit-cancel>Cancelar</button>
-                <button type="submit" class="adm-btn" data-variant="primary">Guardar cambios</button>
+                <button type="button" class="adm-btn" data-variant="ghost" data-reservation-edit-cancel><x-admin.icon name="x" :size="15" />Cancelar</button>
+                <button type="submit" class="adm-btn" data-variant="primary"><x-admin.icon name="check" :size="15" />Guardar cambios</button>
             </div>
         </form>
         <div class="adm-reservation-modal__details">
@@ -244,18 +270,14 @@
                 <span data-reservation-notes></span>
             </div>
         </div>
-        <div class="adm-reservation-modal__footer">
-            <x-admin.icon name="calendar" :size="15" />
-            <span>Reserva de Amaranta Gótico</span>
-        </div>
     </section>
 </div>
 
 <section class="adm-card">
     <div class="adm-card__head">
         <div>
-            <h2 class="adm-card__title">Reservas del mes</h2>
-            <p class="adm-card__subtitle">Todas las reservas de {{ mb_strtolower($monthStart->translatedFormat('F Y')) }}, día a día</p>
+            <h2 class="adm-card__title">Reservas {{ $periodPhrase }}</h2>
+            <p class="adm-card__subtitle">{{ $periodTitle }} · listado diario y horario</p>
         </div>
     </div>
     <div class="adm-card__body adm-card__body--flush">
@@ -282,7 +304,9 @@
                     </div>
                 </div>
             @empty
-                <x-admin.empty icon="calendar" title="No hay reservas este mes" text="Cambia de mes o revisa el listado completo de reservas." />
+                @unless($selectedView === 'dia')
+                    <x-admin.empty icon="calendar" title="No hay reservas en este periodo" text="Prueba otra vista o avanza a otra fecha." />
+                @endunless
             @endforelse
         </div>
     </div>
@@ -303,9 +327,10 @@
             @csrf
             <input type="hidden" name="_create_reservation" value="1">
             <div class="adm-reservation-edit-form__grid">
-                <label class="adm-field"><span>Nombre</span><input class="adm-input" name="customer_name" value="{{ old('customer_name') }}" required maxlength="255" autocomplete="name"></label>
-                <label class="adm-field"><span>Teléfono</span><input class="adm-input" name="phone" value="{{ old('phone') }}" type="tel" maxlength="30" autocomplete="tel"></label>
-                <label class="adm-field"><span>Fecha</span><input class="adm-input" name="date" type="date" value="{{ old('date', $isCurrentMonth ? now()->toDateString() : $monthStart->format('Y-m-01')) }}" required></label>
+                <label class="adm-field adm-field--full adm-client-picker"><span>Cliente</span><div class="adm-client-picker__control" data-client-picker><input class="adm-input" name="customer_name" value="{{ old('customer_name') }}" data-client-search role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="adm-calendar-clients" aria-haspopup="listbox" placeholder="Busca un cliente o escribe un nombre nuevo" required maxlength="255" autocomplete="off"><div class="adm-client-picker__menu" id="adm-calendar-clients" data-client-menu role="listbox" aria-label="Clientes" hidden>@foreach($clients as $client)<button type="button" class="adm-client-picker__option" role="option" aria-selected="false" data-client-option data-client-id="{{ $client->id }}" data-client-name="{{ $client->name }}" data-client-phone="{{ $client->phone }}" data-client-email="{{ $client->email }}"><span class="adm-client-picker__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($client->name, 0, 1)) }}</span><span class="adm-client-picker__identity"><strong>{{ $client->name }}</strong><small>{{ $client->phone ?: ($client->email ?: 'Cliente') }}</small></span><span class="adm-client-picker__check" aria-hidden="true"><x-admin.icon name="check" :size="15" /></span></button>@endforeach<p class="adm-client-picker__empty" data-client-empty hidden>No hay clientes con ese nombre. Puedes escribirlo y crear su ficha al guardar.</p></div></div><input type="hidden" name="client_id" value="{{ old('client_id') }}" data-client-id><small data-client-hint>Selecciona un cliente para completar sus datos o escribe un nombre nuevo para crear su ficha junto con la reserva.</small></label>
+                <label class="adm-field"><span>Teléfono</span><input class="adm-input" name="phone" value="{{ old('phone') }}" type="tel" maxlength="30" autocomplete="tel" data-client-phone></label>
+                <label class="adm-field"><span>Email</span><input class="adm-input" name="email" value="{{ old('email') }}" type="email" maxlength="150" autocomplete="email" data-client-email></label>
+                <label class="adm-field"><span>Fecha</span><input class="adm-input" name="date" type="date" value="{{ old('date', $selectedView === 'dia' ? $anchorDate->toDateString() : ($isCurrentMonth ? now()->toDateString() : $monthStart->format('Y-m-01'))) }}" required></label>
                 <label class="adm-field"><span>Hora</span><input class="adm-input" name="time" type="time" value="{{ old('time', '13:00') }}" required></label>
                 <label class="adm-field"><span>Personas</span><input class="adm-input" name="party_size" type="number" min="1" max="100" value="{{ old('party_size', 2) }}" required></label>
                 <label class="adm-field"><span>Niños</span><input class="adm-input" name="children_count" type="number" min="0" max="100" value="{{ old('children_count', 0) }}" required></label>

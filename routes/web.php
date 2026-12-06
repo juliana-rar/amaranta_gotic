@@ -59,6 +59,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/clientes', [ClientController::class, 'index'])->name('admin.clients');
 
     Route::view('/configuracion', 'admin.settings')->name('admin.settings');
+    Route::get('/clientes/{client}/detalle', [ClientController::class, 'show'])->name('admin.clients.show');
+    Route::patch('/clientes/{client}/notas', [ClientController::class, 'updateNotes'])->name('admin.clients.notes');
 
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('admin.profile');
     Route::post('/perfil', [ProfileController::class, 'update'])->name('admin.profile.update');

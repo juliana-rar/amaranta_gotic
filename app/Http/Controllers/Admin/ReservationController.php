@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Client;
 use App\Models\Reservation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReservationController extends Controller
 {
@@ -13,7 +15,9 @@ class ReservationController extends Controller
     {
         $validated = $request->validate([
             'customer_name' => 'required|string|max:255',
+            'client_id' => 'nullable|exists:clients,id',
             'phone' => 'nullable|string|max:30',
+            'email' => 'nullable|email|max:150',
             'date' => 'required|date',
             'time' => ['required', 'regex:/^(?:[01]\d|2[0-3]):[0-5]\d$/'],
             'party_size' => 'required|integer|min:1|max:100',
@@ -23,7 +27,39 @@ class ReservationController extends Controller
             'comments' => 'nullable|string|max:2000',
         ]);
 
-        Reservation::create($validated + ['status' => 'pendiente']);
+        DB::transaction(function () use ($validated): void {
+            $client = ! empty($validated['client_id'])
+                ? Client::findOrFail($validated['client_id'])
+                : null;
+
+            if (! $client) {
+                $clientQuery = Client::query();
+                $phone = trim((string) ($validated['phone'] ?? ''));
+
+                if ($phone !== '') {
+                    $client = $clientQuery->where('phone', $phone)->first();
+                }
+
+                if (! $client) {
+                    $clientQuery = Client::query()->whereRaw('LOWER(name) = ?', [mb_strtolower(trim($validated['customer_name']))]);
+                    $phone !== '' ? $clientQuery->where('phone', $phone) : $clientQuery->whereNull('phone');
+                    $client = $clientQuery->first();
+                }
+
+                $client ??= new Client();
+            }
+
+            $client->name = $validated['customer_name'];
+            $client->phone = $validated['phone'] ?? null;
+            if (filled($validated['email'] ?? null)) {
+                $client->email = $validated['email'];
+            }
+            $client->save();
+
+            $reservationData = collect($validated)->except('email')->all();
+            $reservationData['client_id'] = $client->id;
+            Reservation::create($reservationData + ['status' => 'pendiente']);
+        });
 
         return redirect()->route('admin.calendar', ['mes' => substr($validated['date'], 0, 7)])
             ->with('saved', 'Reserva creada correctamente.');

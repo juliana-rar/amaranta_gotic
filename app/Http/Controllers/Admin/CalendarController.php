@@ -23,13 +23,20 @@ class CalendarController extends Controller
         $selectedStatus = in_array($statusParam, ['pendiente', 'confirmada', 'cancelada', 'completada'], true)
             ? $statusParam
             : '';
+        $occasionOptions = ['cumpleanos', 'aniversario', 'cena_empresa', 'celebracion', 'comunion', 'otro'];
+        $occasionParam = (string) $request->query('ocasion', '');
+        $selectedOccasion = in_array($occasionParam, $occasionOptions, true) ? $occasionParam : '';
 
-        $reservations = Reservation::whereDate('date', '>=', $monthStart->toDateString())
+        $monthReservations = Reservation::whereDate('date', '>=', $monthStart->toDateString())
             ->whereDate('date', '<=', $monthEnd->toDateString())
-            ->when($selectedStatus !== '', fn ($query) => $query->where('status', $selectedStatus))
-            ->orderBy('date')
-            ->orderBy('time')
             ->get();
+        $monthStatusCounts = $monthReservations->countBy('status');
+        $monthOccasionCounts = $monthReservations->filter(fn (Reservation $reservation) => $reservation->occasion !== null)->countBy('occasion');
+
+        $reservations = $monthReservations
+            ->when($selectedStatus !== '', fn ($items) => $items->where('status', $selectedStatus))
+            ->when($selectedOccasion !== '', fn ($items) => $items->where('occasion', $selectedOccasion))
+            ->sortBy([['date', 'asc'], ['time', 'asc']])->values();
 
         $byDay = $reservations->groupBy(fn (Reservation $reservation) => $reservation->date->toDateString());
 
@@ -58,6 +65,11 @@ class CalendarController extends Controller
             'currentMonth' => now()->format('Y-m'),
             'isCurrentMonth' => $monthStart->isSameMonth(now()),
             'selectedStatus' => $selectedStatus,
+            'selectedOccasion' => $selectedOccasion,
+            'occasionOptions' => $occasionOptions,
+            'monthOccasionCounts' => $monthOccasionCounts,
+            'monthStatusCounts' => $monthStatusCounts,
+            'allMonthCount' => $monthStatusCounts->sum(),
             'stats' => [
                 'total' => $reservations->count(),
                 'guests' => $reservations->sum('party_size'),

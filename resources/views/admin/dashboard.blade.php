@@ -5,25 +5,17 @@
 
 @section('content')
 @php
-    $hour = (int) now()->format('G');
-    $greeting = $hour < 12 ? 'Buenos días' : ($hour < 20 ? 'Buenas tardes' : 'Buenas noches');
-    $firstName = explode(' ', trim((string) auth()->user()->name))[0] ?? auth()->user()->username;
     $todayTotal = $todayReservations->sum('party_size');
     $weekTotal = $chart->sum('count');
 @endphp
 
 <section class="adm-hero">
-    <div class="adm-hero__text">
-        <span class="adm-eyebrow">{{ now()->translatedFormat('l, j \d\e F') }}</span>
-        <h1>{{ $greeting }}, {{ $firstName }}</h1>
-        <p>El estado de las reservas y el servicio de hoy, en un vistazo.</p>
-    </div>
     <div class="adm-hero__actions">
         <a href="/" target="_blank" rel="noopener" class="adm-btn" data-variant="secondary">
             <x-admin.icon name="external" :size="16" />
             Ver la web
         </a>
-        <a href="/admin/reservas" class="adm-btn" data-variant="primary">
+        <a href="/admin/calendario" class="adm-btn" data-variant="primary">
             <x-admin.icon name="calendar" :size="16" />
             Gestionar reservas
         </a>
@@ -83,7 +75,7 @@
                 <h2 class="adm-card__title">Reservas de los últimos 7 días</h2>
                 <p class="adm-card__subtitle">Solicitudes con estado pendiente o confirmada</p>
             </div>
-            <a href="/admin/reservas" class="adm-link">Ver todas <x-admin.icon name="arrow-right" :size="14" /></a>
+            <a href="/admin/calendario" class="adm-link">Ver todas <x-admin.icon name="arrow-right" :size="14" /></a>
         </div>
         <div class="adm-card__body">
             <div class="adm-chart">
@@ -147,7 +139,7 @@
                 @endforelse
             </div>
 
-            <a href="/admin/reservas" class="adm-btn adm-btn--block" data-variant="ghost">
+            <a href="/admin/calendario" class="adm-btn adm-btn--block" data-variant="ghost">
                 Gestionar reservas
                 <x-admin.icon name="arrow-right" :size="15" />
             </a>
@@ -162,7 +154,7 @@
                 <h2 class="adm-card__title">Próximas reservas</h2>
                 <p class="adm-card__subtitle">Las siguientes mesas confirmadas o pendientes</p>
             </div>
-            <a href="/admin/reservas" class="adm-link">Ver todas <x-admin.icon name="arrow-right" :size="14" /></a>
+            <a href="/admin/calendario" class="adm-link">Ver todas <x-admin.icon name="arrow-right" :size="14" /></a>
         </div>
         <div class="adm-table-scroll">
             <table class="adm-table adm-table--roomy">
@@ -219,7 +211,7 @@
                 <h2 class="adm-card__title">Actividad reciente</h2>
                 <p class="adm-card__subtitle">Últimas reservas recibidas</p>
             </div>
-            <a href="/admin/reservas" class="adm-link">Ver todo</a>
+            <a href="/admin/calendario" class="adm-link">Ver calendario</a>
         </div>
         <div class="adm-card__body adm-card__body--flush">
             <div class="adm-activity adm-activity--split">

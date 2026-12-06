@@ -10,7 +10,7 @@
     subtitle="Consulta quién reserva, cuántas veces ha venido y todas sus fechas registradas."
 >
     <x-slot:actions>
-        <a href="/admin/reservas" class="adm-btn" data-variant="secondary">
+        <a href="/admin/calendario" class="adm-btn" data-variant="secondary">
             <x-admin.icon name="list" :size="16" />
             Ver reservas
         </a>

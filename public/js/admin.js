@@ -164,121 +164,12 @@
 
     document.addEventListener('click', () => closePops());
 
-    /* -----------------------------------------------------
-       Command palette
-       ----------------------------------------------------- */
-
-    const command = $('[data-command]');
-    const commandInput = $('[data-command-input]');
-    const commandItems = $$('[data-command-item]');
-    const commandEmpty = $('[data-command-empty]');
-    let commandSelection = 0;
-    let commandVisible = commandItems.slice();
-    let lastFocused = null;
-
-    function paintCommandSelection() {
-        commandVisible.forEach((item, index) => {
-            item.dataset.selected = index === commandSelection ? 'true' : 'false';
-        });
-
-        if (commandVisible[commandSelection]) {
-            commandVisible[commandSelection].scrollIntoView({ block: 'nearest' });
-        }
-    }
-
-    function filterCommand(query) {
-        const terms = norm(query).split(/\s+/).filter(Boolean);
-
-        commandVisible = commandItems.filter((item) => {
-            const haystack = norm(item.dataset.keywords + ' ' + item.textContent);
-
-            return terms.every((term) => haystack.includes(term));
-        });
-
-        commandItems.forEach((item) => {
-            item.hidden = !commandVisible.includes(item);
-        });
-
-        commandSelection = 0;
-        if (commandEmpty) {
-            commandEmpty.hidden = commandVisible.length > 0;
-        }
-        paintCommandSelection();
-    }
-
-    function openCommand() {
-        if (!command) {
-            return;
-        }
-
-        lastFocused = document.activeElement;
-        closePops();
-        command.hidden = false;
-        document.body.style.overflow = 'hidden';
-
-        if (commandInput) {
-            commandInput.value = '';
-            filterCommand('');
-            window.requestAnimationFrame(() => commandInput.focus());
-        }
-    }
-
-    function closeCommand() {
-        if (!command) {
-            return;
-        }
-
-        command.hidden = true;
-        document.body.style.overflow = '';
-
-        if (lastFocused && typeof lastFocused.focus === 'function') {
-            lastFocused.focus();
-        }
-    }
-
-    if (command) {
-        $$('[data-command-open]').forEach((button) => button.addEventListener('click', openCommand));
-        $$('[data-command-close]').forEach((element) => element.addEventListener('click', closeCommand));
-
-        if (commandInput) {
-            commandInput.addEventListener('input', () => filterCommand(commandInput.value));
-
-            commandInput.addEventListener('keydown', (event) => {
-                if (event.key === 'ArrowDown') {
-                    event.preventDefault();
-                    commandSelection = Math.min(commandSelection + 1, commandVisible.length - 1);
-                    paintCommandSelection();
-                } else if (event.key === 'ArrowUp') {
-                    event.preventDefault();
-                    commandSelection = Math.max(commandSelection - 1, 0);
-                    paintCommandSelection();
-                } else if (event.key === 'Enter') {
-                    event.preventDefault();
-                    if (commandVisible[commandSelection]) {
-                        window.location.href = commandVisible[commandSelection].getAttribute('href');
-                    }
-                }
-            });
-        }
-
-        filterCommand('');
-    }
-
     document.addEventListener('keydown', (event) => {
-        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-            event.preventDefault();
-            if (command && command.hidden) {
-                openCommand();
-            } else {
-                closeCommand();
-            }
-        }
-
         if (event.key === 'Escape') {
-            closeCommand();
             closePops();
             closeConfirm();
             closeReservationModal();
+            closeCreateReservation();
             closeClientModal();
             closeMobileSidebar();
         }
@@ -344,13 +235,31 @@
     const reservationEditCancel = $('[data-reservation-edit-cancel]', reservationModal || document);
     const reservationDeleteForm = $('[data-reservation-delete-form]', reservationModal || document);
     const reservationCallLink = $('[data-reservation-call]', reservationModal || document);
+    const reservationOccasionRow = $('[data-reservation-occasion-row]', reservationModal || document);
+    const reservationOccasionLabel = $('[data-reservation-occasion-label]', reservationModal || document);
     let reservationModalReturnFocus = null;
+    let reservationModalAnchorPosition = null;
 
     function setReservationEditMode(editing) {
         if (reservationDetails) reservationDetails.hidden = editing;
         if (reservationEditForm) reservationEditForm.hidden = !editing;
         if (reservationEditToggle) reservationEditToggle.hidden = editing;
         if (reservationDeleteForm) reservationDeleteForm.hidden = editing;
+        if (reservationModalDialog) {
+            if (editing) {
+                const left = Math.max(12, (window.innerWidth - reservationModalDialog.offsetWidth) / 2);
+                reservationModalDialog.style.left = `${left}px`;
+                reservationModalDialog.style.top = '12px';
+                reservationModalDialog.style.maxHeight = 'calc(100vh - 24px)';
+                reservationModalDialog.scrollTop = 0;
+            } else {
+                reservationModalDialog.style.maxHeight = '';
+                if (reservationModalAnchorPosition) {
+                    reservationModalDialog.style.left = `${reservationModalAnchorPosition.left}px`;
+                    reservationModalDialog.style.top = `${reservationModalAnchorPosition.top}px`;
+                }
+            }
+        }
     }
 
     function closeReservationModal() {
@@ -447,12 +356,18 @@
                     children_count: get('reservationChildren'),
                     high_chair_count: get('reservationHighChairs'),
                     status: get('reservationStatus'),
+                    occasion: get('reservationOccasion'),
                     comments: get('reservationComments'),
                 };
                 field.value = values[key] ?? '';
             });
         }
-        if (reservationDeleteForm) reservationDeleteForm.action = updateUrl;
+        if (reservationOccasionRow && reservationOccasionLabel) {
+            const occasionLabel = get('reservationOccasionLabel');
+            reservationOccasionRow.hidden = occasionLabel === '';
+            reservationOccasionLabel.textContent = occasionLabel;
+        }
+        if (reservationDeleteForm) reservationDeleteForm.action = get('reservationDeleteUrl');
         setReservationEditMode(false);
 
         reservationModalReturnFocus = document.activeElement;
@@ -469,6 +384,7 @@
         if (top + dialogHeight > window.innerHeight - margin) top = anchor.top - dialogHeight - 10;
         top = Math.max(margin, Math.min(top, window.innerHeight - dialogHeight - margin));
         if (reservationModalDialog) {
+            reservationModalAnchorPosition = { left, top };
             reservationModalDialog.style.left = `${left}px`;
             reservationModalDialog.style.top = `${top}px`;
         }
@@ -744,6 +660,56 @@
             search.addEventListener('input', apply);
         }
         filters.forEach((filter) => filter.addEventListener('change', apply));
+    }
+
+    /* -----------------------------------------------------
+       Crear reserva desde el calendario
+       ----------------------------------------------------- */
+
+    const createReservationModal = $('[data-create-reservation-modal]');
+    const createReservationDialog = $('.adm-create-reservation__dialog', createReservationModal || document);
+    let createReservationReturnFocus = null;
+
+    function openCreateReservation() {
+        if (!createReservationModal) return;
+        createReservationReturnFocus = document.activeElement;
+        createReservationModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        window.requestAnimationFrame(() => {
+            const firstField = $('input[name="customer_name"]', createReservationDialog || document);
+            if (firstField) firstField.focus();
+        });
+    }
+
+    function closeCreateReservation() {
+        if (!createReservationModal || createReservationModal.hidden) return;
+        createReservationModal.hidden = true;
+        document.body.style.overflow = '';
+        if (createReservationReturnFocus && typeof createReservationReturnFocus.focus === 'function') {
+            createReservationReturnFocus.focus();
+        }
+    }
+
+    $$('[data-create-reservation-open]').forEach((button) => button.addEventListener('click', openCreateReservation));
+    $$('[data-create-reservation-close]').forEach((element) => element.addEventListener('click', closeCreateReservation));
+    if (createReservationModal && createReservationModal.dataset.autoOpen === 'true') {
+        openCreateReservation();
+    }
+    if (createReservationDialog) {
+        createReservationDialog.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab') return;
+            const focusable = $$('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])', createReservationDialog)
+                .filter((element) => element.getClientRects().length > 0);
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
     }
 
     $$('[data-table-block]').forEach(initTable);

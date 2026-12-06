@@ -58,13 +58,9 @@
 
             <div class="adm-nav__group">
                 <span class="adm-nav__label">Gestión</span>
-                <a href="/admin/calendario" class="adm-nav__item" data-active="{{ request()->routeIs('admin.calendar*') ? 'true' : 'false' }}" title="Calendario">
+                <a href="/admin/calendario" class="adm-nav__item" data-active="{{ request()->routeIs('admin.calendar*') ? 'true' : 'false' }}" title="Calendario y reservas">
                     <span class="adm-nav__icon"><x-admin.icon name="calendar" :size="19" /></span>
                     <span class="adm-nav__text">Calendario</span>
-                </a>
-                <a href="/admin/reservas" class="adm-nav__item" data-active="{{ request()->routeIs('admin.reservations*') ? 'true' : 'false' }}" title="Reservas">
-                    <span class="adm-nav__icon"><x-admin.icon name="list" :size="19" /></span>
-                    <span class="adm-nav__text">Reservas</span>
                     @if($pendingBadge > 0)
                         <span class="adm-nav__badge" data-tone="warning">{{ $pendingBadge }}</span>
                     @endif
@@ -111,119 +107,65 @@
                 </a>
             </div>
         </nav>
+
+        <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
+                    aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+                <span class="adm-nav__icon">
+                    <span data-theme-icon="sun"><x-admin.icon name="sun" :size="18" /></span>
+                    <span data-theme-icon="moon"><x-admin.icon name="moon" :size="18" /></span>
+                </span>
+                <span class="adm-nav__text">Tema claro/oscuro</span>
+            </button>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
+                        aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
+                    <span class="adm-nav__icon"><x-admin.icon name="bell" :size="18" />
+                        @if($pendingBadge > 0)<span class="adm-bell__dot"></span>@endif
+                    </span>
+                    <span class="adm-nav__text">Notificaciones</span>
+                    @if($pendingBadge > 0)<span class="adm-nav__badge" data-tone="warning">{{ $pendingBadge }}</span>@endif
+                </button>
+                <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
+                    <div class="adm-pop__head"><div><strong>Notificaciones</strong><small>{{ $pendingBadge }} reserva{{ $pendingBadge === 1 ? '' : 's' }} pendiente{{ $pendingBadge === 1 ? '' : 's' }}</small></div><a href="/admin/calendario" class="adm-link">Ver calendario</a></div>
+                    <div class="adm-pop__body">
+                        @forelse($adminNotifications ?? [] as $notification)
+                            <a href="{{ route('admin.calendar', ['mes' => $notification->date->format('Y-m')]) }}#agenda-{{ $notification->date->toDateString() }}" class="adm-notif">
+                                <span class="adm-notif__icon"><x-admin.icon name="calendar" :size="16" /></span>
+                                <span class="adm-notif__text"><strong>{{ $notification->customer_name }}</strong><small>{{ $notification->date->format('d/m') }} · {{ substr((string) $notification->time, 0, 5) }} · {{ $notification->party_size }} pers.</small></span>
+                                <x-admin.status :status="$notification->status" />
+                            </a>
+                        @empty
+                            <div class="adm-pop__empty"><x-admin.icon name="check-circle" :size="20" /><span>No hay reservas pendientes.</span></div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+
+            <a href="/" target="_blank" rel="noopener" class="adm-nav__item" title="Ver la web">
+                <span class="adm-nav__icon"><x-admin.icon name="external" :size="18" /></span><span class="adm-nav__text">Ver la web</span>
+            </a>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
+                    <span class="adm-nav__icon"><span class="adm-avatar">{{ $adminInitials }}</span></span>
+                    <span class="adm-nav__text">{{ $adminUser->name }}</span><x-admin.icon name="chevron-down" :size="15" />
+                </button>
+                <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
+                    <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">{{ $adminInitials }}</span><div><strong>{{ $adminUser->name }}</strong><small>{{ $adminUser->email }}</small></div></div>
+                    <a href="/admin/perfil" class="adm-menu-item"><x-admin.icon name="user" :size="17" /><span>Mi perfil</span></a>
+                    <a href="/admin/contenido" class="adm-menu-item"><x-admin.icon name="settings" :size="17" /><span>Configuración del sitio</span></a>
+                    <form method="POST" action="/logout" class="adm-menu-form">@csrf<button type="submit" class="adm-menu-item adm-menu-item--danger"><x-admin.icon name="logout" :size="17" /><span>Cerrar sesión</span></button></form>
+                </div>
+            </div>
+        </div>
     </aside>
 
     <div class="adm-backdrop" data-sidebar-backdrop hidden></div>
 
+    <button type="button" class="adm-mobile-menu" data-sidebar-open aria-label="Abrir menú" title="Abrir menú"><x-admin.icon name="menu" :size="20" /></button>
     <div class="adm-main">
-        <header class="adm-topbar">
-            <button type="button" class="adm-icon-btn adm-topbar__menu" data-sidebar-open
-                    aria-label="Abrir menú" title="Abrir menú">
-                <x-admin.icon name="menu" :size="20" />
-            </button>
-
-            <div class="adm-topbar__crumb" aria-label="Ruta de navegación">
-                <a href="/admin">Panel</a>
-                <x-admin.icon name="chevron-right" :size="13" />
-                <strong>@yield('crumb', 'Panel')</strong>
-            </div>
-
-            <div class="adm-topbar__actions">
-                <button type="button" class="adm-searchbtn" data-command-open aria-label="Buscar en el panel">
-                    <x-admin.icon name="search" :size="16" />
-                    <span>Buscar en el panel</span>
-                    <kbd>Ctrl K</kbd>
-                </button>
-
-                <button type="button" class="adm-icon-btn adm-theme-toggle" data-theme-toggle
-                        aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
-                    <span data-theme-icon="sun"><x-admin.icon name="sun" :size="18" /></span>
-                    <span data-theme-icon="moon"><x-admin.icon name="moon" :size="18" /></span>
-                </button>
-
-                <a href="/" target="_blank" rel="noopener" class="adm-icon-btn adm-topbar__site"
-                   title="Ver la web" aria-label="Ver la web">
-                    <x-admin.icon name="external" :size="18" />
-                </a>
-
-                <div class="adm-pop" data-pop>
-                    <button type="button" class="adm-icon-btn adm-bell" data-pop-trigger="notifications"
-                            aria-label="Notificaciones" aria-expanded="false">
-                        <x-admin.icon name="bell" :size="18" />
-                        @if($pendingBadge > 0)
-                            <span class="adm-bell__dot"></span>
-                        @endif
-                    </button>
-                    <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
-                        <div class="adm-pop__head">
-                            <div>
-                                <strong>Notificaciones</strong>
-                                <small>{{ $pendingBadge }} reserva{{ $pendingBadge === 1 ? '' : 's' }} pendiente{{ $pendingBadge === 1 ? '' : 's' }}</small>
-                            </div>
-                            <a href="/admin/reservas" class="adm-link">Ver todas</a>
-                        </div>
-                        <div class="adm-pop__body">
-                            @forelse($adminNotifications ?? [] as $notification)
-                                <a href="/admin/reservas" class="adm-notif">
-                                    <span class="adm-notif__icon"><x-admin.icon name="calendar" :size="16" /></span>
-                                    <span class="adm-notif__text">
-                                        <strong>{{ $notification->customer_name }}</strong>
-                                        <small>{{ $notification->date->format('d/m') }} · {{ substr((string) $notification->time, 0, 5) }} · {{ $notification->party_size }} pers.</small>
-                                    </span>
-                                    <x-admin.status :status="$notification->status" />
-                                </a>
-                            @empty
-                                <div class="adm-pop__empty">
-                                    <x-admin.icon name="check-circle" :size="20" />
-                                    <span>No hay reservas pendientes.</span>
-                                </div>
-                            @endforelse
-                        </div>
-                    </div>
-                </div>
-
-                <div class="adm-pop" data-pop>
-                    <button type="button" class="adm-userbtn" data-pop-trigger="user"
-                            aria-label="Cuenta de usuario" aria-expanded="false">
-                        <span class="adm-avatar">{{ $adminInitials }}</span>
-                        <span class="adm-userbtn__meta">
-                            <strong>{{ $adminUser->name }}</strong>
-                            <small>Administrador</small>
-                        </span>
-                        <x-admin.icon name="chevron-down" :size="15" />
-                    </button>
-                    <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
-                        <div class="adm-pop__account">
-                            <span class="adm-avatar adm-avatar--lg">{{ $adminInitials }}</span>
-                            <div>
-                                <strong>{{ $adminUser->name }}</strong>
-                                <small>{{ $adminUser->email }}</small>
-                            </div>
-                        </div>
-                        <a href="/admin/perfil" class="adm-menu-item">
-                            <x-admin.icon name="user" :size="17" />
-                            <span>Mi perfil</span>
-                        </a>
-                        <a href="/admin/contenido" class="adm-menu-item">
-                            <x-admin.icon name="settings" :size="17" />
-                            <span>Configuración del sitio</span>
-                        </a>
-                        <a href="/" target="_blank" rel="noopener" class="adm-menu-item">
-                            <x-admin.icon name="external" :size="17" />
-                            <span>Ver la web</span>
-                        </a>
-                        <form method="POST" action="/logout" class="adm-menu-form">
-                            @csrf
-                            <button type="submit" class="adm-menu-item adm-menu-item--danger">
-                                <x-admin.icon name="logout" :size="17" />
-                                <span>Cerrar sesión</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </header>
-
         <main class="adm-content" id="adm-main">
             @yield('content')
         </main>
@@ -233,68 +175,6 @@
             <span class="adm-footer__dot"></span>
             <span>Panel de administración</span>
         </footer>
-    </div>
-</div>
-
-<div class="adm-command" data-command hidden>
-    <div class="adm-command__backdrop" data-command-close></div>
-    <div class="adm-command__dialog" role="dialog" aria-modal="true" aria-label="Buscar en el panel">
-        <div class="adm-command__input">
-            <x-admin.icon name="search" :size="18" />
-            <input type="search" placeholder="Buscar secciones y acciones…" data-command-input autocomplete="off">
-            <kbd>Esc</kbd>
-        </div>
-        <div class="adm-command__list" data-command-list>
-            <a href="/admin" class="adm-command__item" data-command-item data-keywords="panel inicio dashboard resumen">
-                <span class="adm-command__icon"><x-admin.icon name="dashboard" :size="17" /></span>
-                <span><strong>Panel</strong><small>Resumen general y actividad</small></span>
-            </a>
-            <a href="/admin/reservas" class="adm-command__item" data-command-item data-keywords="reservas reservar mesas clientes">
-                <span class="adm-command__icon"><x-admin.icon name="list" :size="17" /></span>
-                <span><strong>Reservas</strong><small>Consulta y confirma reservas</small></span>
-            </a>
-            <a href="/admin/calendario" class="adm-command__item" data-command-item data-keywords="calendario mes fechas agenda reservas">
-                <span class="adm-command__icon"><x-admin.icon name="calendar" :size="17" /></span>
-                <span><strong>Calendario</strong><small>Todas las reservas por mes</small></span>
-            </a>
-            <a href="/admin/clientes" class="adm-command__item" data-command-item data-keywords="clientes comensales historial frecuencia">
-                <span class="adm-command__icon"><x-admin.icon name="users" :size="17" /></span>
-                <span><strong>Clientes</strong><small>Historial y frecuencia de reservas</small></span>
-            </a>
-            <a href="/admin/platos" class="adm-command__item" data-command-item data-keywords="carta platos menu precios">
-                <span class="adm-command__icon"><x-admin.icon name="book-open" :size="17" /></span>
-                <span><strong>Carta</strong><small>Platos, precios y fotografías</small></span>
-            </a>
-            <a href="/admin/galeria" class="adm-command__item" data-command-item data-keywords="galeria fotos imagenes carrusel">
-                <span class="adm-command__icon"><x-admin.icon name="image" :size="17" /></span>
-                <span><strong>Galería</strong><small>Fotos del carrusel de portada</small></span>
-            </a>
-            <a href="/admin/testimonios" class="adm-command__item" data-command-item data-keywords="opiniones testimonios clientes">
-                <span class="adm-command__icon"><x-admin.icon name="message" :size="17" /></span>
-                <span><strong>Opiniones</strong><small>Frases de los comensales</small></span>
-            </a>
-            <a href="/admin/contenido" class="adm-command__item" data-command-item data-keywords="contenido portada historia contacto configuracion">
-                <span class="adm-command__icon"><x-admin.icon name="file-text" :size="17" /></span>
-                <span><strong>Contenido web</strong><small>Portada, historia y contacto</small></span>
-            </a>
-            <a href="/admin/textos" class="adm-command__item" data-command-item data-keywords="textos traducciones palabras">
-                <span class="adm-command__icon"><x-admin.icon name="type" :size="17" /></span>
-                <span><strong>Textos de la web</strong><small>Etiquetas y mensajes</small></span>
-            </a>
-            <a href="/admin/horarios" class="adm-command__item" data-command-item data-keywords="horarios apertura turnos">
-                <span class="adm-command__icon"><x-admin.icon name="clock" :size="17" /></span>
-                <span><strong>Horarios</strong><small>Turnos y apertura por día</small></span>
-            </a>
-            <a href="/admin/perfil" class="adm-command__item" data-command-item data-keywords="perfil cuenta usuario contraseña">
-                <span class="adm-command__icon"><x-admin.icon name="user" :size="17" /></span>
-                <span><strong>Mi perfil</strong><small>Datos de acceso y contraseña</small></span>
-            </a>
-        </div>
-        <div class="adm-command__empty" data-command-empty hidden>No hemos encontrado nada con ese nombre.</div>
-        <div class="adm-command__foot">
-            <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
-            <span><kbd>Esc</kbd> cerrar</span>
-        </div>
     </div>
 </div>
 

@@ -8,7 +8,7 @@ class Reservation extends Model
 {
     protected $fillable = [
         'customer_name', 'phone', 'date', 'time', 'party_size',
-        'children_count', 'high_chair_count', 'comments', 'status',
+        'children_count', 'high_chair_count', 'comments', 'occasion', 'status',
     ];
 
     protected $casts = [

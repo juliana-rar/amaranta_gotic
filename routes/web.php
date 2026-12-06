@@ -52,12 +52,10 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::post('/platos', [DishController::class, 'store'])->name('admin.dishes.store');
     Route::delete('/platos/{dish}', [DishController::class, 'destroy'])->name('admin.dishes.destroy');
 
-    Route::get('/reservas', [AdminReservationController::class, 'index'])->name('admin.reservations');
-    Route::patch('/reservas/{reservation}', [AdminReservationController::class, 'update'])->name('admin.reservations.update');
-    Route::patch('/reservas/{reservation}/estado', [AdminReservationController::class, 'updateStatus'])->name('admin.reservations.status');
-    Route::delete('/reservas/{reservation}', [AdminReservationController::class, 'destroy'])->name('admin.reservations.destroy');
-
     Route::get('/calendario', [CalendarController::class, 'index'])->name('admin.calendar');
+    Route::post('/calendario/reservas', [AdminReservationController::class, 'store'])->name('admin.calendar.reservations.store');
+    Route::patch('/calendario/reservas/{reservation}', [AdminReservationController::class, 'update'])->name('admin.calendar.reservations.update');
+    Route::delete('/calendario/reservas/{reservation}', [AdminReservationController::class, 'destroy'])->name('admin.calendar.reservations.destroy');
     Route::get('/clientes', [ClientController::class, 'index'])->name('admin.clients');
 
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('admin.profile');

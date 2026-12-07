@@ -48,16 +48,18 @@
         </div>
 
         <nav class="adm-nav" aria-label="Secciones del panel">
-            <div class="adm-nav__group">
+            @if($adminUser->canAccess('dashboard'))<div class="adm-nav__group">
                 <span class="adm-nav__label">Principal</span>
                 <a href="/admin" class="adm-nav__item" data-active="{{ request()->routeIs('admin.dashboard') ? 'true' : 'false' }}" title="Panel">
                     <span class="adm-nav__icon"><x-admin.icon name="dashboard" :size="19" /></span>
                     <span class="adm-nav__text">Panel</span>
                 </a>
-            </div>
+            </div>@endif
 
+            @if(collect(['calendar','clients','dishes','gallery','testimonials'])->contains(fn($permission) => $adminUser->canAccess($permission)))
             <div class="adm-nav__group">
                 <span class="adm-nav__label">Gestión</span>
+                @if($adminUser->canAccess('calendar'))
                 <a href="/admin/calendario" class="adm-nav__item" data-active="{{ request()->routeIs('admin.calendar*') ? 'true' : 'false' }}" title="Calendario y reservas">
                     <span class="adm-nav__icon"><x-admin.icon name="calendar" :size="19" /></span>
                     <span class="adm-nav__text">Calendario</span>
@@ -65,24 +67,35 @@
                         <span class="adm-nav__badge" data-tone="warning">{{ $pendingBadge }}</span>
                     @endif
                 </a>
+                @endif
+                @if($adminUser->canAccess('clients'))
                 <a href="/admin/clientes" class="adm-nav__item" data-active="{{ request()->routeIs('admin.clients*') ? 'true' : 'false' }}" title="Clientes">
                     <span class="adm-nav__icon"><x-admin.icon name="users" :size="19" /></span>
                     <span class="adm-nav__text">Clientes</span>
                 </a>
+                @endif
+                @if($adminUser->canAccess('dishes'))
                 <a href="/admin/platos" class="adm-nav__item" data-active="{{ request()->routeIs('admin.dishes*') ? 'true' : 'false' }}" title="Carta">
                     <span class="adm-nav__icon"><x-admin.icon name="book-open" :size="19" /></span>
                     <span class="adm-nav__text">Carta</span>
                 </a>
+                @endif
+                @if($adminUser->canAccess('gallery'))
                 <a href="/admin/galeria" class="adm-nav__item" data-active="{{ request()->routeIs('admin.gallery*') ? 'true' : 'false' }}" title="Galería">
                     <span class="adm-nav__icon"><x-admin.icon name="image" :size="19" /></span>
                     <span class="adm-nav__text">Galería</span>
                 </a>
+                @endif
+                @if($adminUser->canAccess('testimonials'))
                 <a href="/admin/testimonios" class="adm-nav__item" data-active="{{ request()->routeIs('admin.testimonials*') ? 'true' : 'false' }}" title="Opiniones">
                     <span class="adm-nav__icon"><x-admin.icon name="message" :size="19" /></span>
                     <span class="adm-nav__text">Opiniones</span>
                 </a>
+                @endif
             </div>
+            @endif
 
+            @if(collect(['users','hours','profile','content','texts'])->contains(fn($permission) => $adminUser->canAccess($permission)))
             <div class="adm-nav__group">
                 <span class="adm-nav__label">Sistema</span>
                 <a href="/admin/configuracion" class="adm-nav__item" data-active="{{ request()->routeIs('admin.settings', 'admin.hours*', 'admin.profile*', 'admin.content*', 'admin.texts*') ? 'true' : 'false' }}" title="Configuración">
@@ -90,6 +103,7 @@
                     <span class="adm-nav__text">Configuración</span>
                 </a>
             </div>
+            @endif
         </nav>
 
         <div class="adm-sidebar__utilities" aria-label="Herramientas">
@@ -103,7 +117,7 @@
                 <span class="adm-nav__text">Tema claro/oscuro</span>
             </button>
 
-            <div class="adm-pop" data-pop>
+            @if($adminUser->canAccess('calendar'))<div class="adm-pop" data-pop>
                 <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
                         aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
                     <span class="adm-nav__icon"><x-admin.icon name="bell" :size="18" />
@@ -126,17 +140,17 @@
                         @endforelse
                     </div>
                 </div>
-            </div>
+            </div>@endif
 
             <div class="adm-pop" data-pop>
                 <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
                     <span class="adm-nav__icon"><span class="adm-avatar">{{ $adminInitials }}</span></span>
-                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>{{ $adminUser->name }}</strong><small>Administración</small></span><x-admin.icon name="chevron-down" :size="15" />
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>{{ $adminUser->name }}</strong><small>{{ $adminUser->adminRole?->name ?? 'Personal' }}</small></span><x-admin.icon name="chevron-down" :size="15" />
                 </button>
                 <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
                     <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">{{ $adminInitials }}</span><div><strong>{{ $adminUser->name }}</strong><small>{{ $adminUser->email }}</small></div></div>
-                    <a href="/admin/perfil" class="adm-menu-item"><x-admin.icon name="user" :size="17" /><span>Mi perfil</span></a>
-                    <a href="/admin/configuracion" class="adm-menu-item"><x-admin.icon name="settings" :size="17" /><span>Configuración</span></a>
+                    @if($adminUser->canAccess('profile'))<a href="/admin/perfil" class="adm-menu-item"><x-admin.icon name="user" :size="17" /><span>Mi perfil</span></a>@endif
+                    @if(collect(['users','hours','profile','content','texts'])->contains(fn($permission) => $adminUser->canAccess($permission)))<a href="/admin/configuracion" class="adm-menu-item"><x-admin.icon name="settings" :size="17" /><span>Configuración</span></a>@endif
                     <form method="POST" action="/logout" class="adm-menu-form">@csrf<button type="submit" class="adm-menu-item adm-menu-item--danger"><x-admin.icon name="logout" :size="17" /><span>Cerrar sesión</span></button></form>
                 </div>
             </div>

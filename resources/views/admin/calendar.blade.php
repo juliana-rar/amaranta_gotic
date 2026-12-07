@@ -87,13 +87,13 @@
                 @if($selectedOccasion !== '')<input type="hidden" name="ocasion" value="{{ $selectedOccasion }}">@endif
                 <div class="adm-cal__dropdown adm-cal__dropdown--view" data-calendar-dropdown data-dropdown-kind="view">
                     <button type="button" class="adm-cal__dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar vista del calendario">
-                        <span class="adm-cal__dropdown-copy"><small>Vista</small><strong data-dropdown-current>{{ ['mes' => 'Mes', 'semana' => 'Semana', 'dia' => 'Día'][$selectedView] }}</strong></span>
+                        <span class="adm-cal__dropdown-copy"><strong data-dropdown-current>{{ mb_strtoupper(['mes' => 'Mes', 'semana' => 'Semana', 'dia' => 'Día'][$selectedView]) }}</strong></span>
                         <x-admin.icon name="chevron-down" :size="15" />
                     </button>
                     <input type="hidden" name="vista" value="{{ $selectedView }}" data-dropdown-value>
                     <div class="adm-cal__dropdown-menu" data-dropdown-menu role="listbox" aria-label="Vista del calendario" hidden>
                         @foreach(['mes' => 'Mes', 'semana' => 'Semana', 'dia' => 'Día'] as $viewValue => $viewLabel)
-                            <button type="button" role="option" class="adm-cal__dropdown-option" data-calendar-dropdown-option data-value="{{ $viewValue }}" data-label="{{ $viewLabel }}" aria-selected="{{ $selectedView === $viewValue ? 'true' : 'false' }}">{{ $viewLabel }}</button>
+                            <button type="button" role="option" class="adm-cal__dropdown-option" data-calendar-dropdown-option data-value="{{ $viewValue }}" data-label="{{ mb_strtoupper($viewLabel) }}" aria-selected="{{ $selectedView === $viewValue ? 'true' : 'false' }}">{{ $viewLabel }}</button>
                         @endforeach
                     </div>
                 </div>

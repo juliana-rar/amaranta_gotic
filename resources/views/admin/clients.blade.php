@@ -51,7 +51,6 @@
                         <th data-sort="number">Reservas <x-admin.icon name="sort" :size="12" /></th>
                         <th data-sort="number">Comensales <x-admin.icon name="sort" :size="12" /></th>
                         <th data-sort="text">Última reserva <x-admin.icon name="sort" :size="12" /></th>
-                        <th>Historial</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -99,16 +98,6 @@
                             <td data-sort-value="{{ $client['last_date']->toDateString() }}">
                                 <span class="adm-client-last">{{ $client['last_date']->format('d/m/Y') }}</span>
                                 <span class="adm-table__sub"><x-admin.status :status="$client['last_status']" /></span>
-                            </td>
-                            <td>
-                                <button type="button" class="adm-client-open adm-client-open--history" data-client-open
-                                        data-client-name="{{ $client['name'] }}"
-                                        data-client-phone="{{ $client['phone'] }}"
-                                        data-client-detail-url="{{ route('admin.clients.show', $client['id']) }}"
-                                        data-client-notes-url="{{ route('admin.clients.notes', $client['id']) }}">
-                                    <x-admin.icon name="clock" :size="14" />
-                                    Ver ficha y visitas
-                                </button>
                             </td>
                         </tr>
                     @endforeach

@@ -60,12 +60,13 @@ class AuthController extends Controller
             'name' => $credentials['username'],
             'email' => $credentials['username'].'@amaranta.local',
             'password' => $credentials['password'],
+            'admin_role_id' => \App\Models\AdminRole::where('slug', 'camarero')->value('id'),
         ]);
 
         Auth::login($user, true);
         $request->session()->regenerate();
 
-        return redirect('/admin');
+        return redirect()->route($user->firstAccessibleAdminRoute() ?? 'admin.calendar');
     }
 
     public function logout(Request $request): RedirectResponse

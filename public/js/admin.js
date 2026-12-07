@@ -15,6 +15,189 @@
         .replace(/[\u0300-\u036f]/g, '')
         .trim();
 
+    const reservationsFilter = $('[data-reservations-filter]');
+    if (reservationsFilter) {
+        const table = $('[data-reservations-table]') || $('.adm-reservations-table');
+        const rows = $$('[data-reservations-row]', table);
+        const dateInput = $('[data-reservations-date]', reservationsFilter);
+        const timeInput = $('[data-reservations-time]', reservationsFilter);
+        const clientInput = $('[data-reservations-client]', reservationsFilter);
+        const clearButton = $('[data-reservations-clear]', reservationsFilter);
+        const emptyRow = $('[data-reservations-empty]', table);
+
+        const filterReservations = () => {
+            const fromDate = dateInput?.value || '';
+            const exactTime = timeInput?.value || '';
+            const clientQuery = norm(clientInput?.value || '');
+            let visible = 0;
+            rows.forEach((row) => {
+                const matchesDate = !fromDate || row.dataset.date >= fromDate;
+                const matchesTime = !exactTime || row.dataset.time === exactTime;
+                const matchesClient = !clientQuery || norm(row.dataset.client).includes(clientQuery);
+                row.hidden = !(matchesDate && matchesTime && matchesClient);
+                if (!row.hidden) visible += 1;
+            });
+            if (emptyRow) emptyRow.hidden = visible > 0;
+        };
+
+        dateInput?.addEventListener('input', filterReservations);
+        dateInput?.addEventListener('change', filterReservations);
+        timeInput?.addEventListener('input', filterReservations);
+        timeInput?.addEventListener('change', filterReservations);
+        clientInput?.addEventListener('input', filterReservations);
+        clearButton?.addEventListener('click', () => {
+            if (dateInput) dateInput.value = '';
+            if (timeInput) timeInput.value = '';
+            if (clientInput) clientInput.value = '';
+            filterReservations();
+            clientInput?.focus();
+        });
+    }
+
+    $$('[data-reservation-status-form]').forEach((form) => {
+        const select = $('[data-reservation-status-select]', form);
+        const row = form.closest('.adm-reservations-table__row');
+        const statusIndicator = $('[data-reservations-status]', form);
+        const statusTrigger = $('[data-status-trigger]', form);
+        const statusCurrent = $('[data-status-current]', form);
+        const statusMenu = $('.adm-reservations-status__menu', form);
+        const feedback = $('[data-reservation-status-feedback]', form);
+        if (!select || !row || !statusIndicator) return;
+
+        let savedStatus = select.value;
+        const syncStatusMenu = (status) => {
+            const option = $('option[value="' + status + '"]', select);
+            if (statusCurrent && option) statusCurrent.textContent = option.textContent;
+            $$('[data-status-option]', statusMenu || form).forEach((item) => {
+                item.setAttribute('aria-selected', String(item.dataset.statusOption === status));
+            });
+        };
+
+        statusTrigger?.addEventListener('click', () => {
+            const isOpen = statusTrigger.getAttribute('aria-expanded') === 'true';
+            statusTrigger.setAttribute('aria-expanded', String(!isOpen));
+            if (statusMenu) statusMenu.hidden = isOpen;
+        });
+        $$('[data-status-option]', statusMenu || form).forEach((option) => {
+            option.addEventListener('click', () => {
+                select.value = option.dataset.statusOption;
+                syncStatusMenu(select.value);
+                if (statusMenu) statusMenu.hidden = true;
+                statusTrigger?.setAttribute('aria-expanded', 'false');
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        });
+        document.addEventListener('click', (event) => {
+            if (statusMenu && !form.contains(event.target)) {
+                statusMenu.hidden = true;
+                statusTrigger?.setAttribute('aria-expanded', 'false');
+            }
+        });
+        statusTrigger?.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && statusMenu) {
+                statusMenu.hidden = true;
+                statusTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        select.addEventListener('change', async () => {
+            const nextStatus = select.value;
+            syncStatusMenu(nextStatus);
+            const csrfToken = $('[name="_token"]', form)?.value || '';
+            const payload = new URLSearchParams({ status: nextStatus, _token: csrfToken });
+            select.disabled = true;
+            if (statusTrigger) statusTrigger.disabled = true;
+            row.dataset.saving = 'true';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'PATCH',
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: payload
+                });
+                if (!response.ok) throw new Error('No se pudo guardar el estado.');
+
+                const result = await response.json();
+                savedStatus = result.status;
+                select.value = savedStatus;
+                row.dataset.status = savedStatus;
+                statusIndicator.dataset.reservationsStatus = savedStatus;
+                syncStatusMenu(savedStatus);
+                if (feedback) feedback.textContent = 'Estado guardado.';
+            } catch (error) {
+                select.value = savedStatus;
+                syncStatusMenu(savedStatus);
+                if (feedback) feedback.textContent = 'No se pudo guardar el estado. Inténtalo de nuevo.';
+            } finally {
+                select.disabled = false;
+                if (statusTrigger) statusTrigger.disabled = false;
+                delete row.dataset.saving;
+            }
+        });
+    });
+
+    $$('[data-contact-count-form]').forEach((form) => {
+        const input = $('[data-contact-count-input]', form);
+        const feedback = $('[data-contact-count-feedback]', form);
+        if (!input) return;
+
+        let savedCount = input.value;
+        let isSaving = false;
+        const saveCount = async () => {
+            if (isSaving) return;
+            const count = Math.max(0, Math.min(999, Number.parseInt(input.value, 10) || 0));
+            input.value = String(count);
+            if (String(count) === savedCount) return;
+
+            const token = $('[name="_token"]', form)?.value || '';
+            const controls = $$('button, input', form);
+            isSaving = true;
+            controls.forEach((control) => { control.disabled = true; });
+            form.dataset.saving = 'true';
+            if (feedback) feedback.textContent = 'Guardando…';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'PATCH',
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: new URLSearchParams({ contact_count: String(count), _token: token })
+                });
+                if (!response.ok) throw new Error('No se pudo guardar el contacto.');
+                const result = await response.json();
+                savedCount = String(result.contact_count);
+                input.value = savedCount;
+                if (feedback) feedback.textContent = 'Guardado';
+            } catch (error) {
+                input.value = savedCount;
+                if (feedback) feedback.textContent = 'Error al guardar';
+            } finally {
+                controls.forEach((control) => { control.disabled = false; });
+                delete form.dataset.saving;
+                isSaving = false;
+                window.setTimeout(() => { if (feedback) feedback.textContent = ''; }, 2200);
+            }
+        };
+
+        input.addEventListener('change', saveCount);
+        $$('[data-contact-count-step]', form).forEach((button) => {
+            button.addEventListener('click', () => {
+                const step = Number(button.dataset.contactCountStep) || 0;
+                input.value = String(Math.max(0, Math.min(999, (Number.parseInt(input.value, 10) || 0) + step)));
+                saveCount();
+            });
+        });
+    });
+
     // Warm likely admin destinations in the browser cache once the user shows intent.
     const prefetchedAdminPages = new Set();
     $$('a[href^="/admin"]', document).forEach((link) => {

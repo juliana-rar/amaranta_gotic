@@ -126,7 +126,8 @@ main > section { padding: 0; }
 .carousel__dot[data-active="true"] { background: var(--color-primary); transform: scaleX(3.2); }
 
 .brasa-feature { position: relative; width: 100%; background: #0b0806; }
-.brasa-feature .carousel { height: clamp(12rem, 24vh, 18rem); border-block: 0; box-shadow: none; }
+.brasa-feature .carousel { height: clamp(20rem, 48vh, 38rem); border-block: 0; box-shadow: none; }
+.brasa-feature .carousel--brasa .carousel__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 56%; background: #0b0806; }
 .brasa-feature .carousel::before {
     background:
         radial-gradient(ellipse 55% 130% at 50% 118%, rgba(255, 122, 34, .55), rgba(211, 61, 12, .22) 42%, transparent 72%),
@@ -142,7 +143,7 @@ main > section { padding: 0; }
 }
 .brasa-feature__label .eyebrow { color: var(--color-accent-light); }
 @media (max-width: 47.99rem) {
-    .brasa-feature .carousel { height: clamp(10rem, 28vh, 15rem); }
+    .brasa-feature .carousel { height: clamp(16rem, 38vh, 27rem); }
     .brasa-feature__label { bottom: clamp(2.5rem, 12vw, 3.5rem); }
 }
 

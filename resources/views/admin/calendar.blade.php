@@ -67,7 +67,6 @@
 <section class="adm-card adm-card--calendar">
     <div class="adm-cal__toolbar">
         <div class="adm-cal__month">
-            <span class="adm-eyebrow">{{ $stats['total'] }} reserva{{ $stats['total'] === 1 ? '' : 's' }} {{ $periodPhrase }}</span>
             <h2>{{ $periodTitle }}</h2>
         </div>
         <div class="adm-cal__nav">
@@ -118,13 +117,6 @@
                 </div>
             </form>
         </div>
-    </div>
-
-    <div class="adm-cal__legend" aria-label="Leyenda de estados">
-        <span data-status="pendiente"><i></i>Pendiente</span>
-        <span data-status="confirmada"><i></i>Confirmada</span>
-        <span data-status="cancelada"><i></i>Cancelada</span>
-        <span data-status="completada"><i></i>Completada</span>
     </div>
 
     <div class="adm-cal__scroll">
@@ -273,41 +265,96 @@
     </section>
 </div>
 
-<section class="adm-card">
+<section class="adm-card adm-card--reservations-list">
     <div class="adm-card__head">
-        <div>
-            <h2 class="adm-card__title">Reservas {{ $periodPhrase }}</h2>
-            <p class="adm-card__subtitle">{{ $periodTitle }} · listado diario y horario</p>
-        </div>
+        @if($reservations->isNotEmpty())
+            <div class="adm-reservations-filters" data-reservations-filter>
+                <label><span>Desde la fecha</span><input class="adm-input" type="date" aria-label="Mostrar reservas desde esta fecha" data-reservations-date></label>
+                <label><span>Hora</span><input class="adm-input" type="time" aria-label="Filtrar reservas por hora" data-reservations-time></label>
+                <label><span>Cliente</span><input type="search" placeholder="Buscar cliente" aria-label="Buscar reservas por cliente" data-reservations-client autocomplete="off"></label>
+                <button type="button" class="adm-reservations-filters__clear" data-reservations-clear>Limpiar</button>
+            </div>
+        @endif
     </div>
     <div class="adm-card__body adm-card__body--flush">
-        <div class="adm-agenda">
-            @forelse($byDay as $dateKey => $dayReservations)
-                @php($dayDate = $dayReservations->first()->date)
-                <div class="adm-agenda__day" id="agenda-{{ $dateKey }}">
-                    <div class="adm-agenda__dayhead">
-                        <strong>{{ day_names()[$dayDate->dayOfWeekIso - 1] }} {{ $dayDate->format('d/m/Y') }}</strong>
-                        <span>{{ $dayReservations->count() }} reserva{{ $dayReservations->count() === 1 ? '' : 's' }} · {{ $dayReservations->sum('party_size') }} comensales</span>
-                    </div>
-                    <div class="adm-agenda__list">
-                        @foreach($dayReservations as $reservation)
-                            <article class="adm-agenda__item" id="reserva-{{ $reservation->id }}">
-                                <span class="adm-agenda__time">{{ substr((string) $reservation->time, 0, 5) }}</span>
-                                <span class="adm-avatar adm-avatar--sm">{{ mb_strtoupper(mb_substr($reservation->customer_name, 0, 1)) }}</span>
-                                <div class="adm-agenda__who">
-                                    <strong>{{ $reservation->customer_name }}</strong>
-                                    <small>{{ $reservation->phone ?: 'Sin teléfono' }} · {{ $reservation->party_size }} personas @if($reservation->occasion) · {{ $occasionLabels[$reservation->occasion] ?? 'Evento' }} @endif</small>
-                                </div>
-                                <x-admin.status :status="$reservation->status" />
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            @empty
+        <div class="adm-table-scroll adm-reservations-table-scroll">
+            @if($reservations->isNotEmpty())
+                <table class="adm-table adm-reservations-table">
+                    <thead><tr><th>Estado</th><th>Fecha de creación</th><th>Día reservado</th><th>Hora / personas</th><th>Cliente</th><th>Ocasión</th><th>Contactos</th></tr></thead>
+                    <tbody>
+                    @foreach($reservations as $reservation)
+                        <tr id="reserva-{{ $reservation->id }}" class="adm-reservations-table__row" data-status="{{ $reservation->status }}" data-reservations-row data-date="{{ $reservation->date->toDateString() }}" data-time="{{ substr((string) $reservation->time, 0, 5) }}" data-client="{{ $reservation->customer_name }} {{ $reservation->phone }} {{ $reservation->client?->email }}">
+                            <td>
+                                <form class="adm-reservations-status-form" method="POST" action="{{ route('admin.calendar.reservations.status', $reservation) }}" data-reservation-status-form>
+                                    @csrf
+                                    @method('PATCH')
+                                    <label class="adm-sr-only" for="reservation-status-{{ $reservation->id }}">Estado de {{ $reservation->customer_name }}</label>
+                                    <span class="adm-reservations-status" data-reservations-status="{{ $reservation->status }}">
+                                        <select id="reservation-status-{{ $reservation->id }}" class="adm-sr-only" name="status" data-reservation-status-select aria-label="Cambiar estado de {{ $reservation->customer_name }}" tabindex="-1">
+                                            @foreach(['pendiente' => 'Pendiente', 'confirmada' => 'Confirmada', 'cancelada' => 'Cancelada', 'completada' => 'Completada'] as $statusValue => $statusLabel)
+                                                <option value="{{ $statusValue }}" @selected($reservation->status === $statusValue)>{{ $statusLabel }}</option>
+                                            @endforeach
+                                        </select>
+                                        <button class="adm-reservations-status__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" data-status-trigger>
+                                            <i aria-hidden="true"></i><span data-status-current>{{ ['pendiente' => 'Pendiente', 'confirmada' => 'Confirmada', 'cancelada' => 'Cancelada', 'completada' => 'Completada'][$reservation->status] ?? 'Pendiente' }}</span><x-admin.icon name="chevron-down" :size="12" />
+                                        </button>
+                                        <div class="adm-reservations-status__menu" role="listbox" aria-label="Estado de la reserva" hidden>
+                                            @foreach(['pendiente' => 'Pendiente', 'confirmada' => 'Confirmada', 'cancelada' => 'Cancelada', 'completada' => 'Completada'] as $statusValue => $statusLabel)
+                                                <button class="adm-reservations-status__option" type="button" role="option" data-status-option="{{ $statusValue }}" aria-selected="{{ $reservation->status === $statusValue ? 'true' : 'false' }}"><i aria-hidden="true"></i><span>{{ $statusLabel }}</span></button>
+                                            @endforeach
+                                        </div>
+                                    </span>
+                                    <span class="adm-sr-only" data-reservation-status-feedback aria-live="polite"></span>
+                                    <noscript><button class="adm-btn" type="submit" data-variant="secondary">Guardar</button></noscript>
+                                </form>
+                            </td>
+                            <td><time class="adm-reservations-table__created" @if($reservation->created_at) datetime="{{ $reservation->created_at->toIso8601String() }}" @endif><strong>{{ $reservation->created_at?->format('d/m/Y') ?? '—' }}</strong><small>{{ $reservation->created_at?->format('H:i') }}</small></time></td>
+                            <td><span class="adm-reservations-table__date"><strong @if($loop->first || $reservations->get($loop->index - 1)?->date?->toDateString() !== $reservation->date->toDateString()) id="agenda-{{ $reservation->date->toDateString() }}" @endif>{{ $reservation->date->format('d/m/Y') }}</strong><small>{{ ucfirst(day_names()[$reservation->date->dayOfWeekIso - 1]) }}</small></span></td>
+                            <td><span class="adm-reservations-table__when"><span class="adm-reservations-table__time">{{ substr((string) $reservation->time, 0, 5) }}</span><span class="adm-reservations-table__party">{{ $reservation->party_size }} <small>pers.</small></span></span></td>
+                            <td>
+                                <a href="#reserva-{{ $reservation->id }}" class="adm-reservations-table__customer"
+                                   data-reservation-open
+                                   data-reservation-name="{{ $reservation->customer_name }}"
+                                   data-reservation-phone="{{ $reservation->phone }}"
+                                   data-reservation-date="{{ $reservation->date->translatedFormat('l, j \\d\\e F') }}"
+                                   data-reservation-date-value="{{ $reservation->date->format('Y-m-d') }}"
+                                   data-reservation-time="{{ substr((string) $reservation->time, 0, 5) }}"
+                                   data-reservation-party="{{ $reservation->party_size }}"
+                                   data-reservation-children="{{ $reservation->children_count }}"
+                                   data-reservation-high-chairs="{{ $reservation->high_chair_count }}"
+                                   data-reservation-comments="{{ $reservation->comments }}"
+                                   data-reservation-occasion="{{ $reservation->occasion }}"
+                                   data-reservation-occasion-label="{{ $occasionLabels[$reservation->occasion] ?? '' }}"
+                                   data-reservation-status="{{ $reservation->status }}"
+                                   data-reservation-update-url="{{ route('admin.calendar.reservations.update', $reservation) }}"
+                                   data-reservation-delete-url="{{ route('admin.calendar.reservations.destroy', $reservation) }}"
+                                   aria-haspopup="dialog" title="Abrir reserva de {{ $reservation->customer_name }}">
+                                    {{ $reservation->customer_name }}
+                                </a>
+                                <span class="adm-reservations-table__contact-detail adm-reservations-table__email" title="{{ $reservation->client?->email ?? '' }}">{{ $reservation->client?->email ?: 'Sin email' }}</span>
+                                <span class="adm-reservations-table__contact-detail adm-reservations-table__phone">{{ $reservation->phone ?: 'Sin teléfono' }}</span>
+                            </td>
+                            <td>@if($reservation->occasion)<span class="adm-reservations-table__occasion" data-occasion="{{ $reservation->occasion }}">{{ $occasionLabels[$reservation->occasion] ?? 'Evento' }}</span>@else<span class="adm-reservations-table__muted">—</span>@endif</td>
+                            <td>
+                                <form class="adm-reservation-contact-count" action="{{ route('admin.calendar.reservations.contacts', $reservation) }}" method="POST" data-contact-count-form>
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="button" class="adm-reservation-contact-count__step" data-contact-count-step="-1" aria-label="Restar un contacto">−</button>
+                                    <input type="number" name="contact_count" min="0" max="999" value="{{ $reservation->contact_count ?? 0 }}" aria-label="Veces contactado a {{ $reservation->customer_name }}" data-contact-count-input>
+                                    <button type="button" class="adm-reservation-contact-count__step" data-contact-count-step="1" aria-label="Sumar un contacto">+</button>
+                                    <span class="adm-reservation-contact-count__feedback" data-contact-count-feedback aria-live="polite"></span>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                    <tr data-reservations-empty hidden><td colspan="7">No hay reservas que coincidan con esos filtros.</td></tr>
+                    </tbody>
+                </table>
+            @else
                 @unless($selectedView === 'dia')
                     <x-admin.empty icon="calendar" title="No hay reservas en este periodo" text="Prueba otra vista o avanza a otra fecha." />
                 @endunless
-            @endforelse
+            @endif
         </div>
     </div>
 </section>
@@ -320,7 +367,6 @@
         <button type="button" class="adm-icon-btn adm-create-reservation__close" data-create-reservation-close aria-label="Cerrar formulario">
             <x-admin.icon name="x" :size="18" />
         </button>
-        <span class="adm-eyebrow">Calendario</span>
         <h2 id="adm-create-reservation-title">Crear reserva</h2>
         <p class="adm-create-reservation__intro">Añade una reserva y, si hace falta, marca la ocasión especial.</p>
         <form method="POST" action="{{ route('admin.calendar.reservations.store') }}" class="adm-create-reservation__form">

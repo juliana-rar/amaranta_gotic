@@ -55,6 +55,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
     Route::get('/calendario', [CalendarController::class, 'index'])->middleware('admin.permission:calendar')->name('admin.calendar');
     Route::post('/calendario/reservas', [AdminReservationController::class, 'store'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.store');
+    Route::patch('/calendario/reservas/{reservation}/estado', [AdminReservationController::class, 'updateStatus'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.status');
+    Route::patch('/calendario/reservas/{reservation}/contactos', [AdminReservationController::class, 'updateContactCount'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.contacts');
     Route::patch('/calendario/reservas/{reservation}', [AdminReservationController::class, 'update'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.update');
     Route::delete('/calendario/reservas/{reservation}', [AdminReservationController::class, 'destroy'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.destroy');
     Route::get('/clientes', [ClientController::class, 'index'])->middleware('admin.permission:clients')->name('admin.clients');

@@ -47,7 +47,7 @@ class CalendarController extends Controller
         $occasionParam = (string) $request->query('ocasion', '');
         $selectedOccasion = in_array($occasionParam, $occasionOptions, true) ? $occasionParam : '';
 
-        $periodReservations = Reservation::where('date', '>=', $periodStart->toDateString())
+        $periodReservations = Reservation::with('client:id,email')->where('date', '>=', $periodStart->toDateString())
             ->where('date', '<=', $periodEnd->toDateString())
             ->get();
         $monthStatusCounts = $periodReservations->countBy('status');

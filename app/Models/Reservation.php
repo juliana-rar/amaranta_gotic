@@ -10,6 +10,7 @@ class Reservation extends Model
     protected $fillable = [
         'client_id', 'customer_name', 'phone', 'date', 'time', 'party_size',
         'children_count', 'high_chair_count', 'comments', 'occasion', 'status',
+        'contact_count',
     ];
 
     protected $casts = [
@@ -17,6 +18,7 @@ class Reservation extends Model
         'party_size' => 'integer',
         'children_count' => 'integer',
         'high_chair_count' => 'integer',
+        'contact_count' => 'integer',
     ];
 
     public function client(): BelongsTo

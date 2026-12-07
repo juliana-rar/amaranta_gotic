@@ -6,11 +6,38 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Reservation;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class ReservationController extends Controller
 {
+    public function updateStatus(Request $request, Reservation $reservation): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:pendiente,confirmada,cancelada,completada',
+        ]);
+
+        $reservation->update($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json(['status' => $reservation->status]);
+        }
+
+        return back()->with('saved', 'Estado de la reserva actualizado.');
+    }
+
+    public function updateContactCount(Request $request, Reservation $reservation): JsonResponse
+    {
+        $validated = $request->validate([
+            'contact_count' => 'required|integer|min:0|max:999',
+        ]);
+
+        $reservation->update($validated);
+
+        return response()->json(['contact_count' => $reservation->contact_count]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([

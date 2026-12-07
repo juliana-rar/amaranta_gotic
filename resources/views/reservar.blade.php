@@ -7,7 +7,7 @@
 <section data-reserve>
     <div class="container">
         <div data-head>
-            <span class="eyebrow">{{ t('nav.reserve') }}</span>
+            <span class="resv-kicker">UNA EXPERIENCIA EN EL GÓTICO</span>
             <h1>{{ t('reservar.title') }}</h1>
             <p>{{ t('reservar.intro') }}</p>
         </div>
@@ -29,14 +29,14 @@
                     @csrf
                     <input type="hidden" name="step" value="{{ $step }}">
 
-                    @foreach(['customer_name', 'phone', 'party_size', 'children_count', 'high_chair_count', 'date', 'period', 'time', 'comments'] as $field)
+                    @foreach(['customer_name', 'phone', 'email', 'party_size', 'children_count', 'high_chair_count', 'date', 'period', 'time', 'comments'] as $field)
                         <input type="hidden" name="{{ $field }}" value="{{ old($field, $data[$field]) }}">
                     @endforeach
 
                     <div data-steps>
                         @foreach(range(1, 4) as $n)
                             <button type="submit" name="go" value="{{ $n }}" data-step="{{ $n }}" aria-current="{{ $n === $step ? 'step' : 'false' }}" @if($n > $maxStep) disabled @endif>
-                                <span>{{ $n < $step ? '✓' : $n }}</span>
+                                <span>{{ $n }}</span>
                                 <span>{{ t("reservar.step{$n}") }}</span>
                             </button>
                         @endforeach
@@ -49,22 +49,37 @@
                                 <label for="customer_name">Nombre y apellidos</label>
                                 <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name', $data['customer_name']) }}" placeholder="Tu nombre" autocomplete="name">
                             </div>
-                            <div data-field>
-                                <label for="phone">Teléfono</label>
-                                <input id="phone" type="tel" name="phone" value="{{ old('phone', $data['phone']) }}" placeholder="600 000 000" autocomplete="tel">
+                            <div class="resv-contact-grid">
+                                <div data-field>
+                                    <label for="phone">Teléfono</label>
+                                    <input id="phone" type="tel" name="phone" value="{{ old('phone', $data['phone']) }}" placeholder="600 000 000" autocomplete="tel">
+                                </div>
+                                <div data-field>
+                                    <label for="email">Correo electrónico</label>
+                                    <input id="email" type="email" name="email" value="{{ old('email', $data['email']) }}" placeholder="tu@email.com" autocomplete="email" required>
+                                </div>
                             </div>
                             <div data-field-group>
                                 <div data-field>
                                     <label for="party_size">Comensales</label>
-                                    <input id="party_size" type="number" min="1" max="20" name="party_size" value="{{ old('party_size', $data['party_size']) }}">
+                                    <div class="resv-quantity" data-quantity-stepper>
+                                        <input id="party_size" type="number" min="1" max="20" step="1" name="party_size" value="{{ old('party_size', $data['party_size']) }}">
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un comensal">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar un comensal">↓</button></span>
+                                    </div>
                                 </div>
                                 <div data-field>
                                     <label for="children_count">Niños</label>
-                                    <input id="children_count" type="number" min="0" max="20" name="children_count" value="{{ old('children_count', $data['children_count']) }}">
+                                    <div class="resv-quantity" data-quantity-stepper>
+                                        <input id="children_count" type="number" min="0" max="20" step="1" name="children_count" value="{{ old('children_count', $data['children_count']) }}">
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un niño">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar un niño">↓</button></span>
+                                    </div>
                                 </div>
                                 <div data-field>
                                     <label for="high_chair_count">Sillas altas</label>
-                                    <input id="high_chair_count" type="number" min="0" max="20" name="high_chair_count" value="{{ old('high_chair_count', $data['high_chair_count']) }}">
+                                    <div class="resv-quantity" data-quantity-stepper>
+                                        <input id="high_chair_count" type="number" min="0" max="20" step="1" name="high_chair_count" value="{{ old('high_chair_count', $data['high_chair_count']) }}">
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir una silla alta">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar una silla alta">↓</button></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -72,8 +87,17 @@
                         <div data-panel class="{{ $step === 2 ? 'is-active' : '' }}">
                             <h2>¿Qué día?</h2>
                             <div data-field>
-                                <label for="date">Fecha</label>
-                                <input id="date" type="date" name="date" value="{{ old('date', $data['date']) }}" min="{{ now()->toDateString() }}">
+                                <label for="date">Elige la fecha de tu visita</label>
+                                <input class="resv-calendar__native" id="date" type="date" name="date" value="{{ old('date', $data['date']) }}" min="{{ now()->toDateString() }}" aria-hidden="true" tabindex="-1">
+                                <div class="resv-calendar" data-calendar-picker data-date-input="date" data-min-date="{{ now()->toDateString() }}">
+                                    <div class="resv-calendar__top">
+                                        <div><small>FECHA SELECCIONADA</small><strong data-calendar-selected>Selecciona un día</strong></div>
+                                        <div class="resv-calendar__controls"><button type="button" data-calendar-prev aria-label="Mes anterior">‹</button><strong data-calendar-month></strong><button type="button" data-calendar-next aria-label="Mes siguiente">›</button></div>
+                                    </div>
+                                    <div class="resv-calendar__weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                                    <div class="resv-calendar__days" data-calendar-days role="grid" aria-label="Calendario de reservas"></div>
+                                    <p class="resv-calendar__hint">Las fechas anteriores a hoy no están disponibles.</p>
+                                </div>
                             </div>
                             <div data-field>
                                 <label>Comensales</label>
@@ -115,6 +139,7 @@
                             <div data-summary>
                                 <div><span>Nombre</span><strong>{{ $data['customer_name'] }}</strong></div>
                                 <div><span>Teléfono</span><strong>{{ $data['phone'] ?: '—' }}</strong></div>
+                                <div><span>Email</span><strong>{{ $data['email'] }}</strong></div>
                                 <div><span>Comensales</span><strong>{{ $data['party_size'] }}</strong></div>
                                 <div><span>Fecha</span><strong>{{ \Illuminate\Support\Carbon::parse($data['date'])->format('d/m/Y') }}</strong></div>
                                 <div><span>Hora</span><strong>{{ $data['time'] }} · {{ $data['period'] === 'dinner' ? 'cena' : 'comida' }}</strong></div>

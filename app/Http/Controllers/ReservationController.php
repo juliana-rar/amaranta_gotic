@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 class ReservationController extends Controller
 {
     private const FIELDS = [
-        'customer_name', 'phone', 'party_size', 'children_count',
+        'customer_name', 'phone', 'email', 'party_size', 'children_count',
         'high_chair_count', 'date', 'period', 'time', 'comments',
     ];
 
@@ -21,6 +21,7 @@ class ReservationController extends Controller
         return [
             'customer_name' => '',
             'phone' => '',
+            'email' => '',
             'party_size' => 2,
             'children_count' => 0,
             'high_chair_count' => 0,
@@ -65,6 +66,7 @@ class ReservationController extends Controller
             $validated = validator(array_merge($data, $request->all()), [
                 'customer_name' => 'required|string|max:100',
                 'phone' => 'nullable|string|max:30',
+                'email' => 'required|email|max:150',
                 'party_size' => 'required|integer|min:1|max:20',
                 'children_count' => 'integer|min:0|max:20',
                 'high_chair_count' => 'integer|min:0|max:20',
@@ -74,6 +76,8 @@ class ReservationController extends Controller
             ], [
                 'customer_name.required' => 'Indica tu nombre y el número de comensales.',
                 'party_size.required' => 'Indica tu nombre y el número de comensales.',
+                'email.required' => 'Indica tu correo electrónico para completar la reserva.',
+                'email.email' => 'Escribe un correo electrónico válido.',
                 'date.after_or_equal' => 'La fecha no puede ser anterior a hoy.',
             ])->validate();
 
@@ -91,6 +95,7 @@ class ReservationController extends Controller
 
                 $client->name = $name;
                 $client->phone = $phone;
+                $client->email = $validated['email'];
                 $client->save();
 
                 return Reservation::create([
@@ -126,6 +131,7 @@ class ReservationController extends Controller
                 'children_count' => 'integer|min:0|max:20',
                 'high_chair_count' => 'integer|min:0|max:20',
                 'phone' => 'nullable|string|max:30',
+                'email' => 'required|email|max:150',
             ],
             2 => ['date' => 'required|date|after_or_equal:today'],
             3 => ['time' => 'required|date_format:H:i'],
@@ -135,6 +141,8 @@ class ReservationController extends Controller
         validator($data, $rules, [
             'customer_name.required' => 'Indica tu nombre y el número de comensales.',
             'party_size.required' => 'Indica tu nombre y el número de comensales.',
+            'email.required' => 'Indica tu correo electrónico para completar la reserva.',
+            'email.email' => 'Escribe un correo electrónico válido.',
             'date.after_or_equal' => 'La fecha no puede ser anterior a hoy.',
         ])->validate();
 

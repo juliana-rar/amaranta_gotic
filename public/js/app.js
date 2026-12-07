@@ -1,5 +1,32 @@
 document.documentElement.setAttribute('data-js', 'true');
 
+document.querySelectorAll('[data-quantity-stepper]').forEach((stepper) => {
+    const input = stepper.querySelector('input[type="number"]');
+    if (!input) return;
+    const controls = [...stepper.querySelectorAll('[data-quantity-step]')];
+    const syncControls = () => {
+        const value = Number(input.value || input.min || 0);
+        controls.forEach((button) => {
+            const direction = Number(button.dataset.quantityStep);
+            button.disabled = direction < 0
+                ? (input.min !== '' && value <= Number(input.min))
+                : (input.max !== '' && value >= Number(input.max));
+        });
+    };
+    controls.forEach((button) => button.addEventListener('click', () => {
+        const direction = Number(button.dataset.quantityStep);
+        const current = Number(input.value || input.min || 0);
+        const min = input.min === '' ? -Infinity : Number(input.min);
+        const max = input.max === '' ? Infinity : Number(input.max);
+        input.value = String(Math.max(min, Math.min(max, current + direction * (Number(input.step) || 1))));
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        syncControls();
+    }));
+    input.addEventListener('input', syncControls);
+    syncControls();
+});
+
 const header = document.querySelector('.site-header');
 const toTop = document.querySelector('.to-top');
 const toTopThreshold = document.body.dataset.page === 'home' ? 800 : 500;
@@ -73,6 +100,19 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
         image.removeAttribute('data-src');
     };
 
+    const syncVideoPlayback = () => {
+        slides.forEach((slide, i) => {
+            const video = slide.querySelector('[data-carousel-video]');
+            if (!video) return;
+            if (i === index && isVisible && !document.hidden && !prefersReducedMotion) {
+                const playRequest = video.play();
+                if (playRequest && typeof playRequest.catch === 'function') playRequest.catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    };
+
     const render = () => {
         slides.forEach((slide, i) => {
             slide.setAttribute('data-active', i === index ? 'true' : 'false');
@@ -83,10 +123,12 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
         if (counter && slides.length) {
             counter.style.setProperty('--carousel-progress', String((index + 1) / slides.length));
         }
+        syncVideoPlayback();
     };
 
     const start = () => {
         stop();
+        syncVideoPlayback();
         if (slides.length > 1 && !prefersReducedMotion && isVisible && !document.hidden) {
             timer = window.setInterval(() => {
                 index = (index + 1) % slides.length;
@@ -95,7 +137,10 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
         }
     };
 
-    const stop = () => window.clearInterval(timer);
+    const stop = () => {
+        window.clearInterval(timer);
+        slides.forEach((slide) => slide.querySelector('[data-carousel-video]')?.pause());
+    };
 
     buttons.forEach((button) => {
         button.addEventListener('click', () => {
@@ -130,6 +175,86 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
         if (document.hidden) stop();
         else start();
     });
+});
+
+document.querySelectorAll('[data-calendar-picker]').forEach((calendar) => {
+    const dateInput = document.getElementById(calendar.dataset.dateInput);
+    const monthLabel = calendar.querySelector('[data-calendar-month]');
+    const selectedLabel = calendar.querySelector('[data-calendar-selected]');
+    const daysGrid = calendar.querySelector('[data-calendar-days]');
+    const previousButton = calendar.querySelector('[data-calendar-prev]');
+    const nextButton = calendar.querySelector('[data-calendar-next]');
+    if (!dateInput || !monthLabel || !daysGrid) return;
+    dateInput.classList.add('is-customized');
+    calendar.dataset.enhanced = 'true';
+
+    const minDate = calendar.dataset.minDate || '';
+    const parsedSelection = dateInput.value ? new Date(`${dateInput.value}T12:00:00`) : new Date();
+    let visibleMonth = new Date(parsedSelection.getFullYear(), parsedSelection.getMonth(), 1);
+    const monthFormatter = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' });
+    const dateFormatter = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    const renderCalendar = () => {
+        const year = visibleMonth.getFullYear();
+        const month = visibleMonth.getMonth();
+        monthLabel.textContent = monthFormatter.format(visibleMonth);
+        selectedLabel.textContent = dateInput.value
+            ? dateFormatter.format(new Date(`${dateInput.value}T12:00:00`)).replace(/^./, (letter) => letter.toLocaleUpperCase('es-ES'))
+            : 'Selecciona un día';
+        previousButton.disabled = minDate.slice(0, 7) >= `${year}-${String(month + 1).padStart(2, '0')}`;
+
+        const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+        const dayCount = new Date(year, month + 1, 0).getDate();
+        const cellCount = Math.ceil((firstWeekday + dayCount) / 7) * 7;
+        const fragment = document.createDocumentFragment();
+
+        for (let index = 0; index < cellCount; index += 1) {
+            const day = index - firstWeekday + 1;
+            if (day < 1 || day > dayCount) {
+                const spacer = document.createElement('span');
+                spacer.className = 'resv-calendar__empty';
+                spacer.setAttribute('aria-hidden', 'true');
+                fragment.appendChild(spacer);
+                continue;
+            }
+
+            const dateValue = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'resv-calendar__day';
+            button.textContent = String(day);
+            button.setAttribute('role', 'gridcell');
+            button.setAttribute('aria-label', dateFormatter.format(new Date(`${dateValue}T12:00:00`)));
+            if (dateValue === dateInput.value) button.setAttribute('aria-pressed', 'true');
+            if (dateValue === minDate) button.dataset.today = 'true';
+            if (minDate && dateValue < minDate) button.disabled = true;
+            button.addEventListener('click', () => {
+                dateInput.value = dateValue;
+                dateInput.dispatchEvent(new Event('change', { bubbles: true }));
+                renderCalendar();
+            });
+            fragment.appendChild(button);
+        }
+
+        daysGrid.replaceChildren(fragment);
+    };
+
+    previousButton.addEventListener('click', () => {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+        renderCalendar();
+    });
+    nextButton.addEventListener('click', () => {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+        renderCalendar();
+    });
+    dateInput.addEventListener('change', () => {
+        if (dateInput.value) {
+            const value = new Date(`${dateInput.value}T12:00:00`);
+            visibleMonth = new Date(value.getFullYear(), value.getMonth(), 1);
+        }
+        renderCalendar();
+    });
+    renderCalendar();
 });
 
 const reservation = document.querySelector('.resv[data-wizard]');
@@ -169,6 +294,7 @@ if (reservation) {
                     target.checked = source.checked;
                 } else {
                     target.value = source.value;
+                    if (source.type === 'number') target.dispatchEvent(new Event('input', { bubbles: true }));
                 }
             });
 
@@ -232,10 +358,12 @@ if (reservation) {
             } else {
                 reservation.dataset.stepping = nextStep > currentStep ? 'forward' : 'back';
                 reservation.dataset.wizard = String(nextStep);
-                steppingTimer = window.setTimeout(() => reservation.removeAttribute('data-stepping'), 700);
+                steppingTimer = window.setTimeout(() => reservation.removeAttribute('data-stepping'), 1050);
             }
 
             syncForm(nextForm);
+            const calendarDate = wizardForm.querySelector('[data-calendar-picker] input[type="date"]');
+            if (calendarDate) calendarDate.dispatchEvent(new Event('change', { bubbles: true }));
 
             if (nextReservation.dataset.period) {
                 reservation.dataset.period = nextReservation.dataset.period;

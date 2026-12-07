@@ -9,7 +9,9 @@
             <a href="/grupos" @if(view()->yieldContent('page') === 'grupos') class="active" data-active="true" @endif>{{ t('nav.groups') }}</a>
             <a href="/ubicacion" @if(view()->yieldContent('page') === 'ubicacion') class="active" data-active="true" @endif>{{ t('nav.location') }}</a>
             <a href="/contacto" @if(view()->yieldContent('page') === 'contacto') class="active" data-active="true" @endif>{{ t('nav.contact') }}</a>
-            <a href="/reservar" class="site-nav__cta" data-cta @if(view()->yieldContent('page') === 'reservar') data-active="true" @endif>{{ t('nav.reserve') }}</a>
+            @unless(view()->yieldContent('page') === 'reservar')
+                <a href="/reservar" class="site-nav__cta" data-cta>{{ t('nav.reserve') }}</a>
+            @endunless
             @auth
                 <a href="/admin">Panel</a>
                 <form method="POST" action="/logout">

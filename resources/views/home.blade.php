@@ -80,27 +80,15 @@
     <section class="brasa-feature">
         <div class="carousel carousel--brasa">
             <div class="carousel__track">
-                @foreach($brasaSlides as $i => $slide)
-                    <div class="carousel__slide" @if($i === 0) data-active="true" @endif>
-                        <img @if($i === 0) src="{{ $slide['src'] }}" loading="lazy" @else data-src="{{ $slide['src'] }}" @endif alt="{{ $slide['alt'] }}" decoding="async">
-                    </div>
-                @endforeach
+                <div class="carousel__slide" data-active="true">
+                    <video class="carousel__video" data-carousel-video muted loop playsinline preload="metadata" poster="/images/amaranta-brasa.jpg" aria-hidden="true" tabindex="-1">
+                        <source src="/videos/amaranta-fuego.mp4" type="video/mp4">
+                    </video>
+                </div>
             </div>
             <div class="brasa-feature__label reveal">
-                <span class="eyebrow">La brasa</span>
+                <span class="eyebrow">La brasa, viva</span>
             </div>
-            @if($brasaSlides->count() > 1)
-                <button type="button" class="carousel__nav" data-dir="prev" aria-label="Foto anterior">‹</button>
-                <button type="button" class="carousel__nav" data-dir="next" aria-label="Foto siguiente">›</button>
-                <div class="carousel__counter" aria-hidden="true">
-                    <span data-carousel-current>01</span><i></i><span>{{ str_pad((string) $brasaSlides->count(), 2, '0', STR_PAD_LEFT) }}</span>
-                </div>
-                <div class="carousel__dots">
-                    @foreach($brasaSlides as $i => $slide)
-                        <button type="button" class="carousel__dot" @if($i === 0) data-active="true" @endif aria-label="Ir a la foto {{ $i + 1 }}"></button>
-                    @endforeach
-                </div>
-            @endif
         </div>
     </section>
 @endif

@@ -27,12 +27,12 @@
 
         const filterReservations = () => {
             const fromDate = dateInput?.value || '';
-            const exactTime = timeInput?.value || '';
+            const fromHour = (timeInput?.value || '').slice(0, 2);
             const clientQuery = norm(clientInput?.value || '');
             let visible = 0;
             rows.forEach((row) => {
                 const matchesDate = !fromDate || row.dataset.date >= fromDate;
-                const matchesTime = !exactTime || row.dataset.time === exactTime;
+                const matchesTime = !fromHour || (row.dataset.time || '').slice(0, 2) === fromHour;
                 const matchesClient = !clientQuery || norm(row.dataset.client).includes(clientQuery);
                 row.hidden = !(matchesDate && matchesTime && matchesClient);
                 if (!row.hidden) visible += 1;
@@ -49,8 +49,285 @@
             if (dateInput) dateInput.value = '';
             if (timeInput) timeInput.value = '';
             if (clientInput) clientInput.value = '';
+            dateInput?.dispatchEvent(new Event('change', { bubbles: true }));
+            timeInput?.dispatchEvent(new Event('change', { bubbles: true }));
             filterReservations();
             clientInput?.focus();
+        });
+    }
+
+    /* -----------------------------------------------------
+       Filtros de reservas: desplegables propios de fecha y hora
+       ----------------------------------------------------- */
+    const filterDropdowns = $$('[data-filter-dropdown]');
+    const closeFilterDropdowns = (except) => {
+        filterDropdowns.forEach((dropdown) => {
+            if (dropdown === except) return;
+            const menu = $('[data-filter-menu]', dropdown);
+            const trigger = $('[data-dropdown-trigger]', dropdown);
+            if (menu) menu.hidden = true;
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+    };
+
+    filterDropdowns.forEach((dropdown) => {
+        const trigger = $('[data-dropdown-trigger]', dropdown);
+        const menu = $('[data-filter-menu]', dropdown);
+        const valueInput = $('[data-dropdown-value]', dropdown);
+        const currentLabel = $('[data-dropdown-current]', dropdown);
+        if (!trigger || !menu || !valueInput) return;
+
+        const kind = dropdown.dataset.dropdownKind;
+        const defaultLabel = currentLabel ? currentLabel.textContent.trim() : '';
+
+        const formatLabel = (value) => {
+            if (!value) return defaultLabel;
+            if (kind === 'time') return value;
+            const [year, month, day] = value.split('-');
+            return day && month && year ? `${day}/${month}/${year}` : defaultLabel;
+        };
+        const syncLabel = () => {
+            if (currentLabel) currentLabel.textContent = formatLabel(valueInput.value);
+        };
+        valueInput.addEventListener('change', syncLabel);
+
+        const close = () => {
+            menu.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+        };
+
+        const daysGrid = kind === 'date' ? $('[data-filter-days]', menu) : null;
+        const monthLabel = kind === 'date' ? $('[data-filter-month]', menu) : null;
+        let viewYear = null;
+        let viewMonth = null;
+
+        const renderMonth = () => {
+            if (!daysGrid || !monthLabel) return;
+            if (viewYear === null) {
+                const parts = valueInput.value ? valueInput.value.split('-').map(Number) : null;
+                const today = new Date();
+                viewYear = parts && parts.length === 3 ? parts[0] : today.getFullYear();
+                viewMonth = parts && parts.length === 3 ? parts[1] - 1 : today.getMonth();
+            }
+
+            const firstOfMonth = new Date(viewYear, viewMonth, 1);
+            monthLabel.textContent = firstOfMonth.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+
+            const offset = (firstOfMonth.getDay() + 6) % 7;
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+            const daysInPreviousMonth = new Date(viewYear, viewMonth, 0).getDate();
+            const cells = [];
+            for (let index = offset - 1; index >= 0; index -= 1) {
+                cells.push({ day: daysInPreviousMonth - index, month: viewMonth - 1, outside: true });
+            }
+            for (let day = 1; day <= daysInMonth; day += 1) {
+                cells.push({ day, month: viewMonth, outside: false });
+            }
+            while (cells.length < 35 || cells.length % 7 !== 0) {
+                cells.push({ day: cells.length - (offset + daysInMonth) + 1, month: viewMonth + 1, outside: true });
+            }
+
+            daysGrid.textContent = '';
+            cells.forEach((cell) => {
+                const date = new Date(viewYear, cell.month, cell.day);
+                const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'adm-filter-picker__day';
+                button.textContent = String(cell.day);
+                button.dataset.outside = cell.outside ? 'true' : 'false';
+                button.setAttribute('aria-pressed', valueInput.value === key ? 'true' : 'false');
+                button.setAttribute('aria-label', date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+                button.addEventListener('click', () => {
+                    if (cell.outside) {
+                        viewYear = date.getFullYear();
+                        viewMonth = date.getMonth();
+                        renderMonth();
+                        return;
+                    }
+                    valueInput.value = key;
+                    valueInput.dispatchEvent(new Event('change', { bubbles: true }));
+                    close();
+                    trigger.focus();
+                });
+                daysGrid.append(button);
+            });
+        };
+
+        const shiftMonth = (delta) => {
+            if (viewYear === null) renderMonth();
+            const next = new Date(viewYear, viewMonth + delta, 1);
+            viewYear = next.getFullYear();
+            viewMonth = next.getMonth();
+            renderMonth();
+        };
+
+        $('[data-filter-prev]', menu)?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            shiftMonth(-1);
+        });
+        $('[data-filter-next]', menu)?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            shiftMonth(1);
+        });
+        $('[data-filter-reset]', menu)?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            valueInput.value = '';
+            valueInput.dispatchEvent(new Event('change', { bubbles: true }));
+            close();
+            trigger.focus();
+        });
+
+        $$('[data-filter-option]', menu).forEach((option) => {
+            option.addEventListener('click', () => {
+                valueInput.value = option.dataset.value || '';
+                $$('[data-filter-option]', menu).forEach((item) => {
+                    item.setAttribute('aria-selected', String(item === option));
+                });
+                valueInput.dispatchEvent(new Event('change', { bubbles: true }));
+                close();
+                trigger.focus();
+            });
+        });
+
+        const open = () => {
+            closeFilterDropdowns(dropdown);
+            menu.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            if (kind === 'date') renderMonth();
+            window.requestAnimationFrame(() => {
+                const focusTarget = $('[aria-pressed="true"]', menu)
+                    || $('[aria-selected="true"]', menu)
+                    || $('.adm-filter-picker__day', menu)
+                    || $('[data-filter-option]', menu);
+                focusTarget?.focus();
+            });
+        };
+
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            if (menu.hidden) open(); else close();
+        });
+        menu.addEventListener('click', (event) => event.stopPropagation());
+        document.addEventListener('click', close);
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || menu.hidden) return;
+            close();
+            trigger.focus();
+        });
+    });
+
+    /* -----------------------------------------------------
+       Descarga de la lista de reservas filtrada (CSV / Excel)
+       ----------------------------------------------------- */
+    const exportDropdown = $('[data-export-dropdown]');
+    if (exportDropdown) {
+        const exportTrigger = $('[data-export-trigger]', exportDropdown);
+        const exportMenu = $('[data-export-menu]', exportDropdown);
+        const exportFeedback = $('[data-export-feedback]', exportDropdown);
+
+        const closeExportMenu = () => {
+            if (!exportMenu || !exportTrigger) return;
+            exportMenu.hidden = true;
+            exportTrigger.setAttribute('aria-expanded', 'false');
+        };
+
+        const cleanText = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+
+        const buildExportTable = () => {
+            const table = $('[data-reservations-table]') || $('.adm-reservations-table');
+            if (!table) return null;
+            const headers = $$('thead th', table).map((th) => cleanText(th.textContent));
+            const rows = $$('[data-reservations-row]', table)
+                .filter((row) => !row.hidden)
+                .map((row) => headers.map((header, index) => {
+                    const cell = row.cells[index];
+                    if (!cell) return '';
+                    const textarea = $('textarea', cell);
+                    if (textarea) return cleanText(textarea.value);
+                    const current = $('[data-status-current]', cell);
+                    if (current) return cleanText(current.textContent);
+                    const parts = $$('strong, small, a, .adm-reservations-table__time, .adm-reservations-table__party, .adm-reservations-table__email, .adm-reservations-table__occasion', cell);
+                    const text = parts.length
+                        ? parts.map((part) => cleanText(part.textContent)).filter(Boolean).join(' · ')
+                        : cleanText(cell.textContent);
+                    return text === '—' ? '' : text;
+                }));
+            return { headers, rows };
+        };
+
+        const escapeCsv = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+        const escapeXml = (value) => String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&apos;');
+
+        const downloadBlob = (blob, filename) => {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+        };
+
+        const exportReservations = (format) => {
+            closeExportMenu();
+            const table = buildExportTable();
+            if (!table || table.rows.length === 0) {
+                if (exportFeedback) exportFeedback.textContent = 'No hay reservas que exportar.';
+                showToast('danger', 'Nada que exportar', 'No hay reservas visibles con los filtros actuales.');
+                return;
+            }
+
+            const now = new Date();
+            const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            try {
+                if (format === 'xls') {
+                    const sheetRows = [table.headers, ...table.rows]
+                        .map((row) => `<Row>${row.map((cell) => `<Cell><Data ss:Type="String">${escapeXml(cell)}</Data></Cell>`).join('')}</Row>`)
+                        .join('');
+                    const workbook = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Reservas"><Table>${sheetRows}</Table></Worksheet></Workbook>`;
+                    downloadBlob(new Blob([workbook], { type: 'application/vnd.ms-excel;charset=utf-8' }), `reservas-${stamp}.xls`);
+                } else {
+                    const csv = '\uFEFF' + [table.headers, ...table.rows]
+                        .map((row) => row.map(escapeCsv).join(';'))
+                        .join('\r\n');
+                    downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `reservas-${stamp}.csv`);
+                }
+                if (exportFeedback) exportFeedback.textContent = `Descargadas ${table.rows.length} reservas.`;
+                showToast('success', 'Descarga iniciada', `${table.rows.length} reserva(s) exportadas en ${format === 'xls' ? 'Excel (.xls)' : 'CSV'}.`);
+            } catch (error) {
+                if (exportFeedback) exportFeedback.textContent = 'No se pudo generar la descarga.';
+                showToast('danger', 'Error al exportar', 'No se pudo generar el archivo. Inténtalo de nuevo.');
+            }
+        };
+
+        exportTrigger?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = exportTrigger.getAttribute('aria-expanded') === 'true';
+            closeExportMenu();
+            if (!isOpen && exportMenu) {
+                exportMenu.hidden = false;
+                exportTrigger.setAttribute('aria-expanded', 'true');
+                window.requestAnimationFrame(() => $('[data-export-format]', exportMenu)?.focus());
+            }
+        });
+        exportMenu?.addEventListener('click', (event) => event.stopPropagation());
+        $$('[data-export-format]', exportMenu || document).forEach((option) => {
+            option.addEventListener('click', () => exportReservations(option.dataset.exportFormat));
+        });
+        document.addEventListener('click', closeExportMenu);
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || exportMenu?.hidden !== false) return;
+            closeExportMenu();
+            exportTrigger?.focus();
         });
     }
 
@@ -141,24 +418,20 @@
         });
     });
 
-    $$('[data-contact-count-form]').forEach((form) => {
-        const input = $('[data-contact-count-input]', form);
-        const feedback = $('[data-contact-count-feedback]', form);
+    $$('[data-notes-form]').forEach((form) => {
+        const input = $('[data-notes-input]', form);
+        const feedback = $('[data-notes-feedback]', form);
         if (!input) return;
 
-        let savedCount = input.value;
+        let savedComments = input.value;
         let isSaving = false;
-        const saveCount = async () => {
-            if (isSaving) return;
-            const count = Math.max(0, Math.min(999, Number.parseInt(input.value, 10) || 0));
-            input.value = String(count);
-            if (String(count) === savedCount) return;
+        const saveComments = async () => {
+            if (isSaving || input.value === savedComments) return;
 
             const token = $('[name="_token"]', form)?.value || '';
-            const controls = $$('button, input', form);
             isSaving = true;
-            controls.forEach((control) => { control.disabled = true; });
             form.dataset.saving = 'true';
+            input.disabled = true;
             if (feedback) feedback.textContent = 'Guardando…';
 
             try {
@@ -170,31 +443,35 @@
                         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
                         'X-Requested-With': 'XMLHttpRequest'
                     },
-                    body: new URLSearchParams({ contact_count: String(count), _token: token })
+                    body: new URLSearchParams({ comments: input.value, _token: token })
                 });
-                if (!response.ok) throw new Error('No se pudo guardar el contacto.');
+                if (!response.ok) throw new Error('No se pudieron guardar las observaciones.');
                 const result = await response.json();
-                savedCount = String(result.contact_count);
-                input.value = savedCount;
+                savedComments = result.comments ?? '';
+                input.value = savedComments;
+                const rowLink = $('[data-reservation-comments]', form.closest('tr') || document);
+                if (rowLink) rowLink.dataset.reservationComments = savedComments;
                 if (feedback) feedback.textContent = 'Guardado';
             } catch (error) {
-                input.value = savedCount;
                 if (feedback) feedback.textContent = 'Error al guardar';
             } finally {
-                controls.forEach((control) => { control.disabled = false; });
-                delete form.dataset.saving;
                 isSaving = false;
+                input.disabled = false;
+                delete form.dataset.saving;
                 window.setTimeout(() => { if (feedback) feedback.textContent = ''; }, 2200);
             }
         };
 
-        input.addEventListener('change', saveCount);
-        $$('[data-contact-count-step]', form).forEach((button) => {
-            button.addEventListener('click', () => {
-                const step = Number(button.dataset.contactCountStep) || 0;
-                input.value = String(Math.max(0, Math.min(999, (Number.parseInt(input.value, 10) || 0) + step)));
-                saveCount();
-            });
+        input.addEventListener('change', saveComments);
+        input.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+                event.preventDefault();
+                saveComments();
+            }
+        });
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            saveComments();
         });
     });
 
@@ -462,6 +739,7 @@
         }
 
         setReservationEditMode(false);
+        closeModalStatusMenu();
         reservationModal.hidden = true;
         document.body.style.overflow = '';
         if (reservationModalReturnFocus && typeof reservationModalReturnFocus.focus === 'function') {
@@ -562,6 +840,12 @@
             reservationOccasionLabel.textContent = occasionLabel;
         }
         if (reservationDeleteForm) reservationDeleteForm.action = get('reservationDeleteUrl');
+        modalStatusLink = reservationLink;
+        modalStatusUrl = get('reservationStatusUrl');
+        modalSavedStatus = get('reservationStatus');
+        applyModalStatus(modalSavedStatus);
+        closeModalStatusMenu();
+        if (modalStatusFeedback) modalStatusFeedback.textContent = '';
         setReservationEditMode(false);
 
         reservationModalReturnFocus = document.activeElement;
@@ -594,6 +878,137 @@
             openReservationModal(link);
         });
     });
+
+    /* -----------------------------------------------------
+       Modal de reserva: cambiar el estado desde el statusline
+       ----------------------------------------------------- */
+    const modalStatusWrap = $('[data-modal-status]', reservationModal || document);
+    const modalStatusTrigger = $('[data-modal-status-trigger]', reservationModal || document);
+    const modalStatusMenu = $('[data-modal-status-menu]', reservationModal || document);
+    const modalStatusFeedback = $('[data-modal-status-feedback]', reservationModal || document);
+    const modalStatusLabels = {
+        pendiente: ['Pendiente', 'warning'],
+        confirmada: ['Confirmada', 'success'],
+        cancelada: ['Cancelada', 'danger'],
+        completada: ['Completada', 'info'],
+    };
+    let modalStatusUrl = '';
+    let modalStatusLink = null;
+    let modalSavedStatus = '';
+    let modalStatusSaving = false;
+
+    function closeModalStatusMenu() {
+        if (!modalStatusMenu || !modalStatusTrigger) return;
+        modalStatusMenu.hidden = true;
+        modalStatusTrigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function applyModalStatus(status) {
+        const [label, tone] = modalStatusLabels[status] || ['Reserva', 'neutral'];
+        const badge = $('[data-reservation-badge]', reservationModal || document);
+        const badgeText = $('[data-reservation-status-label]', reservationModal || document);
+        const statusDot = $('[data-reservation-status-dot]', reservationModal || document);
+        if (badge) badge.dataset.tone = tone;
+        if (badgeText) badgeText.textContent = label;
+        if (statusDot) statusDot.dataset.status = status;
+        $$('[data-modal-status-option]', modalStatusMenu || document).forEach((option) => {
+            option.setAttribute('aria-selected', String(option.dataset.modalStatusOption === status));
+        });
+        if (reservationEditForm) {
+            const field = $('[data-edit-field="status"]', reservationEditForm);
+            if (field) field.value = status;
+        }
+        if (!modalStatusLink) return;
+
+        modalStatusLink.dataset.reservationStatus = status;
+        modalStatusLink.dataset.status = status;
+        const rowId = (modalStatusLink.getAttribute('href') || '').replace(/^#/, '');
+        const row = rowId ? document.getElementById(rowId) : null;
+        if (!row) return;
+        row.dataset.status = status;
+        const select = $('[data-reservation-status-select]', row);
+        const indicator = $('[data-reservations-status]', row);
+        const current = $('[data-status-current]', row);
+        if (select) {
+            select.value = status;
+            const option = $('option[value="' + status + '"]', select);
+            if (current && option) current.textContent = option.textContent;
+        }
+        if (indicator) indicator.dataset.reservationsStatus = status;
+        $$('[data-status-option]', row).forEach((item) => {
+            item.setAttribute('aria-selected', String(item.dataset.statusOption === status));
+        });
+    }
+
+    async function saveModalStatus(nextStatus) {
+        closeModalStatusMenu();
+        if (!modalStatusUrl || modalStatusSaving || nextStatus === modalSavedStatus) return;
+
+        const token = $('[name="_token"]', reservationEditForm || reservationDeleteForm || document)?.value || '';
+        modalStatusSaving = true;
+        if (modalStatusTrigger) modalStatusTrigger.disabled = true;
+        $$('[data-modal-status-option]', modalStatusMenu || document).forEach((option) => { option.disabled = true; });
+        if (modalStatusFeedback) modalStatusFeedback.textContent = 'Guardando…';
+
+        try {
+            const response = await fetch(modalStatusUrl, {
+                method: 'PATCH',
+                credentials: 'same-origin',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: new URLSearchParams({ status: nextStatus, _token: token })
+            });
+            if (!response.ok) throw new Error('No se pudo guardar el estado.');
+            const result = await response.json();
+            modalSavedStatus = result.status || nextStatus;
+            applyModalStatus(modalSavedStatus);
+            if (modalStatusFeedback) modalStatusFeedback.textContent = 'Estado guardado.';
+        } catch (error) {
+            applyModalStatus(modalSavedStatus);
+            if (modalStatusFeedback) modalStatusFeedback.textContent = 'No se pudo guardar el estado. Inténtalo de nuevo.';
+        } finally {
+            modalStatusSaving = false;
+            if (modalStatusTrigger) modalStatusTrigger.disabled = false;
+            $$('[data-modal-status-option]', modalStatusMenu || document).forEach((option) => { option.disabled = false; });
+        }
+    }
+
+    modalStatusTrigger?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (modalStatusSaving) return;
+        const isOpen = modalStatusTrigger.getAttribute('aria-expanded') === 'true';
+        closeModalStatusMenu();
+        if (!isOpen && modalStatusMenu) {
+            modalStatusMenu.hidden = false;
+            modalStatusTrigger.setAttribute('aria-expanded', 'true');
+            window.requestAnimationFrame(() => {
+                const selected = $('[aria-selected="true"]', modalStatusMenu) || $('[data-modal-status-option]', modalStatusMenu);
+                selected?.focus();
+            });
+        }
+    });
+    modalStatusMenu?.addEventListener('click', (event) => event.stopPropagation());
+    $$('[data-modal-status-option]', modalStatusMenu || document).forEach((option) => {
+        option.addEventListener('click', () => saveModalStatus(option.dataset.modalStatusOption));
+    });
+    modalStatusMenu?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        closeModalStatusMenu();
+        modalStatusTrigger?.focus();
+    });
+    modalStatusWrap?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || modalStatusMenu?.hidden !== false) return;
+        closeModalStatusMenu();
+        modalStatusTrigger?.focus();
+    });
+    if (modalStatusWrap) {
+        document.addEventListener('click', (event) => {
+            if (!modalStatusWrap.contains(event.target)) closeModalStatusMenu();
+        });
+    }
     if (reservationEditToggle) {
         reservationEditToggle.addEventListener('click', () => setReservationEditMode(true));
     }
@@ -1734,4 +2149,86 @@
             window.removeEventListener('beforeunload', warnBeforeLeaving);
         });
     });
+
+    /* =========================================================
+       Notificaciones: campana de reservas nuevas (calendario)
+       ========================================================= */
+    const notifRoot = $('[data-notif]');
+    if (notifRoot) {
+        const notifToggle = $('[data-notif-toggle]', notifRoot);
+        const notifPanel = $('[data-notif-panel]', notifRoot);
+        const notifBadge = $('[data-notif-badge]', notifRoot);
+        const notifLabel = $('[data-notif-label]', notifRoot);
+        const notifReadAll = $('[data-notif-read]', notifRoot);
+        const notifList = $('[data-notif-list]', notifRoot);
+        const notifEmpty = $('[data-notif-empty]', notifRoot);
+        const notifToken = $('[name="_token"]', document)?.value || '';
+
+        const setNotifCount = (count) => {
+            if (notifBadge) {
+                notifBadge.textContent = count > 99 ? '99+' : String(count);
+                notifBadge.hidden = count === 0;
+            }
+            if (notifLabel) notifLabel.textContent = count > 0 ? `${count} reserva(s) nueva(s)` : 'Sin novedades';
+            notifRoot.classList.toggle('has-new', count > 0);
+            if (notifReadAll) notifReadAll.hidden = count === 0;
+            if (notifEmpty) notifEmpty.hidden = count > 0;
+        };
+
+        const openNotifPanel = (open) => {
+            if (!notifPanel) return;
+            notifPanel.hidden = !open;
+            notifToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+
+        notifToggle?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            openNotifPanel(Boolean(notifPanel?.hidden));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (notifPanel && !notifPanel.hidden && !notifRoot.contains(event.target)) openNotifPanel(false);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && notifPanel && !notifPanel.hidden) {
+                openNotifPanel(false);
+                notifToggle?.focus();
+            }
+        });
+
+        notifReadAll?.addEventListener('click', async () => {
+            notifReadAll.disabled = true;
+            try {
+                const response = await fetch(notifReadAll.dataset.url, {
+                    method: 'POST',
+                    headers: { Accept: 'application/json', 'X-CSRF-TOKEN': notifToken },
+                });
+                if (!response.ok) throw new Error('bad-status');
+                $$('[data-notif-item]', notifList).forEach((item) => item.closest('li')?.remove());
+                setNotifCount(0);
+                showToast('success', 'Notificaciones', 'Todas las reservas nuevas están marcadas como vistas.');
+            } catch {
+                showToast('danger', 'No se pudo marcar', 'Inténtalo de nuevo en unos segundos.');
+            } finally {
+                notifReadAll.disabled = false;
+            }
+        });
+
+        notifList?.addEventListener('click', async (event) => {
+            const item = event.target.closest('[data-notif-item]');
+            if (!item) return;
+            event.preventDefault();
+            const href = item.getAttribute('href');
+            try {
+                await fetch(item.dataset.seenUrl, {
+                    method: 'PATCH',
+                    headers: { Accept: 'application/json', 'X-CSRF-TOKEN': notifToken },
+                });
+            } catch {
+                // Se navega aunque falle el marcado como vista.
+            }
+            window.location.href = href;
+        });
+    }
 })();

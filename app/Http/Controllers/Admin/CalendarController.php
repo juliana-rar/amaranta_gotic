@@ -88,6 +88,14 @@ class CalendarController extends Controller
         $periodQuery = $selectedView === 'mes'
             ? ['vista' => 'mes', 'mes' => $anchorDate->format('Y-m')]
             : ['vista' => $selectedView, 'fecha' => $anchorDate->toDateString()];
+
+        // Reservas nuevas (nunca vistas) para la campana de notificaciones.
+        $newCount = Reservation::whereNull('seen_at')->count();
+        $newReservations = Reservation::with('client:id,email')
+            ->whereNull('seen_at')
+            ->orderByDesc('created_at')
+            ->limit(20)
+            ->get();
         $previousAnchor = match ($selectedView) {
             'semana' => $periodStart->copy()->subWeek(),
             'dia' => $periodStart->copy()->subDay(),
@@ -133,6 +141,8 @@ class CalendarController extends Controller
             'nextQuery' => $nextQuery,
             'todayQuery' => $todayQuery,
             'periodQuery' => $periodQuery,
+            'newCount' => $newCount,
+            'newReservations' => $newReservations,
             'selectedView' => $selectedView,
             'periodTitle' => $periodTitle,
             'periodPhrase' => $periodPhrase,

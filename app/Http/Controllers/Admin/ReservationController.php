@@ -38,6 +38,39 @@ class ReservationController extends Controller
         return response()->json(['contact_count' => $reservation->contact_count]);
     }
 
+    public function updateComments(Request $request, Reservation $reservation): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'comments' => 'nullable|string|max:2000',
+        ]);
+
+        $reservation->update($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json(['comments' => $reservation->comments]);
+        }
+
+        return back()->with('saved', 'Observaciones guardadas.');
+    }
+
+    /** Marca una reserva como vista (la campana deja de contarla). */
+    public function markSeen(Reservation $reservation): JsonResponse
+    {
+        if ($reservation->seen_at === null) {
+            $reservation->update(['seen_at' => now()]);
+        }
+
+        return response()->json(['pending' => Reservation::whereNull('seen_at')->count()]);
+    }
+
+    /** Marca todas las reservas nuevas como vistas. */
+    public function markAllSeen(): JsonResponse
+    {
+        Reservation::whereNull('seen_at')->update(['seen_at' => now()]);
+
+        return response()->json(['pending' => 0]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -85,7 +118,8 @@ class ReservationController extends Controller
 
             $reservationData = collect($validated)->except('email')->all();
             $reservationData['client_id'] = $client->id;
-            Reservation::create($reservationData + ['status' => 'pendiente']);
+            // Creada desde el panel: el admin la acaba de ver, no es "nueva".
+            Reservation::create($reservationData + ['status' => 'pendiente', 'seen_at' => now()]);
         });
 
         return redirect()->route('admin.calendar', ['mes' => substr($validated['date'], 0, 7)])

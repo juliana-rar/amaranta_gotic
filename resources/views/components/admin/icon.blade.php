@@ -49,6 +49,12 @@
             <path d="M10 9H8M16 13H8M16 17H8"/>
             @break
 
+        @case('download')
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+            @break
+
         @case('type')
             <polyline points="4 7 4 4 20 4 20 7"/>
             <line x1="9" x2="15" y1="20" y2="20"/>

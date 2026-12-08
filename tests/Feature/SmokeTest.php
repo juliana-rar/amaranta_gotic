@@ -83,6 +83,7 @@ class SmokeTest extends TestCase
     }
 
     public function test_admin_can_update_profile_and_password(): void
+    {
         $this->seed();
 
         $this->post('/login', ['username' => 'admin', 'password' => 'admin1234'])->assertRedirect('/admin');

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ReservationConfirmation;
 use App\Models\Reservation;
 use App\Models\Client;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class ReservationController extends Controller
 {
@@ -113,6 +116,8 @@ class ReservationController extends Controller
 
             $request->session()->forget(['reserva', 'reserva_step', 'reserva_max_step']);
 
+            $this->sendConfirmation($reservation, $validated['email']);
+
             return view('reservar', [
                 'data' => $data,
                 'step' => 4,
@@ -156,5 +161,18 @@ class ReservationController extends Controller
         ]);
 
         return redirect('/reservar');
+    }
+
+    /**
+     * Envía el correo de confirmación de la solicitud al cliente.
+     * Un fallo de envío nunca debe romper la reserva: se registra y sigue.
+     */
+    private function sendConfirmation(Reservation $reservation, string $email): void
+    {
+        try {
+            Mail::to($email)->send(new ReservationConfirmation($reservation));
+        } catch (\Throwable $exception) {
+            Log::warning('No se pudo enviar el correo de confirmación de la reserva #'.$reservation->id.': '.$exception->getMessage());
+        }
     }
 }

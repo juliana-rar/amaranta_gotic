@@ -22,6 +22,7 @@
                         [$reservation->customer_name, $reservation->date->format('d/m/Y'), substr((string) $reservation->time, 0, 5)],
                         t('reservar.success')
                     ) }}</p>
+                    <p class="resv-success__mail">Te hemos enviado un correo de confirmación a <strong>{{ $reservation->client?->email ?? $data['email'] ?? '' }}</strong>. Si no lo encuentras, revisa la carpeta de spam.</p>
                     <a class="btn" href="/reservar?restart=1">Hacer otra reserva</a>
                 </div>
             @else

@@ -35,11 +35,7 @@
     <aside class="adm-sidebar" data-sidebar aria-label="Menú de administración">
         <div class="adm-sidebar__top">
             <a class="adm-brand" href="/admin" aria-label="Ir al panel">
-                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt=""></span>
-                <span class="adm-brand__text">
-                    <strong>Amaranta</strong>
-                    <small>Panel de gestión</small>
-                </span>
+                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt="Amaranta Gótico"></span>
             </a>
             <button type="button" class="adm-icon-btn adm-sidebar__collapse" data-sidebar-collapse
                     aria-label="Contraer menú" title="Contraer menú">

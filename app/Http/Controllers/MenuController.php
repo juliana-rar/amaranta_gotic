@@ -13,6 +13,9 @@ class MenuController extends Controller
             ->get()
             ->groupBy(fn (Dish $dish) => mb_strtolower($dish->category));
 
-        return view('menu', ['categories' => $categories]);
+        return view('menu', [
+            'categories' => $categories,
+            'menuPdf' => filled(site_content()->menu_pdf_path) ? site_content()->menu_pdf_path : null,
+        ]);
     }
 }

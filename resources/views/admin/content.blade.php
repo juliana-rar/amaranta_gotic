@@ -86,9 +86,13 @@
                 {{ $title }}
             </a>
         @endforeach
+        <a href="#seccion-pdf" data-content-nav>
+            <x-admin.icon name="file" :size="16" />
+            Carta en PDF
+        </a>
     </aside>
 
-    <form method="POST" action="/admin/contenido" class="adm-form" data-content-form>
+    <form method="POST" action="/admin/contenido" class="adm-form" data-content-form enctype="multipart/form-data">
         @csrf
 
         @foreach($sections as $title => $section)
@@ -122,6 +126,48 @@
                 </div>
             </section>
         @endforeach
+
+        <section class="adm-card adm-content-section" id="seccion-pdf" data-content-section>
+            <div class="adm-card__head">
+                <div class="adm-card__head-icon">
+                    <x-admin.icon name="file" :size="19" />
+                </div>
+                <div>
+                    <h2 class="adm-card__title">Carta en PDF</h2>
+                    <p class="adm-card__subtitle">El PDF que se muestra como libro en la página de la carta. Arrastra o selecciona el archivo para sustituirlo.</p>
+                </div>
+            </div>
+            <div class="adm-card__body">
+                <div class="adm-form-grid">
+                    <x-admin.field
+                        name="menu_pdf"
+                        label="Archivo PDF de la carta"
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        hint="PDF de hasta 50 MB. Al subir uno nuevo se reemplaza el anterior."
+                    />
+                    @if(filled($content->menu_pdf_path))
+                        <div class="adm-pdf-current">
+                            <div class="adm-pdf-current__info">
+                                <x-admin.icon name="file" :size="20" />
+                                <div>
+                                    <strong>{{ basename($content->menu_pdf_path) }}</strong>
+                                    <span>Visible ahora en la página de la carta.</span>
+                                </div>
+                            </div>
+                            <div class="adm-pdf-current__actions">
+                                <a href="{{ $content->menu_pdf_path }}" target="_blank" rel="noopener" class="adm-btn" data-variant="secondary">Ver PDF</a>
+                                <label class="adm-check" for="menu_pdf_remove">
+                                    <input id="menu_pdf_remove" type="checkbox" name="menu_pdf_remove" value="1">
+                                    <span class="adm-check__box" aria-hidden="true"><x-admin.icon name="check" :size="13" /></span>
+                                    <span class="adm-check__label">Quitar PDF</span>
+                                </label>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </section>
 
         <div class="adm-form-actions adm-form-actions--sticky">
             <button type="submit" class="adm-btn" data-variant="primary">

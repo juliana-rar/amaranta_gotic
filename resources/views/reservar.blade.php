@@ -100,10 +100,6 @@
                                     <p class="resv-calendar__hint">Las fechas anteriores a hoy no están disponibles.</p>
                                 </div>
                             </div>
-                            <div data-field>
-                                <label>Comensales</label>
-                                <div data-static>{{ $data['party_size'] }} personas @if($data['children_count'] > 0) · {{ $data['children_count'] }} niños @endif</div>
-                            </div>
                         </div>
 
                         <div data-panel class="{{ $step === 3 ? 'is-active' : '' }}">

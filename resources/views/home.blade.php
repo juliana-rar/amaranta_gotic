@@ -24,7 +24,6 @@
     $mapLink = "https://www.google.com/maps?q={$mapQuery}&z=16";
     $mapLat = 41.3814694;
     $mapLng = 2.1767447;
-    $mapEmbed = "https://www.openstreetmap.org/export/embed.html?bbox=2.1707%2C41.3775%2C2.1830%2C41.3855&layer=mapnik&marker={$mapLat}%2C{$mapLng}";
 @endphp
 
 <section class="hero">
@@ -123,7 +122,7 @@
 </section>
 
 <section class="home-map">
-    <iframe class="home-map__canvas" src="{{ $mapEmbed }}" title="Mapa de Amaranta Gótico en la Baixada de Sant Miquel" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="home-map__canvas" id="home-map" data-lat="{{ $mapLat }}" data-lng="{{ $mapLng }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel"></div>
     <a class="home-map__link" href="{{ $mapLink }}" target="_blank" rel="noopener">Ver en Google Maps</a>
 </section>
 

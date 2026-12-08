@@ -205,7 +205,8 @@ document.querySelectorAll('[data-calendar-picker]').forEach((calendar) => {
 
         const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
         const dayCount = new Date(year, month + 1, 0).getDate();
-        const cellCount = Math.ceil((firstWeekday + dayCount) / 7) * 7;
+        // Siempre 6 semanas: evita que el calendario (y la tarjeta) cambie de alto entre meses.
+        const cellCount = 42;
         const fragment = document.createDocumentFragment();
 
         for (let index = 0; index < cellCount; index += 1) {

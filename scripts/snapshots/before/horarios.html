@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="TOKEN">
+    <title>Horarios · Amaranta Gótico</title>
+    <script>
+        try {
+            if (localStorage.getItem('amaranta.admin.theme') === 'light') {
+                document.documentElement.dataset.adminTheme = 'light';
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css?v=1797001371">
+    
+    <script src="/vendor/turbo.min.js?v=1796846024" defer></script>
+</head>
+<body data-page="admin" data-admin-app>
+
+<script>try{if(localStorage.getItem('amaranta.admin.sidebar')==='1'&&window.innerWidth>1000)document.body.dataset.sidebar='collapsed';}catch(e){}</script>
+<a class="adm-skip" href="#adm-main">Saltar al contenido</a>
+
+<div class="adm-shell" data-admin-shell>
+    <aside class="adm-sidebar" data-sidebar aria-label="Menú de administración">
+        <div class="adm-sidebar__top">
+            <a class="adm-brand" href="/admin" aria-label="Ir al panel">
+                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt="Amaranta Gótico"></span>
+            </a>
+            <button type="button" class="adm-icon-btn adm-sidebar__collapse" data-sidebar-collapse
+                    aria-label="Contraer menú" title="Contraer menú">
+                <svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M9 3v18"/>
+            </svg>
+            </button>
+        </div>
+
+        <nav class="adm-nav" aria-label="Secciones del panel">
+            <div class="adm-nav__group">
+                <span class="adm-nav__label">Principal</span>
+                <a href="/admin" class="adm-nav__item" data-active="false" title="Panel">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Panel</span>
+                </a>
+            </div>
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Gestión</span>
+                                <a href="/admin/calendario" class="adm-nav__item" data-active="false" title="Calendario y reservas">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Calendario</span>
+                                            <span class="adm-nav__badge" data-tone="warning">10</span>
+                                    </a>
+                                                <a href="/admin/clientes" class="adm-nav__item" data-active="false" title="Clientes">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Clientes</span>
+                </a>
+                                                <a href="/admin/platos" class="adm-nav__item" data-active="false" title="Carta">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 7v14"/>
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Carta</span>
+                </a>
+                                                <a href="/admin/galeria" class="adm-nav__item" data-active="false" title="Galería">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Galería</span>
+                </a>
+                                                <a href="/admin/testimonios" class="adm-nav__item" data-active="false" title="Opiniones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Opiniones</span>
+                </a>
+                            </div>
+            
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Sistema</span>
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="true" title="Configuración">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Configuración</span>
+                </a>
+            </div>
+                    </nav>
+
+        <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <span class="adm-sidebar__utility-label">Preferencias y cuenta</span>
+            <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
+                    aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+                <span class="adm-nav__icon">
+                    <span data-theme-icon="sun"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+</span>
+                    <span data-theme-icon="moon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+</span>
+                </span>
+                <span class="adm-nav__text">Tema claro/oscuro</span>
+            </button>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
+                        aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+                        <span class="adm-bell__dot"></span>                    </span>
+                    <span class="adm-nav__text">Notificaciones</span>
+                    <span class="adm-nav__badge" data-tone="warning">10</span>                </button>
+                <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
+                    <div class="adm-pop__head"><div><strong>Notificaciones</strong><small>10 reservas pendientes</small></div><a href="/admin/calendario" class="adm-link">Ver calendario</a></div>
+                    <div class="adm-pop__body">
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-09" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Juliana</strong><small>09/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-10" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>asddas</strong><small>10/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>jj</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>adsdsa</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-03" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Marta Roca</strong><small>03/12 · 20:30 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-15" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Ruth Navarro</strong><small>15/12 · 14:00 · 3 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                            </div>
+                </div>
+            </div>
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
+                    <span class="adm-nav__icon"><span class="adm-avatar">AA</span></span>
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>Administrador Amaranta</strong><small>Administrador</small></span><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+                </button>
+                <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
+                    <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">AA</span><div><strong>Administrador Amaranta</strong><small>admin@amaranta.local</small></div></div>
+                    <a href="/admin/perfil" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            </svg>
+<span>Mi perfil</span></a>                    <a href="/admin/configuracion" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+<span>Configuración</span></a>                    <form method="POST" action="/logout" class="adm-menu-form" data-turbo="false"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"><button type="submit" class="adm-menu-item adm-menu-item--danger"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+<span>Cerrar sesión</span></button></form>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="adm-backdrop" data-sidebar-backdrop hidden></div>
+
+    <button type="button" class="adm-mobile-menu" data-sidebar-open aria-label="Abrir menú" title="Abrir menú"><svg class="adm-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+</button>
+    <div class="adm-main">
+        <main class="adm-content" id="adm-main">
+            <header class="adm-page-head">
+        <div class="adm-page-head__actions"><a href="/ubicacion" target="_blank" rel="noopener" class="adm-btn" data-variant="secondary">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+            Ver en la web
+        </a></div>
+    </header>
+
+<form method="POST" action="/admin/horarios" class="adm-form">
+    <input type="hidden" name="_token" value="TOKEN" autocomplete="off">
+    <div class="adm-card">
+        <div class="adm-card__head">
+            <div>
+                <h2 class="adm-card__title">Horario resumido</h2>
+                <p class="adm-card__subtitle">El texto breve que aparece en la información del local.</p>
+            </div>
+        </div>
+        <div class="adm-card__body">
+            <div class="adm-form-grid">
+                <div class="adm-field ">
+        <label for="location_hours">
+            Texto del horario
+                    </label>
+
+                    <input id="location_hours" type="text" name="location_hours" value="Todos los días: 11:00–16:00 y 18:45–23:00"
+                   placeholder="Lun–Dom · 13:00–16:00 y 20:00–23:00" class="adm-input" >
+        
+                    <p class="adm-hint">Ejemplo: Lun–Dom · 13:00–16:00 y 20:00–23:00</p>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="adm-card">
+        <div class="adm-card__head">
+            <div>
+                <h2 class="adm-card__title">Horarios por día</h2>
+                <p class="adm-card__subtitle">Activa los días de apertura y define uno o dos turnos.</p>
+            </div>
+            <span class="adm-badge" data-tone="info"><span class="adm-badge__dot"></span>viernes</span>
+        </div>
+        <div class="adm-card__body">
+            <div class="adm-days">
+                                                        <div class="adm-day" data-day data-today="false">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Lunes</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[0][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[0][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[0][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[0][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[0][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[0][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="adm-day" data-day data-today="false">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Martes</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[1][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[1][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[1][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[1][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[1][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[1][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="adm-day" data-day data-today="false">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Miércoles</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[2][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[2][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[2][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[2][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[2][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[2][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="adm-day" data-day data-today="false">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Jueves</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[3][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[3][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[3][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[3][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[3][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[3][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="adm-day" data-day data-today="true">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Viernes</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[4][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[4][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[4][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[4][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[4][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[4][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="adm-day" data-day data-today="false">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Sábado</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[5][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[5][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[5][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[5][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[5][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[5][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="adm-day" data-day data-today="false">
+                        <div class="adm-day__head">
+                            <div class="adm-day__title">
+                                <strong>Domingo</strong>
+                                <span data-day-summary>11:00–16:00, 18:45–23:00</span>
+                            </div>
+                            <label class="adm-switch">
+                                <input type="checkbox" name="hours[6][is_open]" value="1"
+                                       checked data-day-open>
+                                <span class="adm-switch__track" aria-hidden="true"><span class="adm-switch__knob"></span></span>
+                                <span class="adm-switch__label">Abierto</span>
+                            </label>
+                        </div>
+
+                        <div class="adm-day__body" data-open-fields >
+                            <div class="adm-day__times">
+                                <label>
+                                    <span>Apertura</span>
+                                    <input type="time" name="hours[6][shift1_start]" value="11:00">
+                                </label>
+                                <label>
+                                    <span>Cierre</span>
+                                    <input type="time" name="hours[6][shift1_end]" value="16:00">
+                                </label>
+                            </div>
+
+                            <div class="adm-day__shift">
+                                <label class="adm-check">
+                                    <input type="checkbox" name="hours[6][has_shift2]" value="1"
+                                           checked data-shift2-toggle>
+                                    <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+                                    <span class="adm-check__label">Segundo turno</span>
+                                </label>
+
+                                <div class="adm-day__times" data-shift2-fields >
+                                    <label>
+                                        <span>Apertura 2</span>
+                                        <input type="time" name="hours[6][shift2_start]" value="18:45">
+                                    </label>
+                                    <label>
+                                        <span>Cierre 2</span>
+                                        <input type="time" name="hours[6][shift2_end]" value="23:00">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                            </div>
+        </div>
+        <div class="adm-form-actions adm-form-actions--card">
+            <button type="submit" class="adm-btn" data-variant="primary">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+            </svg>
+                Guardar horarios
+            </button>
+            <span class="adm-form-actions__hint">Los cambios se aplican al instante en la web.</span>
+        </div>
+    </div>
+</form>
+        </main>
+
+        <footer class="adm-footer">
+            <span>© 2026 Amaranta Gótico</span>
+            <span class="adm-footer__dot"></span>
+            <span>Panel de administración</span>
+        </footer>
+    </div>
+</div>
+
+<div class="adm-modal" data-confirm-modal hidden>
+    <div class="adm-modal__backdrop" data-confirm-cancel></div>
+    <div class="adm-modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="adm-confirm-title">
+        <span class="adm-modal__icon"><svg class="adm-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            </svg>
+</span>
+        <h2 id="adm-confirm-title" data-confirm-title>Confirmar acción</h2>
+        <p data-confirm-text>Esta acción no se puede deshacer.</p>
+        <div class="adm-modal__actions">
+            <button type="button" class="adm-btn" data-variant="ghost" data-confirm-cancel>Cancelar</button>
+            <button type="button" class="adm-btn" data-variant="danger" data-confirm-accept>Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<div class="adm-toasts" data-toasts aria-live="polite" aria-atomic="true">
+        </div>
+
+<script src="/js/admin.js?v=1797001296" defer></script>
+</body>
+</html>

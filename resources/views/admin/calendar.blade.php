@@ -374,7 +374,7 @@
         <div class="adm-table-scroll adm-reservations-table-scroll">
             @if($reservations->isNotEmpty())
                 <table class="adm-table adm-reservations-table">
-                    <thead><tr><th class="adm-reservations-table__created-head">Fecha de creación</th><th>Estado</th><th>Hora / personas</th><th>Día reservado</th><th>Cliente</th><th>Teléfono</th><th>Ocasión</th><th>Observaciones</th></tr></thead>
+                    <thead><tr><th class="adm-reservations-table__created-head">Fecha de creación</th><th>Estado</th><th>Hora / personas</th><th class="adm-reservations-table__day-head">Día reservado</th><th>Cliente</th><th>Teléfono</th><th>Ocasión</th><th>Observaciones</th></tr></thead>
                     <tbody>
                     @foreach($reservations as $reservation)
                         <tr id="reserva-{{ $reservation->id }}" class="adm-reservations-table__row" data-status="{{ $reservation->status }}" data-reservations-row data-date="{{ $reservation->date->toDateString() }}" data-time="{{ substr((string) $reservation->time, 0, 5) }}" data-client="{{ $reservation->customer_name }} {{ $reservation->phone }} {{ $reservation->client?->email }}">
@@ -451,6 +451,33 @@
                 @endunless
             @endif
         </div>
+
+        @if($reservations->isNotEmpty())
+        <div class="adm-reservations-pager" data-reservations-pager hidden>
+            <p class="adm-reservations-pager__summary" data-reservations-summary aria-live="polite"></p>
+            <div class="adm-reservations-pager__controls">
+                <label class="adm-reservations-pager__size">
+                    <span>Por página</span>
+                    <select class="adm-select adm-select--sm" data-reservations-per-page aria-label="Reservas por página">
+                        <option value="10" selected>10 reservas</option>
+                        <option value="25">25 reservas</option>
+                        <option value="50">50 reservas</option>
+                        <option value="100">100 reservas</option>
+                        <option value="0">Todas</option>
+                    </select>
+                </label>
+                <div class="adm-reservations-pager__nav">
+                    <button type="button" class="adm-icon-btn" data-reservations-prev aria-label="Página anterior" title="Página anterior">
+                        <x-admin.icon name="chevron-left" :size="16" />
+                    </button>
+                    <span class="adm-reservations-pager__page" data-reservations-page></span>
+                    <button type="button" class="adm-icon-btn" data-reservations-next aria-label="Página siguiente" title="Página siguiente">
+                        <x-admin.icon name="chevron-right" :size="16" />
+                    </button>
+                </div>
+            </div>
+        </div>
+        @endif
     </div>
 </section>
 </div>

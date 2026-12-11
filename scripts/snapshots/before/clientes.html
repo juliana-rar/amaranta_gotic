@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="TOKEN">
+    <title>Clientes · Amaranta Gótico</title>
+    <script>
+        try {
+            if (localStorage.getItem('amaranta.admin.theme') === 'light') {
+                document.documentElement.dataset.adminTheme = 'light';
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css?v=1797001371">
+    
+    <script src="/vendor/turbo.min.js?v=1796846024" defer></script>
+</head>
+<body data-page="admin" data-admin-app>
+
+<script>try{if(localStorage.getItem('amaranta.admin.sidebar')==='1'&&window.innerWidth>1000)document.body.dataset.sidebar='collapsed';}catch(e){}</script>
+<a class="adm-skip" href="#adm-main">Saltar al contenido</a>
+
+<div class="adm-shell" data-admin-shell>
+    <aside class="adm-sidebar" data-sidebar aria-label="Menú de administración">
+        <div class="adm-sidebar__top">
+            <a class="adm-brand" href="/admin" aria-label="Ir al panel">
+                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt="Amaranta Gótico"></span>
+            </a>
+            <button type="button" class="adm-icon-btn adm-sidebar__collapse" data-sidebar-collapse
+                    aria-label="Contraer menú" title="Contraer menú">
+                <svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M9 3v18"/>
+            </svg>
+            </button>
+        </div>
+
+        <nav class="adm-nav" aria-label="Secciones del panel">
+            <div class="adm-nav__group">
+                <span class="adm-nav__label">Principal</span>
+                <a href="/admin" class="adm-nav__item" data-active="false" title="Panel">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Panel</span>
+                </a>
+            </div>
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Gestión</span>
+                                <a href="/admin/calendario" class="adm-nav__item" data-active="false" title="Calendario y reservas">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Calendario</span>
+                                            <span class="adm-nav__badge" data-tone="warning">10</span>
+                                    </a>
+                                                <a href="/admin/clientes" class="adm-nav__item" data-active="true" title="Clientes">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Clientes</span>
+                </a>
+                                                <a href="/admin/platos" class="adm-nav__item" data-active="false" title="Carta">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 7v14"/>
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Carta</span>
+                </a>
+                                                <a href="/admin/galeria" class="adm-nav__item" data-active="false" title="Galería">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Galería</span>
+                </a>
+                                                <a href="/admin/testimonios" class="adm-nav__item" data-active="false" title="Opiniones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Opiniones</span>
+                </a>
+                            </div>
+            
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Sistema</span>
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="false" title="Configuración">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Configuración</span>
+                </a>
+            </div>
+                    </nav>
+
+        <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <span class="adm-sidebar__utility-label">Preferencias y cuenta</span>
+            <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
+                    aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+                <span class="adm-nav__icon">
+                    <span data-theme-icon="sun"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+</span>
+                    <span data-theme-icon="moon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+</span>
+                </span>
+                <span class="adm-nav__text">Tema claro/oscuro</span>
+            </button>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
+                        aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+                        <span class="adm-bell__dot"></span>                    </span>
+                    <span class="adm-nav__text">Notificaciones</span>
+                    <span class="adm-nav__badge" data-tone="warning">10</span>                </button>
+                <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
+                    <div class="adm-pop__head"><div><strong>Notificaciones</strong><small>10 reservas pendientes</small></div><a href="/admin/calendario" class="adm-link">Ver calendario</a></div>
+                    <div class="adm-pop__body">
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-09" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Juliana</strong><small>09/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-10" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>asddas</strong><small>10/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>jj</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>adsdsa</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-03" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Marta Roca</strong><small>03/12 · 20:30 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-15" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Ruth Navarro</strong><small>15/12 · 14:00 · 3 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                            </div>
+                </div>
+            </div>
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
+                    <span class="adm-nav__icon"><span class="adm-avatar">AA</span></span>
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>Administrador Amaranta</strong><small>Administrador</small></span><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+                </button>
+                <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
+                    <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">AA</span><div><strong>Administrador Amaranta</strong><small>admin@amaranta.local</small></div></div>
+                    <a href="/admin/perfil" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            </svg>
+<span>Mi perfil</span></a>                    <a href="/admin/configuracion" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+<span>Configuración</span></a>                    <form method="POST" action="/logout" class="adm-menu-form" data-turbo="false"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"><button type="submit" class="adm-menu-item adm-menu-item--danger"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+<span>Cerrar sesión</span></button></form>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="adm-backdrop" data-sidebar-backdrop hidden></div>
+
+    <button type="button" class="adm-mobile-menu" data-sidebar-open aria-label="Abrir menú" title="Abrir menú"><svg class="adm-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+</button>
+    <div class="adm-main">
+        <main class="adm-content" id="adm-main">
+            <header class="adm-page-head">
+        <div class="adm-page-head__actions"><a href="/admin/calendario" class="adm-btn" data-variant="secondary">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="8" x2="21" y1="6" y2="6"/>
+            <line x1="8" x2="21" y1="12" y2="12"/>
+            <line x1="8" x2="21" y1="18" y2="18"/>
+            <line x1="3" x2="3.01" y1="6" y2="6"/>
+            <line x1="3" x2="3.01" y1="12" y2="12"/>
+            <line x1="3" x2="3.01" y1="18" y2="18"/>
+            </svg>
+            Ver reservas
+        </a>
+        <a href="/admin/calendario" class="adm-btn" data-variant="primary">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+            Abrir calendario
+        </a></div>
+    </header>
+
+<div class="adm-card" data-table-block>
+    <div class="adm-toolbar">
+        <label class="adm-search">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" placeholder="Buscar por nombre o teléfono…" data-table-search autocomplete="off">
+        </label>
+
+        <label class="adm-select-wrap">
+            <svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            <select class="adm-select adm-select--sm" data-row-filter="segment" aria-label="Filtrar clientes">
+                <option value="">Todos los clientes</option>
+                <option value="repeat">Recurrentes (2 o más)</option>
+                <option value="upcoming">Con reservas próximas</option>
+            </select>
+        </label>
+
+        <span class="adm-count"><strong data-table-count>24</strong> clientes</span>
+    </div>
+
+            <div class="adm-table-scroll">
+            <table class="adm-table adm-table--clients" data-table>
+                <thead>
+                    <tr>
+                        <th data-sort="text">Cliente <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                        <th data-sort="number">Reservas <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                        <th data-sort="number">Comensales <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                        <th data-sort="text">Última reserva <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                    <tr data-row
+                            data-segment="single upcoming"
+                            data-search="Núria Pons 600000118">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">NP</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Núria Pons"
+                                                data-client-phone="600000118"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/13/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/13/notas">
+                                            <strong>Núria Pons</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000118">600000118</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                                    <span class="adm-client-tag">
+                                        <svg class="adm-icon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+                                        1 próxima
+                                    </span>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="6">
+                                <span class="adm-people">6</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-29">
+                                <span class="adm-client-last">29/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single upcoming"
+                            data-search="José Zurita 600000117">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">JZ</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="José Zurita"
+                                                data-client-phone="600000117"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/9/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/9/notas">
+                                            <strong>José Zurita</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000117">600000117</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                                    <span class="adm-client-tag">
+                                        <svg class="adm-icon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+                                        1 próxima
+                                    </span>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-27">
+                                <span class="adm-client-last">27/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single upcoming"
+                            data-search="Carla Lluch 600000116">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">CL</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Carla Lluch"
+                                                data-client-phone="600000116"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/1/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/1/notas">
+                                            <strong>Carla Lluch</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000116">600000116</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                                    <span class="adm-client-tag">
+                                        <svg class="adm-icon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+                                        1 próxima
+                                    </span>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-23">
+                                <span class="adm-client-last">23/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single upcoming"
+                            data-search="Ruth Navarro 600000115">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">RN</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Ruth Navarro"
+                                                data-client-phone="600000115"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/16/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/16/notas">
+                                            <strong>Ruth Navarro</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000115">600000115</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                                    <span class="adm-client-tag">
+                                        <svg class="adm-icon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+                                        1 próxima
+                                    </span>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="3">
+                                <span class="adm-people">3</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-15">
+                                <span class="adm-client-last">15/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single upcoming"
+                            data-search="Raquel Serra 600000114">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">RS</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Raquel Serra"
+                                                data-client-phone="600000114"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/15/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/15/notas">
+                                            <strong>Raquel Serra</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000114">600000114</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                                    <span class="adm-client-tag">
+                                        <svg class="adm-icon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+                                        1 próxima
+                                    </span>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="4">
+                                <span class="adm-people">4</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-11">
+                                <span class="adm-client-last">11/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="asddas 640238107">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">A</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="asddas"
+                                                data-client-phone="640238107"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/23/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/23/notas">
+                                            <strong>asddas</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:640238107">640238107</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-10">
+                                <span class="adm-client-last">10/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Juliana 640238102">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">J</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Juliana"
+                                                data-client-phone="640238102"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/24/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/24/notas">
+                                            <strong>Juliana</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:640238102">640238102</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-09">
+                                <span class="adm-client-last">09/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Gemma Puig 600000113">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">GP</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Gemma Puig"
+                                                data-client-phone="600000113"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/4/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/4/notas">
+                                            <strong>Gemma Puig</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000113">600000113</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-09">
+                                <span class="adm-client-last">09/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="adsdsa 564658">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">A</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="adsdsa"
+                                                data-client-phone="564658"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/21/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/21/notas">
+                                            <strong>adsdsa</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:564658">564658</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-08">
+                                <span class="adm-client-last">08/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="jj 1455681168">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">J</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="jj"
+                                                data-client-phone="1455681168"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/22/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/22/notas">
+                                            <strong>jj</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:1455681168">1455681168</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-08">
+                                <span class="adm-client-last">08/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Carmen Pujol 600000112">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">CP</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Carmen Pujol"
+                                                data-client-phone="600000112"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/2/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/2/notas">
+                                            <strong>Carmen Pujol</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000112">600000112</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="5">
+                                <span class="adm-people">5</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-06">
+                                <span class="adm-client-last">06/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Irene Campos 600000111">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">IC</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Irene Campos"
+                                                data-client-phone="600000111"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/6/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/6/notas">
+                                            <strong>Irene Campos</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000111">600000111</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-06">
+                                <span class="adm-client-last">06/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="danger"><span class="adm-badge__dot"></span>Cancelada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Sofía Ferrer 600000110">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">SF</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Sofía Ferrer"
+                                                data-client-phone="600000110"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/17/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/17/notas">
+                                            <strong>Sofía Ferrer</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000110">600000110</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="3">
+                                <span class="adm-people">3</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-06">
+                                <span class="adm-client-last">06/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Hugo Domènech 600000109">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">HD</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Hugo Domènech"
+                                                data-client-phone="600000109"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/5/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/5/notas">
+                                            <strong>Hugo Domènech</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000109">600000109</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="4">
+                                <span class="adm-people">4</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-05">
+                                <span class="adm-client-last">05/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Susana Costa 600000108">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">SC</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Susana Costa"
+                                                data-client-phone="600000108"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/18/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/18/notas">
+                                            <strong>Susana Costa</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000108">600000108</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-05">
+                                <span class="adm-client-last">05/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Lorenzo Bianchi 600000107">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">LB</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Lorenzo Bianchi"
+                                                data-client-phone="600000107"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/10/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/10/notas">
+                                            <strong>Lorenzo Bianchi</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000107">600000107</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="5">
+                                <span class="adm-people">5</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-04">
+                                <span class="adm-client-last">04/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Mohit Kumar 600000106">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">MK</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Mohit Kumar"
+                                                data-client-phone="600000106"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/12/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/12/notas">
+                                            <strong>Mohit Kumar</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000106">600000106</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-04">
+                                <span class="adm-client-last">04/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Javier Ruiz 600000102">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">JR</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Javier Ruiz"
+                                                data-client-phone="600000102"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/7/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/7/notas">
+                                            <strong>Javier Ruiz</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000102">600000102</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="3">
+                                <span class="adm-people">3</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-03">
+                                <span class="adm-client-last">03/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Joan Martí 600000103">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">JM</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Joan Martí"
+                                                data-client-phone="600000103"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/8/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/8/notas">
+                                            <strong>Joan Martí</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000103">600000103</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-03">
+                                <span class="adm-client-last">03/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Marta Roca 600000105">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">MR</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Marta Roca"
+                                                data-client-phone="600000105"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/11/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/11/notas">
+                                            <strong>Marta Roca</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000105">600000105</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-03">
+                                <span class="adm-client-last">03/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Patricia Soler 600000104">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">PS</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Patricia Soler"
+                                                data-client-phone="600000104"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/14/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/14/notas">
+                                            <strong>Patricia Soler</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000104">600000104</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="4">
+                                <span class="adm-people">4</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-03">
+                                <span class="adm-client-last">03/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmada</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="Clara Vidal 600000101">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">CV</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="Clara Vidal"
+                                                data-client-phone="600000101"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/3/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/3/notas">
+                                            <strong>Clara Vidal</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:600000101">600000101</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-12-01">
+                                <span class="adm-client-last">01/12/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="das 6515156">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">D</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="das"
+                                                data-client-phone="6515156"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/19/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/19/notas">
+                                            <strong>das</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:6515156">6515156</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-11-26">
+                                <span class="adm-client-last">26/11/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                                                    <tr data-row
+                            data-segment="single "
+                            data-search="dsadsa 484848778">
+                            <td>
+                                <div class="adm-person">
+                                    <span class="adm-avatar adm-avatar--sm">D</span>
+                                    <div>
+                                        <button type="button" class="adm-client-open" data-client-open
+                                                data-client-name="dsadsa"
+                                                data-client-phone="484848778"
+                                                data-client-detail-url="http://localhost:8000/admin/clientes/20/detalle"
+                                                data-client-notes-url="http://localhost:8000/admin/clientes/20/notas">
+                                            <strong>dsadsa</strong>
+                                            <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+            </svg>
+                                        </button>
+                                        <small>
+                                                                                            <a href="tel:484848778">484848778</a>
+                                                                                    </small>
+                                    </div>
+                                </div>
+                                                            </td>
+                            <td data-sort-value="1">
+                                <span class="adm-client-count">1</span>
+                                <span class="adm-table__sub">vez</span>
+                            </td>
+                            <td data-sort-value="2">
+                                <span class="adm-people">2</span>
+                                <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="2026-11-23">
+                                <span class="adm-client-last">23/11/2026</span>
+                                <span class="adm-table__sub"><span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+</span>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+
+        <div data-table-empty hidden>
+            <div class="adm-empty">
+    <span class="adm-empty__icon"><svg class="adm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            </svg>
+</span>
+    <h3>No hay clientes con esos filtros</h3>
+            <p>Prueba cambiando la búsqueda o el tipo de cliente seleccionado.</p>
+        </div>
+        </div>
+    </div>
+
+<div class="adm-client-modal" data-client-modal hidden>
+    <div class="adm-client-modal__backdrop" data-client-modal-close></div>
+    <section class="adm-client-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adm-client-modal-title" tabindex="-1">
+        <button type="button" class="adm-icon-btn adm-client-modal__close" data-client-modal-close aria-label="Cerrar ficha del cliente">
+            <svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+        </button>
+        <div class="adm-client-modal__identity">
+            <span class="adm-avatar adm-avatar--lg" data-client-avatar></span>
+            <div class="adm-client-modal__identity-text">
+                <span class="adm-eyebrow">Ficha del cliente</span>
+                <h2 id="adm-client-modal-title" data-client-title></h2>
+                <a data-client-phone></a>
+                <a data-client-email hidden></a>
+            </div>
+        </div>
+        <div class="adm-client-modal__loading" data-client-loading hidden>
+            <span class="adm-client-modal__spinner" aria-hidden="true"></span>
+            <strong>Cargando historial</strong>
+            <small>Estamos preparando las visitas de este cliente.</small>
+        </div>
+        <p class="adm-client-modal__error" data-client-error hidden></p>
+        <div data-client-detail-content hidden>
+        <div class="adm-client-modal__stats">
+            <div><strong data-client-total></strong><span>Reservas</span></div>
+            <div><strong data-client-past></strong><span>Pasadas</span></div>
+            <div><strong data-client-upcoming></strong><span>Próximas</span></div>
+            <div><strong data-client-guests></strong><span>Comensales acumulados</span></div>
+        </div>
+        <div class="adm-client-modal__summary">
+            <div><span>Primera reserva</span><strong data-client-first></strong></div>
+            <div><span>Última reserva</span><strong data-client-last></strong></div>
+            <div><span>Canceladas</span><strong data-client-cancelled></strong></div>
+            <div><span>Niños · tronas</span><strong><span data-client-children></span> · <span data-client-high-chairs></span></strong></div>
+        </div>
+        <div class="adm-client-modal__statuses" aria-label="Reservas por estado">
+            <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendientes <strong data-client-pending></strong></span>
+            <span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Confirmadas <strong data-client-confirmed></strong></span>
+            <span class="adm-badge" data-tone="info"><span class="adm-badge__dot"></span>Completadas <strong data-client-completed></strong></span>
+        </div>
+        <section class="adm-client-modal__history">
+            <div class="adm-client-modal__history-head"><h3>Historial completo</h3><span data-client-history-count></span></div>
+            <ol data-client-reservations-list></ol>
+        </section>
+        <section class="adm-client-modal__notes">
+            <div class="adm-client-modal__notes-head"><div><h3>Notas internas</h3><small>Información privada del equipo</small></div><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+</div>
+            <form method="POST" data-client-notes-form>
+                <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                <textarea class="adm-textarea" name="notes" data-client-notes aria-label="Notas internas del cliente" maxlength="4000" placeholder="Preferencias, alergias o detalles importantes…"></textarea>
+                <div class="adm-client-modal__notes-actions"><span data-client-notes-state></span><button type="submit" class="adm-btn" data-variant="primary" data-client-notes-save>Guardar notas</button></div>
+            </form>
+        </section>
+        </div>
+    </section>
+</div>
+        </main>
+
+        <footer class="adm-footer">
+            <span>© 2026 Amaranta Gótico</span>
+            <span class="adm-footer__dot"></span>
+            <span>Panel de administración</span>
+        </footer>
+    </div>
+</div>
+
+<div class="adm-modal" data-confirm-modal hidden>
+    <div class="adm-modal__backdrop" data-confirm-cancel></div>
+    <div class="adm-modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="adm-confirm-title">
+        <span class="adm-modal__icon"><svg class="adm-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            </svg>
+</span>
+        <h2 id="adm-confirm-title" data-confirm-title>Confirmar acción</h2>
+        <p data-confirm-text>Esta acción no se puede deshacer.</p>
+        <div class="adm-modal__actions">
+            <button type="button" class="adm-btn" data-variant="ghost" data-confirm-cancel>Cancelar</button>
+            <button type="button" class="adm-btn" data-variant="danger" data-confirm-accept>Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<div class="adm-toasts" data-toasts aria-live="polite" aria-atomic="true">
+        </div>
+
+<script src="/js/admin.js?v=1797001296" defer></script>
+</body>
+</html>

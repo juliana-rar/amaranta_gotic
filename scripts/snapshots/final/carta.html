@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="TOKEN">
+    <title>Carta · Amaranta Gótico</title>
+    <script>
+        try {
+            if (localStorage.getItem('amaranta.admin.theme') === 'light') {
+                document.documentElement.dataset.adminTheme = 'light';
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css?v=1797027439">
+    
+    <script src="/vendor/turbo.min.js?v=1796846024" defer></script>
+</head>
+<body data-page="admin" data-admin-app>
+
+<script>try{if(localStorage.getItem('amaranta.admin.sidebar')==='1'&&window.innerWidth>1000)document.body.dataset.sidebar='collapsed';}catch(e){}</script>
+<a class="adm-skip" href="#adm-main">Saltar al contenido</a>
+
+<div class="adm-shell" data-admin-shell>
+    <aside class="adm-sidebar" data-sidebar aria-label="Menú de administración">
+        <div class="adm-sidebar__top">
+            <a class="adm-brand" href="/admin" aria-label="Ir al panel">
+                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt="Amaranta Gótico"></span>
+            </a>
+            <button type="button" class="adm-icon-btn adm-sidebar__collapse" data-sidebar-collapse
+                    aria-label="Contraer menú" title="Contraer menú">
+                <svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M9 3v18"/>
+            </svg>
+            </button>
+        </div>
+
+        <nav class="adm-nav" aria-label="Secciones del panel">
+            <div class="adm-nav__group">
+                <span class="adm-nav__label">Principal</span>
+                <a href="/admin" class="adm-nav__item" data-active="false" title="Panel">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Panel</span>
+                </a>
+            </div>
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Gestión</span>
+                                <a href="/admin/calendario" class="adm-nav__item" data-active="false" title="Calendario y reservas">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Calendario</span>
+                                            <span class="adm-nav__badge" data-tone="warning">10</span>
+                                    </a>
+                                                <a href="/admin/clientes" class="adm-nav__item" data-active="false" title="Clientes">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Clientes</span>
+                </a>
+                                                <a href="/admin/platos" class="adm-nav__item" data-active="true" title="Carta">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 7v14"/>
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Carta</span>
+                </a>
+                                                <a href="/admin/galeria" class="adm-nav__item" data-active="false" title="Galería">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Galería</span>
+                </a>
+                                                <a href="/admin/testimonios" class="adm-nav__item" data-active="false" title="Opiniones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Opiniones</span>
+                </a>
+                            </div>
+            
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Sistema</span>
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="false" title="Configuración">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Configuración</span>
+                </a>
+            </div>
+                    </nav>
+
+        <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <span class="adm-sidebar__utility-label">Preferencias y cuenta</span>
+            <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
+                    aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+                <span class="adm-nav__icon">
+                    <span data-theme-icon="sun"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+</span>
+                    <span data-theme-icon="moon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+</span>
+                </span>
+                <span class="adm-nav__text">Tema claro/oscuro</span>
+            </button>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
+                        aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+                        <span class="adm-bell__dot"></span>                    </span>
+                    <span class="adm-nav__text">Notificaciones</span>
+                    <span class="adm-nav__badge" data-tone="warning">10</span>                </button>
+                <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
+                    <div class="adm-pop__head"><div><strong>Notificaciones</strong><small>10 reservas pendientes</small></div><a href="/admin/calendario" class="adm-link">Ver calendario</a></div>
+                    <div class="adm-pop__body">
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-09" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Juliana</strong><small>09/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-10" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>asddas</strong><small>10/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>jj</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>adsdsa</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-03" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Marta Roca</strong><small>03/12 · 20:30 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-15" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Ruth Navarro</strong><small>15/12 · 14:00 · 3 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                            </div>
+                </div>
+            </div>
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
+                    <span class="adm-nav__icon"><span class="adm-avatar">AA</span></span>
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>Administrador Amaranta</strong><small>Administrador</small></span><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+                </button>
+                <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
+                    <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">AA</span><div><strong>Administrador Amaranta</strong><small>admin@amaranta.local</small></div></div>
+                    <a href="/admin/perfil" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            </svg>
+<span>Mi perfil</span></a>                    <a href="/admin/configuracion" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+<span>Configuración</span></a>                    <form method="POST" action="/logout" class="adm-menu-form" data-turbo="false"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"><button type="submit" class="adm-menu-item adm-menu-item--danger"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+<span>Cerrar sesión</span></button></form>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="adm-backdrop" data-sidebar-backdrop hidden></div>
+
+    <button type="button" class="adm-mobile-menu" data-sidebar-open aria-label="Abrir menú" title="Abrir menú"><svg class="adm-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+</button>
+    <div class="adm-main">
+        <main class="adm-content" id="adm-main">
+            
+<header class="adm-page-head">
+        <div class="adm-page-head__actions"><a href="/menu" target="_blank" rel="noopener" class="adm-btn" data-variant="secondary">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+            Ver carta pública
+        </a>
+        <a href="#nuevo-plato" class="adm-btn" data-variant="primary">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M5 12h14M12 5v14"/>
+            </svg>
+            Nuevo plato
+        </a></div>
+    </header>
+
+<div class="adm-split adm-split--form-first">
+    <section class="adm-card" data-table-block>
+                    <div class="adm-dish-categories" role="group" aria-label="Filtrar platos por categoría" data-category-chips>
+                <span class="adm-dish-categories__label">Categorías</span>
+                <div class="adm-dish-categories__list">
+                    <button type="button" class="adm-dish-category is-active" data-row-filter-chip data-filter-key="category" data-filter-value="" aria-pressed="true">
+                        Todas <span>17</span>
+                    </button>
+                                            <button type="button" class="adm-dish-category" data-row-filter-chip data-filter-key="category" data-filter-value="Arroces para compartir (mínimo 2 personas)" aria-pressed="false">
+                            Arroces para compartir (mínimo 2 personas) <span>3</span>
+                        </button>
+                                            <button type="button" class="adm-dish-category" data-row-filter-chip data-filter-key="category" data-filter-value="De la brasa" aria-pressed="false">
+                            De la brasa <span>4</span>
+                        </button>
+                                            <button type="button" class="adm-dish-category" data-row-filter-chip data-filter-key="category" data-filter-value="Para empezar" aria-pressed="false">
+                            Para empezar <span>5</span>
+                        </button>
+                                            <button type="button" class="adm-dish-category" data-row-filter-chip data-filter-key="category" data-filter-value="Postres y copas" aria-pressed="false">
+                            Postres y copas <span>5</span>
+                        </button>
+                                                        </div>
+            </div>
+                <div class="adm-toolbar">
+            <label class="adm-search">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            </svg>
+                <input type="search" placeholder="Buscar por plato, categoría o descripción…" data-table-search autocomplete="off">
+            </label>
+            <span class="adm-count"><strong data-table-count>17</strong> platos</span>
+        </div>
+
+                    <div class="adm-table-scroll">
+                <table class="adm-table" data-table>
+                    <thead>
+                        <tr>
+                            <th data-sort="text">Plato <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                            <th data-sort="text">Categoría <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                            <th data-sort="number">Precio <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                            <th data-sort="number">Orden <svg class="adm-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m3 16 4 4 4-4"/>
+            <path d="M7 20V4"/>
+            <path d="m21 8-4-4-4 4"/>
+            <path d="M17 4v16"/>
+            </svg>
+</th>
+                            <th>Inicio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="1"
+                                data-dish-title="Carrilleras al vino tinto"
+                                data-dish-category="De la brasa"
+                                data-dish-price="18,50 €"
+                                data-dish-order="1"
+                                data-dish-description="Cocidas a fuego lento con vino tinto y especias."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="De la brasa"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/1"
+                                data-search="Carrilleras al vino tinto De la brasa Cocidas a fuego lento con vino tinto y especias."
+                                data-active="false">
+                                <td data-sort-value="Carrilleras al vino tinto">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Carrilleras al vino tinto">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Carrilleras al vino tinto</strong>
+                                            <small>Cocidas a fuego lento con vino tinto y especias.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">De la brasa</span>
+                                                                    </td>
+                                <td data-sort-value="18.5">
+                                    <span class="adm-price">18,50 €</span>
+                                </td>
+                                <td data-sort-value="1">1</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="2"
+                                data-dish-title="Paletilla de cordero a la brasa"
+                                data-dish-category="De la brasa"
+                                data-dish-price="24 €"
+                                data-dish-order="2"
+                                data-dish-description="Cordero marcado por el fuego, tierno y jugoso."
+                                data-dish-image="/images/amaranta-brasa.jpg"
+                                data-dish-home="1"
+                                data-category="De la brasa"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/2"
+                                data-search="Paletilla de cordero a la brasa De la brasa Cordero marcado por el fuego, tierno y jugoso."
+                                data-active="false">
+                                <td data-sort-value="Paletilla de cordero a la brasa">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Paletilla de cordero a la brasa">
+                                                                                    <img src="/images/amaranta-brasa.jpg" alt="" class="adm-media__thumb" loading="lazy" decoding="async">
+                                                                                <span class="adm-media__text">
+                                            <strong>Paletilla de cordero a la brasa</strong>
+                                            <small>Cordero marcado por el fuego, tierno y jugoso.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">De la brasa</span>
+                                                                    </td>
+                                <td data-sort-value="24">
+                                    <span class="adm-price">24 €</span>
+                                </td>
+                                <td data-sort-value="2">2</td>
+                                <td>
+                                                                            <span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Destacado</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="3"
+                                data-dish-title="Entrecot madurado"
+                                data-dish-category="De la brasa"
+                                data-dish-price="26 €"
+                                data-dish-order="3"
+                                data-dish-description="Entrecot madurado a la brasa con sal y romero."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="De la brasa"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/3"
+                                data-search="Entrecot madurado De la brasa Entrecot madurado a la brasa con sal y romero."
+                                data-active="false">
+                                <td data-sort-value="Entrecot madurado">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Entrecot madurado">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Entrecot madurado</strong>
+                                            <small>Entrecot madurado a la brasa con sal y romero.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">De la brasa</span>
+                                                                    </td>
+                                <td data-sort-value="26">
+                                    <span class="adm-price">26 €</span>
+                                </td>
+                                <td data-sort-value="3">3</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="4"
+                                data-dish-title="Lubina a la mediterránea"
+                                data-dish-category="De la brasa"
+                                data-dish-price="22 €"
+                                data-dish-order="4"
+                                data-dish-description="Lubina a la brasa con aceite, limón y hierbas."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="De la brasa"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/4"
+                                data-search="Lubina a la mediterránea De la brasa Lubina a la brasa con aceite, limón y hierbas."
+                                data-active="false">
+                                <td data-sort-value="Lubina a la mediterránea">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Lubina a la mediterránea">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Lubina a la mediterránea</strong>
+                                            <small>Lubina a la brasa con aceite, limón y hierbas.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">De la brasa</span>
+                                                                    </td>
+                                <td data-sort-value="22">
+                                    <span class="adm-price">22 €</span>
+                                </td>
+                                <td data-sort-value="4">4</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="5"
+                                data-dish-title="Paella de marisco"
+                                data-dish-category="Arroces para compartir (mínimo 2 personas)"
+                                data-dish-price="21 €"
+                                data-dish-order="5"
+                                data-dish-description="Arroz dorado con gambas, mejillones y calamar."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Arroces para compartir (mínimo 2 personas)"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/5"
+                                data-search="Paella de marisco Arroces para compartir (mínimo 2 personas) Arroz dorado con gambas, mejillones y calamar."
+                                data-active="false">
+                                <td data-sort-value="Paella de marisco">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Paella de marisco">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Paella de marisco</strong>
+                                            <small>Arroz dorado con gambas, mejillones y calamar.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Arroces para compartir (mínimo 2 personas)</span>
+                                                                    </td>
+                                <td data-sort-value="21">
+                                    <span class="adm-price">21 €</span>
+                                </td>
+                                <td data-sort-value="5">5</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="6"
+                                data-dish-title="Arroz meloso de pulpo y langostinos"
+                                data-dish-category="Arroces para compartir (mínimo 2 personas)"
+                                data-dish-price="24 €"
+                                data-dish-order="6"
+                                data-dish-description="Arroz cremoso con pulpo tierno y langostinos."
+                                data-dish-image="/images/amaranta-mesa.jpg"
+                                data-dish-home="1"
+                                data-category="Arroces para compartir (mínimo 2 personas)"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/6"
+                                data-search="Arroz meloso de pulpo y langostinos Arroces para compartir (mínimo 2 personas) Arroz cremoso con pulpo tierno y langostinos."
+                                data-active="false">
+                                <td data-sort-value="Arroz meloso de pulpo y langostinos">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Arroz meloso de pulpo y langostinos">
+                                                                                    <img src="/images/amaranta-mesa.jpg" alt="" class="adm-media__thumb" loading="lazy" decoding="async">
+                                                                                <span class="adm-media__text">
+                                            <strong>Arroz meloso de pulpo y langostinos</strong>
+                                            <small>Arroz cremoso con pulpo tierno y langostinos.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Arroces para compartir (mínimo 2 personas)</span>
+                                                                    </td>
+                                <td data-sort-value="24">
+                                    <span class="adm-price">24 €</span>
+                                </td>
+                                <td data-sort-value="6">6</td>
+                                <td>
+                                                                            <span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Destacado</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="7"
+                                data-dish-title="Fideuà de marisco"
+                                data-dish-category="Arroces para compartir (mínimo 2 personas)"
+                                data-dish-price="22 €"
+                                data-dish-order="7"
+                                data-dish-description="Fideos tostados con marisco y alioli."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Arroces para compartir (mínimo 2 personas)"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/7"
+                                data-search="Fideuà de marisco Arroces para compartir (mínimo 2 personas) Fideos tostados con marisco y alioli."
+                                data-active="false">
+                                <td data-sort-value="Fideuà de marisco">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Fideuà de marisco">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Fideuà de marisco</strong>
+                                            <small>Fideos tostados con marisco y alioli.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Arroces para compartir (mínimo 2 personas)</span>
+                                                                    </td>
+                                <td data-sort-value="22">
+                                    <span class="adm-price">22 €</span>
+                                </td>
+                                <td data-sort-value="7">7</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="8"
+                                data-dish-title="Gambas al ajillo"
+                                data-dish-category="Para empezar"
+                                data-dish-price="12 €"
+                                data-dish-order="8"
+                                data-dish-description="Gambas salteadas con ajo, guindilla y aceite."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Para empezar"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/8"
+                                data-search="Gambas al ajillo Para empezar Gambas salteadas con ajo, guindilla y aceite."
+                                data-active="false">
+                                <td data-sort-value="Gambas al ajillo">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Gambas al ajillo">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Gambas al ajillo</strong>
+                                            <small>Gambas salteadas con ajo, guindilla y aceite.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Para empezar</span>
+                                                                    </td>
+                                <td data-sort-value="12">
+                                    <span class="adm-price">12 €</span>
+                                </td>
+                                <td data-sort-value="8">8</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="9"
+                                data-dish-title="Mejillones al vino blanco"
+                                data-dish-category="Para empezar"
+                                data-dish-price="11 €"
+                                data-dish-order="9"
+                                data-dish-description="Mejillones abiertos al vapor de vino blanco."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Para empezar"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/9"
+                                data-search="Mejillones al vino blanco Para empezar Mejillones abiertos al vapor de vino blanco."
+                                data-active="false">
+                                <td data-sort-value="Mejillones al vino blanco">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Mejillones al vino blanco">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Mejillones al vino blanco</strong>
+                                            <small>Mejillones abiertos al vapor de vino blanco.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Para empezar</span>
+                                                                    </td>
+                                <td data-sort-value="11">
+                                    <span class="adm-price">11 €</span>
+                                </td>
+                                <td data-sort-value="9">9</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="10"
+                                data-dish-title="Tataki de atún rojo"
+                                data-dish-category="Para empezar"
+                                data-dish-price="18,50 €"
+                                data-dish-order="10"
+                                data-dish-description="Atún rojo marcado con sésamo y salsa de soja."
+                                data-dish-image="/images/amaranta-ambiente.jpg"
+                                data-dish-home="1"
+                                data-category="Para empezar"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/10"
+                                data-search="Tataki de atún rojo Para empezar Atún rojo marcado con sésamo y salsa de soja."
+                                data-active="false">
+                                <td data-sort-value="Tataki de atún rojo">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Tataki de atún rojo">
+                                                                                    <img src="/images/amaranta-ambiente.jpg" alt="" class="adm-media__thumb" loading="lazy" decoding="async">
+                                                                                <span class="adm-media__text">
+                                            <strong>Tataki de atún rojo</strong>
+                                            <small>Atún rojo marcado con sésamo y salsa de soja.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Para empezar</span>
+                                                                    </td>
+                                <td data-sort-value="18.5">
+                                    <span class="adm-price">18,50 €</span>
+                                </td>
+                                <td data-sort-value="10">10</td>
+                                <td>
+                                                                            <span class="adm-badge" data-tone="success"><span class="adm-badge__dot"></span>Destacado</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="11"
+                                data-dish-title="Carpaccio de ternera"
+                                data-dish-category="Para empezar"
+                                data-dish-price="15 €"
+                                data-dish-order="11"
+                                data-dish-description="Láminas finas de ternera con aceite y parmesano."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Para empezar"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/11"
+                                data-search="Carpaccio de ternera Para empezar Láminas finas de ternera con aceite y parmesano."
+                                data-active="false">
+                                <td data-sort-value="Carpaccio de ternera">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Carpaccio de ternera">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Carpaccio de ternera</strong>
+                                            <small>Láminas finas de ternera con aceite y parmesano.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Para empezar</span>
+                                                                    </td>
+                                <td data-sort-value="15">
+                                    <span class="adm-price">15 €</span>
+                                </td>
+                                <td data-sort-value="11">11</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="12"
+                                data-dish-title="Patatas amarantas"
+                                data-dish-category="Para empezar"
+                                data-dish-price="9,50 €"
+                                data-dish-order="12"
+                                data-dish-description="Patatas asadas con pimentón y alioli suave."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Para empezar"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/12"
+                                data-search="Patatas amarantas Para empezar Patatas asadas con pimentón y alioli suave."
+                                data-active="false">
+                                <td data-sort-value="Patatas amarantas">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Patatas amarantas">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Patatas amarantas</strong>
+                                            <small>Patatas asadas con pimentón y alioli suave.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Para empezar</span>
+                                                                    </td>
+                                <td data-sort-value="9.5">
+                                    <span class="adm-price">9,50 €</span>
+                                </td>
+                                <td data-sort-value="12">12</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="13"
+                                data-dish-title="Tiramisú"
+                                data-dish-category="Postres y copas"
+                                data-dish-price="7 €"
+                                data-dish-order="13"
+                                data-dish-description="Clásico tiramisú casero con mascarpone."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Postres y copas"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/13"
+                                data-search="Tiramisú Postres y copas Clásico tiramisú casero con mascarpone."
+                                data-active="false">
+                                <td data-sort-value="Tiramisú">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Tiramisú">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Tiramisú</strong>
+                                            <small>Clásico tiramisú casero con mascarpone.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Postres y copas</span>
+                                                                    </td>
+                                <td data-sort-value="7">
+                                    <span class="adm-price">7 €</span>
+                                </td>
+                                <td data-sort-value="13">13</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="14"
+                                data-dish-title="Tarta de la casa"
+                                data-dish-category="Postres y copas"
+                                data-dish-price="7 €"
+                                data-dish-order="14"
+                                data-dish-description="Tarta casera del día, pregúntanos por ella."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Postres y copas"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/14"
+                                data-search="Tarta de la casa Postres y copas Tarta casera del día, pregúntanos por ella."
+                                data-active="false">
+                                <td data-sort-value="Tarta de la casa">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Tarta de la casa">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Tarta de la casa</strong>
+                                            <small>Tarta casera del día, pregúntanos por ella.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Postres y copas</span>
+                                                                    </td>
+                                <td data-sort-value="7">
+                                    <span class="adm-price">7 €</span>
+                                </td>
+                                <td data-sort-value="14">14</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="15"
+                                data-dish-title="Mojito"
+                                data-dish-category="Postres y copas"
+                                data-dish-price="10 €"
+                                data-dish-order="15"
+                                data-dish-description="Ron, menta, lima y soda bien fresquitos."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Postres y copas"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/15"
+                                data-search="Mojito Postres y copas Ron, menta, lima y soda bien fresquitos."
+                                data-active="false">
+                                <td data-sort-value="Mojito">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Mojito">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Mojito</strong>
+                                            <small>Ron, menta, lima y soda bien fresquitos.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Postres y copas</span>
+                                                                    </td>
+                                <td data-sort-value="10">
+                                    <span class="adm-price">10 €</span>
+                                </td>
+                                <td data-sort-value="15">15</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="16"
+                                data-dish-title="Copa de vino tinto"
+                                data-dish-category="Postres y copas"
+                                data-dish-price="6 €"
+                                data-dish-order="16"
+                                data-dish-description="Vino tinto de la casa, copa de 175 ml."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Postres y copas"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/16"
+                                data-search="Copa de vino tinto Postres y copas Vino tinto de la casa, copa de 175 ml."
+                                data-active="false">
+                                <td data-sort-value="Copa de vino tinto">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Copa de vino tinto">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Copa de vino tinto</strong>
+                                            <small>Vino tinto de la casa, copa de 175 ml.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Postres y copas</span>
+                                                                    </td>
+                                <td data-sort-value="6">
+                                    <span class="adm-price">6 €</span>
+                                </td>
+                                <td data-sort-value="16">16</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                                    <tr data-row data-dish-row
+                                data-dish-id="17"
+                                data-dish-title="Caña"
+                                data-dish-category="Postres y copas"
+                                data-dish-price="3,50 €"
+                                data-dish-order="17"
+                                data-dish-description="Caña bien tirada, la compañera de toda sobremesa."
+                                data-dish-image=""
+                                data-dish-home="0"
+                                data-category="Postres y copas"
+                                data-dish-delete-url="http://localhost:8000/admin/platos/17"
+                                data-search="Caña Postres y copas Caña bien tirada, la compañera de toda sobremesa."
+                                data-active="false">
+                                <td data-sort-value="Caña">
+                                    <button type="button" class="adm-media adm-dish-open" data-dish-open aria-haspopup="dialog" aria-label="Ver Caña">
+                                                                                    <span class="adm-media__thumb adm-media__thumb--empty"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+                                                                                <span class="adm-media__text">
+                                            <strong>Caña</strong>
+                                            <small>Caña bien tirada, la compañera de toda sobremesa.</small>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td>
+                                                                            <span class="adm-tag">Postres y copas</span>
+                                                                    </td>
+                                <td data-sort-value="3.5">
+                                    <span class="adm-price">3,50 €</span>
+                                </td>
+                                <td data-sort-value="17">17</td>
+                                <td>
+                                                                            <span class="adm-muted">—</span>
+                                                                    </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+
+            <div data-table-empty hidden>
+                <div class="adm-empty">
+    <span class="adm-empty__icon"><svg class="adm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            </svg>
+</span>
+    <h3>No hay platos con esa búsqueda</h3>
+            <p>Prueba con otro nombre o categoría.</p>
+        </div>
+            </div>
+            </section>
+
+    <aside class="adm-split__side" id="nuevo-plato">
+        <div class="adm-card adm-card--form">
+            <div class="adm-card__head">
+                <div>
+                    <h2 class="adm-card__title">Nuevo plato</h2>
+                    <p class="adm-card__subtitle">Completa los datos para publicarlo en la carta.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="/admin/platos" enctype="multipart/form-data" class="adm-card__body">
+                <input type="hidden" name="_token" value="TOKEN" autocomplete="off">
+                <div class="adm-form-grid">
+                    <div class="adm-field ">
+        <label for="title">
+            Título
+            <span class="adm-req" aria-hidden="true">*</span>        </label>
+
+                    <input id="title" type="text" name="title" value=""
+                   placeholder="Ej. Arroz de brasa" class="adm-input" >
+        
+                    </div>
+                    <div class="adm-field ">
+        <label for="category">
+            Categoría
+                    </label>
+
+                    <input id="category" type="text" name="category" value=""
+                   placeholder="Brasa, arroces…" class="adm-input" >
+        
+                    </div>
+                    <div class="adm-field ">
+        <label for="price_text">
+            Precio
+                    </label>
+
+                    <input id="price_text" type="text" name="price_text" value=""
+                   placeholder="24 €" class="adm-input" >
+        
+                    </div>
+                    <div class="adm-field ">
+        <label for="display_order">
+            Orden
+                    </label>
+
+                    <input id="display_order" type="number" name="display_order" value="0"
+                   placeholder="" class="adm-input" >
+        
+                    <p class="adm-hint">Los números menores aparecen antes.</p>
+                    </div>
+                </div>
+
+                <div class="adm-field adm-field--full">
+        <label for="description">
+            Descripción
+                    </label>
+
+                    <textarea id="description" name="description" rows="4" placeholder="Ingredientes, elaboración, alérgenos…"
+                      class="adm-textarea" ></textarea>
+        
+                    </div>
+
+                <div class="adm-field">
+                    <label for="image">Fotografía</label>
+                    <input id="image" type="file" name="image" class="adm-file-input"
+                           accept="image/png,image/jpeg,image/webp,image/gif"
+                           data-preview-input="#dish-image-preview">
+                    <p class="adm-hint">JPG, PNG, WEBP o GIF · máximo 5 MB.</p>
+                    <div class="adm-preview" id="dish-image-preview" data-preview-container hidden>
+                        <img src="" alt="Vista previa" data-preview-image loading="lazy" decoding="async">
+                    </div>
+                </div>
+
+                <div class="adm-field">
+                    <label class="adm-check" for="show_on_home">
+        <input id="show_on_home" type="checkbox" name="show_on_home" value="1"  >
+        <span class="adm-check__box" aria-hidden="true"><svg class="adm-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+</span>
+        <span class="adm-check__label">Mostrar este plato en la portada</span>
+    </label>
+                    </div>
+
+                <div class="adm-form-actions">
+                    <button type="submit" class="adm-btn" data-variant="primary">
+                        <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+            </svg>
+                        Añadir plato
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="adm-tip">
+            <svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+            <path d="M5 3v4M19 17v4M3 5h4M17 19h4"/>
+            </svg>
+        </div>
+    </aside>
+</div>
+
+<div class="adm-dish-modal" data-dish-modal data-auto-open-id="" data-has-edit-errors="false" hidden>
+    <button type="button" class="adm-dish-modal__backdrop" data-dish-close aria-label="Cerrar ficha del plato"></button>
+    <section class="adm-dish-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adm-dish-modal-title" tabindex="-1">
+        <button type="button" class="adm-icon-btn adm-dish-modal__close" data-dish-close aria-label="Cerrar ficha"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+</button>
+        <div class="adm-dish-modal__details" data-dish-details>
+            <div class="adm-dish-modal__hero">
+                <div class="adm-dish-modal__image" data-dish-image-wrap hidden><img src="" alt="" data-dish-image-preview></div>
+                <span class="adm-dish-modal__image adm-dish-modal__image--empty" data-dish-image-empty><svg class="adm-icon" width="25" height="25" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+</span>
+            </div>
+            <span class="adm-eyebrow" data-dish-category></span>
+            <h2 id="adm-dish-modal-title" data-dish-title></h2>
+            <p class="adm-dish-modal__description" data-dish-description></p>
+            <div class="adm-dish-modal__facts">
+                <div><small>Precio</small><strong data-dish-price></strong></div>
+                <div><small>Orden</small><strong data-dish-order></strong></div>
+                <div><small>Portada</small><strong data-dish-home></strong></div>
+            </div>
+            <div class="adm-dish-modal__actions">
+                <button type="button" class="adm-btn" data-variant="secondary" data-dish-edit><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+Editar plato</button>
+                <form method="POST" data-dish-delete-form data-confirm="Se eliminará este plato de la carta. Esta acción no se puede deshacer." data-confirm-title="Eliminar plato" data-confirm-label="Eliminar plato">
+                    <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                    <input type="hidden" name="_method" value="DELETE">                    <button type="submit" class="adm-btn" data-variant="danger"><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M3 6h18"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            <line x1="10" x2="10" y1="11" y2="17"/>
+            <line x1="14" x2="14" y1="11" y2="17"/>
+            </svg>
+Eliminar</button>
+                </form>
+            </div>
+        </div>
+
+        <form method="POST" action="/admin/platos" enctype="multipart/form-data" class="adm-dish-modal__form" data-dish-edit-form hidden>
+            <input type="hidden" name="_token" value="TOKEN" autocomplete="off">            <input type="hidden" name="id" value="" data-dish-edit-id>
+            <input type="hidden" name="_dish_modal_edit" value="1">
+            <span class="adm-eyebrow">Editar carta</span>
+            <h2 id="adm-dish-edit-title" data-dish-edit-heading>Editar plato</h2>
+            <div class="adm-form-grid">
+                <label class="adm-field"><span>Título</span><input class="adm-input" name="title" value="" data-dish-field="title" required maxlength="200"></label>
+                <label class="adm-field"><span>Categoría</span><input class="adm-input" name="category" value="" data-dish-field="category" maxlength="100"></label>
+                <label class="adm-field"><span>Precio</span><input class="adm-input" name="price_text" value="" data-dish-field="price_text" maxlength="40"></label>
+                <label class="adm-field"><span>Orden</span><input class="adm-input" name="display_order" type="number" value="0" data-dish-field="display_order"></label>
+                <label class="adm-field adm-field--full"><span>Descripción</span><textarea class="adm-textarea" name="description" data-dish-field="description" rows="4"></textarea></label>
+                <label class="adm-field adm-field--full"><span>Fotografía</span><input type="file" name="image" class="adm-file-input" accept="image/png,image/jpeg,image/webp,image/gif" data-preview-input="#adm-dish-edit-preview"><small class="adm-hint">JPG, PNG, WEBP o GIF · máximo 5 MB.</small><div class="adm-preview" id="adm-dish-edit-preview" data-preview-container hidden><img src="" alt="Vista previa del plato" data-preview-image loading="lazy" decoding="async"></div></label>
+                <label class="adm-field adm-field--full adm-dish-modal__featured"><input type="hidden" name="show_on_home" value="0"><input type="checkbox" name="show_on_home" value="1" data-dish-field="show_on_home" ><span>Mostrar este plato en la portada</span></label>
+            </div>
+            <div class="adm-dish-modal__actions">
+                <button type="button" class="adm-btn" data-variant="ghost" data-dish-edit-cancel>Cancelar</button>
+                <button type="submit" class="adm-btn" data-variant="primary"><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+            </svg>
+Guardar cambios</button>
+            </div>
+        </form>
+    </section>
+</div>
+        </main>
+
+        <footer class="adm-footer">
+            <span>© 2026 Amaranta Gótico</span>
+            <span class="adm-footer__dot"></span>
+            <span>Panel de administración</span>
+        </footer>
+    </div>
+</div>
+
+<div class="adm-modal" data-confirm-modal hidden>
+    <div class="adm-modal__backdrop" data-confirm-cancel></div>
+    <div class="adm-modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="adm-confirm-title">
+        <span class="adm-modal__icon"><svg class="adm-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            </svg>
+</span>
+        <h2 id="adm-confirm-title" data-confirm-title>Confirmar acción</h2>
+        <p data-confirm-text>Esta acción no se puede deshacer.</p>
+        <div class="adm-modal__actions">
+            <button type="button" class="adm-btn" data-variant="ghost" data-confirm-cancel>Cancelar</button>
+            <button type="button" class="adm-btn" data-variant="danger" data-confirm-accept>Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<div class="adm-toasts" data-toasts aria-live="polite" aria-atomic="true">
+        </div>
+
+<script src="/js/admin.js?v=1797001296" defer></script>
+</body>
+</html>

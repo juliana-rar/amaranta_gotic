@@ -15,29 +15,129 @@
         .replace(/[\u0300-\u036f]/g, '')
         .trim();
 
+    /* =========================================================
+       Navegación Turbo Drive
+       ---------------------------------------------------------
+       Turbo re-evalúa este script en cada cambio de página, así
+       que el estado que debe sobrevivir entre ejecuciones vive en
+       `window`: los listeners de nivel documento/ventana se
+       registran con onDoc()/onWin() y se limpian al arrancar cada
+       página para que no se acumulen.
+       ========================================================= */
+    const shared = window.__amarantaAdmin || (window.__amarantaAdmin = {
+        cleanups: [],
+        hooked: false,
+        runs: 0,
+    });
+    shared.runs += 1;
+
+    const onDoc = (type, listener, options) => {
+        document.addEventListener(type, listener, options);
+        shared.cleanups.push(() => document.removeEventListener(type, listener, options));
+    };
+
+    const onWin = (type, listener, options) => {
+        window.addEventListener(type, listener, options);
+        shared.cleanups.push(() => window.removeEventListener(type, listener, options));
+    };
+
+    const teardown = () => {
+        while (shared.cleanups.length > 0) {
+            try {
+                shared.cleanups.pop()();
+            } catch (error) {
+                /* Listener ya desaparecido con el DOM anterior. */
+            }
+        }
+    };
+
+    /* Deshace lo que dejó la página anterior antes de montar la nueva. */
+    teardown();
+
+    /* =========================================================
+       Lista de reservas: filtros + paginación
+       ---------------------------------------------------------
+       El filtrado marca cada fila con `data-filtered` y la
+       paginación decide qué filas de ese conjunto se muestran
+       (`hidden`). Así la descarga CSV/Excel sigue incluyendo
+       todas las reservas filtradas, no solo la página actual.
+       ========================================================= */
+    const reservationsTable = $('[data-reservations-table]') || $('.adm-reservations-table');
     const reservationsFilter = $('[data-reservations-filter]');
-    if (reservationsFilter) {
-        const table = $('[data-reservations-table]') || $('.adm-reservations-table');
-        const rows = $$('[data-reservations-row]', table);
-        const dateInput = $('[data-reservations-date]', reservationsFilter);
-        const timeInput = $('[data-reservations-time]', reservationsFilter);
-        const clientInput = $('[data-reservations-client]', reservationsFilter);
-        const clearButton = $('[data-reservations-clear]', reservationsFilter);
-        const emptyRow = $('[data-reservations-empty]', table);
+    if (reservationsTable) {
+        const rows = $$('[data-reservations-row]', reservationsTable);
+        const dateInput = reservationsFilter ? $('[data-reservations-date]', reservationsFilter) : null;
+        const timeInput = reservationsFilter ? $('[data-reservations-time]', reservationsFilter) : null;
+        const clientInput = reservationsFilter ? $('[data-reservations-client]', reservationsFilter) : null;
+        const clearButton = reservationsFilter ? $('[data-reservations-clear]', reservationsFilter) : null;
+        const emptyRow = $('[data-reservations-empty]', reservationsTable);
+
+        const pager = $('[data-reservations-pager]');
+        const pagerSummary = pager ? $('[data-reservations-summary]', pager) : null;
+        const pagerPage = pager ? $('[data-reservations-page]', pager) : null;
+        const pagerPrev = pager ? $('[data-reservations-prev]', pager) : null;
+        const pagerNext = pager ? $('[data-reservations-next]', pager) : null;
+        const perPageSelect = pager ? $('[data-reservations-per-page]', pager) : null;
+
+        const perPageKey = 'amaranta.admin.reservations.perPage';
+        const perPageOptions = ['0', '10', '25', '50', '100'];
+        const readPerPage = () => {
+            try {
+                const stored = window.localStorage.getItem(perPageKey);
+                if (stored && perPageOptions.includes(stored)) return Number(stored);
+            } catch (error) { /* Almacenamiento no disponible. */ }
+            return 10;
+        };
+
+        let perPage = readPerPage();
+        let currentPage = 1;
+        if (perPageSelect) perPageSelect.value = String(perPage);
+
+        const applyPage = () => {
+            const matching = rows.filter((row) => row.dataset.filtered !== 'true');
+            const total = matching.length;
+            const pageCount = perPage > 0 ? Math.max(1, Math.ceil(total / perPage)) : 1;
+            currentPage = Math.min(Math.max(currentPage, 1), pageCount);
+            const start = perPage > 0 ? (currentPage - 1) * perPage : 0;
+            const end = perPage > 0 ? start + perPage : total;
+
+            rows.forEach((row) => {
+                if (row.dataset.filtered === 'true') row.hidden = true;
+            });
+            matching.forEach((row, index) => {
+                row.hidden = index < start || index >= end;
+            });
+
+            if (emptyRow) emptyRow.hidden = total > 0;
+            if (pager) pager.hidden = total === 0;
+            if (pagerSummary) {
+                pagerSummary.innerHTML = total === 0
+                    ? 'Sin reservas que coincidan con los filtros.'
+                    : `Mostrando <strong>${start + 1}–${Math.min(end, total)}</strong> de <strong>${total}</strong> reserva${total === 1 ? '' : 's'}`;
+            }
+            if (pagerPage) pagerPage.textContent = perPage > 0 ? `Página ${currentPage} de ${pageCount}` : 'Todas las páginas';
+            if (pagerPrev) pagerPrev.disabled = currentPage <= 1;
+            if (pagerNext) pagerNext.disabled = perPage === 0 || currentPage >= pageCount;
+        };
+
+        const scrollToTable = () => {
+            const card = reservationsTable.closest('.adm-card');
+            (card || reservationsTable).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
 
         const filterReservations = () => {
             const fromDate = dateInput?.value || '';
             const fromHour = (timeInput?.value || '').slice(0, 2);
             const clientQuery = norm(clientInput?.value || '');
-            let visible = 0;
             rows.forEach((row) => {
                 const matchesDate = !fromDate || row.dataset.date >= fromDate;
                 const matchesTime = !fromHour || (row.dataset.time || '').slice(0, 2) === fromHour;
                 const matchesClient = !clientQuery || norm(row.dataset.client).includes(clientQuery);
-                row.hidden = !(matchesDate && matchesTime && matchesClient);
-                if (!row.hidden) visible += 1;
+                const matches = matchesDate && matchesTime && matchesClient;
+                row.dataset.filtered = matches ? 'false' : 'true';
             });
-            if (emptyRow) emptyRow.hidden = visible > 0;
+            currentPage = 1;
+            applyPage();
         };
 
         dateInput?.addEventListener('input', filterReservations);
@@ -54,6 +154,52 @@
             filterReservations();
             clientInput?.focus();
         });
+
+        pagerPrev?.addEventListener('click', () => {
+            if (currentPage <= 1) return;
+            currentPage -= 1;
+            applyPage();
+            scrollToTable();
+        });
+        pagerNext?.addEventListener('click', () => {
+            currentPage += 1;
+            applyPage();
+            scrollToTable();
+        });
+        perPageSelect?.addEventListener('change', () => {
+            perPage = Number(perPageSelect.value) || 0;
+            try { window.localStorage.setItem(perPageKey, String(perPage)); } catch (error) { /* Sin almacenamiento. */ }
+            currentPage = 1;
+            applyPage();
+            scrollToTable();
+        });
+
+        /* Un enlace (#agenda-… / #reserva-…) debe llevar a la página que
+           contiene la fila antes de desplazarse hasta ella. */
+        const revealHashTarget = () => {
+            const hash = window.location.hash;
+            if (!hash || (hash.indexOf('#agenda-') !== 0 && hash.indexOf('#reserva-') !== 0)) return;
+            const target = document.getElementById(hash.slice(1));
+            if (!target) return;
+            const row = target.matches('[data-reservations-row]')
+                ? target
+                : target.closest('[data-reservations-row]');
+            if (!row || row.dataset.filtered === 'true') return;
+            if (perPage > 0 && !row.hidden) {
+                const index = rows.filter((item) => item.dataset.filtered !== 'true').indexOf(row);
+                const page = Math.floor(index / perPage) + 1;
+                if (page > 0 && page !== currentPage) {
+                    currentPage = page;
+                    applyPage();
+                }
+            }
+            if (row.hidden) return;
+            window.requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
+        };
+        onWin('hashchange', revealHashTarget);
+
+        filterReservations();
+        revealHashTarget();
     }
 
     /* -----------------------------------------------------
@@ -209,8 +355,8 @@
             if (menu.hidden) open(); else close();
         });
         menu.addEventListener('click', (event) => event.stopPropagation());
-        document.addEventListener('click', close);
-        document.addEventListener('keydown', (event) => {
+        onDoc('click', close);
+        onDoc('keydown', (event) => {
             if (event.key !== 'Escape' || menu.hidden) return;
             close();
             trigger.focus();
@@ -239,7 +385,7 @@
             if (!table) return null;
             const headers = $$('thead th', table).map((th) => cleanText(th.textContent));
             const rows = $$('[data-reservations-row]', table)
-                .filter((row) => !row.hidden)
+                .filter((row) => row.dataset.filtered !== 'true')
                 .map((row) => headers.map((header, index) => {
                     const cell = row.cells[index];
                     if (!cell) return '';
@@ -323,8 +469,8 @@
         $$('[data-export-format]', exportMenu || document).forEach((option) => {
             option.addEventListener('click', () => exportReservations(option.dataset.exportFormat));
         });
-        document.addEventListener('click', closeExportMenu);
-        document.addEventListener('keydown', (event) => {
+        onDoc('click', closeExportMenu);
+        onDoc('keydown', (event) => {
             if (event.key !== 'Escape' || exportMenu?.hidden !== false) return;
             closeExportMenu();
             exportTrigger?.focus();
@@ -364,7 +510,7 @@
                 select.dispatchEvent(new Event('change', { bubbles: true }));
             });
         });
-        document.addEventListener('click', (event) => {
+        onDoc('click', (event) => {
             if (statusMenu && !form.contains(event.target)) {
                 statusMenu.hidden = true;
                 statusTrigger?.setAttribute('aria-expanded', 'false');
@@ -590,7 +736,7 @@
         });
     }
 
-    window.addEventListener('resize', () => {
+    onWin('resize', () => {
         if (window.innerWidth > 1000) {
             closeMobileSidebar();
         }
@@ -638,9 +784,9 @@
         panel.addEventListener('click', (event) => event.stopPropagation());
     });
 
-    document.addEventListener('click', () => closePops());
+    onDoc('click', () => closePops());
 
-    document.addEventListener('keydown', (event) => {
+    onDoc('keydown', (event) => {
         if (event.key === 'Escape') {
             const confirmationWasOpen = confirmModal && !confirmModal.hidden;
             closePops();
@@ -1005,7 +1151,7 @@
         modalStatusTrigger?.focus();
     });
     if (modalStatusWrap) {
-        document.addEventListener('click', (event) => {
+        onDoc('click', (event) => {
             if (!modalStatusWrap.contains(event.target)) closeModalStatusMenu();
         });
     }
@@ -1393,7 +1539,7 @@
                 if (index >= 0) activateClientOption(index);
             });
         });
-        document.addEventListener('click', (event) => {
+        onDoc('click', (event) => {
             if (!clientPicker.contains(event.target)) closeClientMenu();
         });
     }
@@ -1631,8 +1777,8 @@
         });
     });
 
-    document.addEventListener('click', () => closeCalendarDropdowns());
-    document.addEventListener('keydown', (event) => {
+    onDoc('click', () => closeCalendarDropdowns());
+    onDoc('keydown', (event) => {
         if (event.key === 'Escape') {
             const openDropdown = calendarDropdowns.find((dropdown) => {
                 const menu = $('[data-dropdown-menu]', dropdown);
@@ -2137,16 +2283,53 @@
         const markDirty = () => {
             if (dirty) return;
             dirty = true;
-            window.addEventListener('beforeunload', warnBeforeLeaving);
+            form.dataset.dirty = 'true';
+            onWin('beforeunload', warnBeforeLeaving);
         };
 
         form.addEventListener('input', markDirty);
         form.addEventListener('change', markDirty);
 
+        if (dirty) {
+            /* Restaurado desde la caché de Turbo con cambios pendientes. */
+            onWin('beforeunload', warnBeforeLeaving);
+        }
+
         form.addEventListener('submit', () => {
             submitting = true;
             dirty = false;
+            delete form.dataset.dirty;
             window.removeEventListener('beforeunload', warnBeforeLeaving);
+        });
+    });
+
+    /* Turbo Drive navega sin recargar, por lo que beforeunload no
+       llega a dispararse: aquí se respeta el mismo aviso al salir. */
+    onDoc('turbo:before-visit', (event) => {
+        const dirtyForm = $$('form[data-dirty="true"]').find((form) => form.dataset.submitting !== 'true');
+        if (!dirtyForm) return;
+        if (!window.confirm('Hay cambios sin guardar. ¿Quieres salir de la página?')) {
+            event.preventDefault();
+        }
+    });
+
+    /* Turbo reemplaza el <body> completo: los envíos con archivos
+       se dejan fuera para que sigan subiendo con recarga normal. */
+    $$('form').forEach((form) => {
+        if ((form.getAttribute('enctype') || '').toLowerCase().includes('multipart')) {
+            form.setAttribute('data-turbo', 'false');
+        }
+    });
+
+    /* Al guardar la página en caché (botón atrás) no queremos
+       arrastrar botones bloqueados por un envío en curso. */
+    onDoc('turbo:before-cache', () => {
+        $$('form[data-submitting="true"]').forEach((form) => {
+            delete form.dataset.submitting;
+        });
+        $$('button[data-loading]').forEach((button) => {
+            button.disabled = false;
+            delete button.dataset.loading;
         });
     });
 
@@ -2186,11 +2369,11 @@
             openNotifPanel(Boolean(notifPanel?.hidden));
         });
 
-        document.addEventListener('click', (event) => {
+        onDoc('click', (event) => {
             if (notifPanel && !notifPanel.hidden && !notifRoot.contains(event.target)) openNotifPanel(false);
         });
 
-        document.addEventListener('keydown', (event) => {
+        onDoc('keydown', (event) => {
             if (event.key === 'Escape' && notifPanel && !notifPanel.hidden) {
                 openNotifPanel(false);
                 notifToggle?.focus();
@@ -2228,7 +2411,43 @@
             } catch {
                 // Se navega aunque falle el marcado como vista.
             }
-            window.location.href = href;
+            if (window.Turbo && window.Turbo.config.drive.enabled) {
+                window.Turbo.visit(href);
+            } else {
+                window.location.href = href;
+            }
         });
     }
+
+    /* =========================================================
+       Turbo Drive · arranque y despedida
+       ========================================================= */
+    if (!shared.hooked) {
+        shared.hooked = true;
+
+        /* Tras cada navegación, Turbo re-evalúa este script (si la
+           página nueva lo incluye) y éste deja limpios los
+           listeners de la página anterior. Cuando salimos del panel
+           no se vuelve a ejecutar, así que aquí se sueltan y se
+           devuelve el control de la navegación al navegador: las
+           páginas públicas no están preparadas para Turbo. */
+        document.addEventListener('turbo:load', () => {
+            if (document.body && document.body.hasAttribute('data-admin-app')) {
+                return;
+            }
+            teardown();
+            if (window.Turbo && window.Turbo.config) {
+                window.Turbo.config.drive.enabled = false;
+            }
+            /* Turbo no retira del <head> los estilos y scripts que la página
+               nueva no trae: aquí se limpian para que el panel no pinte las
+               páginas públicas. */
+            document.querySelectorAll('link[href^="/css/admin.css"], script[src^="/vendor/turbo.min.js"]')
+                .forEach((element) => element.remove());
+        });
+    }
+
+    /* Marca de que el panel ya está operativo en este <body>
+       (la usan las mediciones de scripts/benchmark-nav.mjs). */
+    if (document.body) document.body.__adminJsReady = true;
 })();

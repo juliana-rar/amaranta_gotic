@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="TOKEN">
+    <title>Configuración · Amaranta Gótico</title>
+    <script>
+        try {
+            if (localStorage.getItem('amaranta.admin.theme') === 'light') {
+                document.documentElement.dataset.adminTheme = 'light';
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css?v=1797027439">
+    
+    <script src="/vendor/turbo.min.js?v=1796846024" defer></script>
+</head>
+<body data-page="admin" data-admin-app>
+
+<script>try{if(localStorage.getItem('amaranta.admin.sidebar')==='1'&&window.innerWidth>1000)document.body.dataset.sidebar='collapsed';}catch(e){}</script>
+<a class="adm-skip" href="#adm-main">Saltar al contenido</a>
+
+<div class="adm-shell" data-admin-shell>
+    <aside class="adm-sidebar" data-sidebar aria-label="Menú de administración">
+        <div class="adm-sidebar__top">
+            <a class="adm-brand" href="/admin" aria-label="Ir al panel">
+                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt="Amaranta Gótico"></span>
+            </a>
+            <button type="button" class="adm-icon-btn adm-sidebar__collapse" data-sidebar-collapse
+                    aria-label="Contraer menú" title="Contraer menú">
+                <svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M9 3v18"/>
+            </svg>
+            </button>
+        </div>
+
+        <nav class="adm-nav" aria-label="Secciones del panel">
+            <div class="adm-nav__group">
+                <span class="adm-nav__label">Principal</span>
+                <a href="/admin" class="adm-nav__item" data-active="false" title="Panel">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Panel</span>
+                </a>
+            </div>
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Gestión</span>
+                                <a href="/admin/calendario" class="adm-nav__item" data-active="false" title="Calendario y reservas">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Calendario</span>
+                                            <span class="adm-nav__badge" data-tone="warning">10</span>
+                                    </a>
+                                                <a href="/admin/clientes" class="adm-nav__item" data-active="false" title="Clientes">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Clientes</span>
+                </a>
+                                                <a href="/admin/platos" class="adm-nav__item" data-active="false" title="Carta">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 7v14"/>
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Carta</span>
+                </a>
+                                                <a href="/admin/galeria" class="adm-nav__item" data-active="false" title="Galería">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Galería</span>
+                </a>
+                                                <a href="/admin/testimonios" class="adm-nav__item" data-active="false" title="Opiniones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Opiniones</span>
+                </a>
+                            </div>
+            
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Sistema</span>
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="true" title="Configuración">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Configuración</span>
+                </a>
+            </div>
+                    </nav>
+
+        <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <span class="adm-sidebar__utility-label">Preferencias y cuenta</span>
+            <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
+                    aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+                <span class="adm-nav__icon">
+                    <span data-theme-icon="sun"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+</span>
+                    <span data-theme-icon="moon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+</span>
+                </span>
+                <span class="adm-nav__text">Tema claro/oscuro</span>
+            </button>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
+                        aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+                        <span class="adm-bell__dot"></span>                    </span>
+                    <span class="adm-nav__text">Notificaciones</span>
+                    <span class="adm-nav__badge" data-tone="warning">10</span>                </button>
+                <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
+                    <div class="adm-pop__head"><div><strong>Notificaciones</strong><small>10 reservas pendientes</small></div><a href="/admin/calendario" class="adm-link">Ver calendario</a></div>
+                    <div class="adm-pop__body">
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-09" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Juliana</strong><small>09/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-10" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>asddas</strong><small>10/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>jj</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>adsdsa</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-03" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Marta Roca</strong><small>03/12 · 20:30 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-15" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Ruth Navarro</strong><small>15/12 · 14:00 · 3 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                            </div>
+                </div>
+            </div>
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
+                    <span class="adm-nav__icon"><span class="adm-avatar">AA</span></span>
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>Administrador Amaranta</strong><small>Administrador</small></span><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+                </button>
+                <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
+                    <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">AA</span><div><strong>Administrador Amaranta</strong><small>admin@amaranta.local</small></div></div>
+                    <a href="/admin/perfil" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            </svg>
+<span>Mi perfil</span></a>                    <a href="/admin/configuracion" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+<span>Configuración</span></a>                    <form method="POST" action="/logout" class="adm-menu-form" data-turbo="false"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"><button type="submit" class="adm-menu-item adm-menu-item--danger"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+<span>Cerrar sesión</span></button></form>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="adm-backdrop" data-sidebar-backdrop hidden></div>
+
+    <button type="button" class="adm-mobile-menu" data-sidebar-open aria-label="Abrir menú" title="Abrir menú"><svg class="adm-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+</button>
+    <div class="adm-main">
+        <main class="adm-content" id="adm-main">
+            <section class="adm-settings-page">
+    <header class="adm-settings-head">
+        <span class="adm-eyebrow">Ajustes del restaurante</span>
+        <h1>Configuración</h1>
+        <p>Gestiona los accesos del equipo y los ajustes del restaurante.</p>
+    </header>
+
+    <div class="adm-settings-grid">
+                                    <a href="http://localhost:8000/admin/horarios" class="adm-settings-card"><span class="adm-settings-card__icon"><svg class="adm-icon" width="21" height="21" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+            </svg>
+</span><span class="adm-settings-card__copy"><strong>Horarios</strong><small>Define los días de apertura y los turnos disponibles.</small></span><span class="adm-settings-card__action">Gestionar <svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+</span></a>
+                                                <a href="http://localhost:8000/admin/perfil" class="adm-settings-card"><span class="adm-settings-card__icon"><svg class="adm-icon" width="21" height="21" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            </svg>
+</span><span class="adm-settings-card__copy"><strong>Mi perfil</strong><small>Actualiza nombre, correo y contraseña.</small></span><span class="adm-settings-card__action">Gestionar <svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+</span></a>
+                                                <a href="http://localhost:8000/admin/contenido" class="adm-settings-card"><span class="adm-settings-card__icon"><svg class="adm-icon" width="21" height="21" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+            <path d="M10 9H8M16 13H8M16 17H8"/>
+            </svg>
+</span><span class="adm-settings-card__copy"><strong>Contenido web</strong><small>Edita la información y las secciones principales.</small></span><span class="adm-settings-card__action">Gestionar <svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+</span></a>
+                                                <a href="http://localhost:8000/admin/textos" class="adm-settings-card"><span class="adm-settings-card__icon"><svg class="adm-icon" width="21" height="21" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</span><span class="adm-settings-card__copy"><strong>Textos de la web</strong><small>Revisa y modifica etiquetas y mensajes.</small></span><span class="adm-settings-card__action">Gestionar <svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+</span></a>
+                        </div>
+
+            <div class="access-panel">
+            <div class="access-panel__heading"><div><span class="adm-eyebrow">Equipo</span><h2>Usuarios y roles</h2><p>Crea accesos y decide qué secciones puede gestionar cada persona.</p></div></div>
+
+            <div class="access-grid">
+                <form method="POST" action="http://localhost:8000/admin/configuracion/usuarios" class="access-card"><input type="hidden" name="_token" value="TOKEN" autocomplete="off">                    <h3>Crear usuario</h3>
+                    <label>Nombre<input name="name" required maxlength="120" value=""></label>
+                    <div class="access-card__row"><label>Usuario<input name="username" required value=""></label><label>Correo<input type="email" name="email" required value=""></label></div>
+                    <div class="access-card__row"><label>Contraseña<input type="password" name="password" required minlength="8"></label><label>Repetir contraseña<input type="password" name="password_confirmation" required minlength="8"></label></div>
+                    <label>Rol<select name="admin_role_id" required><option value="1">Administrador</option><option value="2">Camarero</option><option value="3">Cocina</option></select></label>
+                    <button class="adm-btn" type="submit" data-variant="primary">Crear usuario</button>
+                </form>
+
+                <form method="POST" action="http://localhost:8000/admin/configuracion/roles" class="access-card"><input type="hidden" name="_token" value="TOKEN" autocomplete="off">                    <h3>Crear rol</h3><label>Nombre del rol<input name="name" required maxlength="80" placeholder="Ej. Recepción"></label>
+                    <fieldset><legend>Secciones permitidas</legend><div class="access-permissions"><label><input type="checkbox" name="permissions[]" value="dashboard" > Panel</label><label><input type="checkbox" name="permissions[]" value="calendar" > Calendario y reservas</label><label><input type="checkbox" name="permissions[]" value="clients" > Clientes</label><label><input type="checkbox" name="permissions[]" value="dishes" > Carta</label><label><input type="checkbox" name="permissions[]" value="gallery" > Galería</label><label><input type="checkbox" name="permissions[]" value="testimonials" > Opiniones</label><label><input type="checkbox" name="permissions[]" value="hours" > Horarios</label><label><input type="checkbox" name="permissions[]" value="profile" > Mi perfil</label><label><input type="checkbox" name="permissions[]" value="content" > Contenido web</label><label><input type="checkbox" name="permissions[]" value="texts" > Textos de la web</label><label><input type="checkbox" name="permissions[]" value="users" > Usuarios y roles</label></div></fieldset>
+                    <button class="adm-btn" type="submit" data-variant="primary">Crear rol</button>
+                </form>
+            </div>
+
+            <div class="access-card access-card--wide"><h3>Personas con acceso</h3><div class="adm-table-scroll"><table class="adm-table"><thead><tr><th>Persona</th><th>Usuario</th><th>Rol y permisos</th><th>Contraseña nueva</th><th></th></tr></thead><tbody>
+                <tr><td>Administrador Amaranta<span class="adm-table__sub">admin@amaranta.local</span></td><td>admin</td><td colspan="3"><div class="access-user-edit"><form method="POST" action="http://localhost:8000/admin/configuracion/usuarios/1"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"> <input type="hidden" name="_method" value="PATCH"><input name="name" aria-label="Nombre" value="Administrador Amaranta" required><input name="username" aria-label="Usuario" value="admin" required><input name="email" aria-label="Correo" value="admin@amaranta.local" required><select name="admin_role_id" aria-label="Rol"><option value="1" selected>Administrador</option><option value="2" >Camarero</option><option value="3" >Cocina</option></select><input name="password" type="password" placeholder="Nueva contraseña" autocomplete="new-password"><input name="password_confirmation" type="password" placeholder="Repetir contraseña" autocomplete="new-password"><button type="submit" class="adm-btn" data-variant="secondary">Guardar</button></form>
+                                    </div></td></tr><tr><td>reversa<span class="adm-table__sub">reversa@amaranta.local</span></td><td>reversa</td><td colspan="3"><div class="access-user-edit"><form method="POST" action="http://localhost:8000/admin/configuracion/usuarios/2"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"> <input type="hidden" name="_method" value="PATCH"><input name="name" aria-label="Nombre" value="reversa" required><input name="username" aria-label="Usuario" value="reversa" required><input name="email" aria-label="Correo" value="reversa@amaranta.local" required><select name="admin_role_id" aria-label="Rol"><option value="1" selected>Administrador</option><option value="2" >Camarero</option><option value="3" >Cocina</option></select><input name="password" type="password" placeholder="Nueva contraseña" autocomplete="new-password"><input name="password_confirmation" type="password" placeholder="Repetir contraseña" autocomplete="new-password"><button type="submit" class="adm-btn" data-variant="secondary">Guardar</button></form>
+                    <form method="POST" action="http://localhost:8000/admin/configuracion/usuarios/2" data-confirm="Eliminar este usuario y revocar su acceso?"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"> <input type="hidden" name="_method" value="DELETE"><button class="adm-btn" data-variant="danger">Eliminar</button></form>                </div></td></tr>            </tbody></table></div></div>
+
+            <div class="access-card access-card--wide"><h3>Roles disponibles</h3><div class="access-role-list">
+                <div class="access-role"><div class="access-role__detail"><strong>Administrador</strong><span>2 usuarios · Panel, Calendario y reservas, Clientes, Carta, Galería, Opiniones, Horarios, Mi perfil, Contenido web, Textos de la web, Usuarios y roles</span></div>
+                    <span class="access-role__badge">Rol del sistema</span>                </div><div class="access-role"><div class="access-role__detail"><strong>Camarero</strong><span>0 usuarios · Panel, Calendario y reservas, Clientes</span></div>
+                    <span class="access-role__badge">Rol del sistema</span>                </div><div class="access-role"><div class="access-role__detail"><strong>Cocina</strong><span>0 usuarios · Panel, Carta</span></div>
+                    <span class="access-role__badge">Rol del sistema</span>                </div>            </div></div>
+        </div>
+    </section>
+<style>
+.access-panel{margin-top:30px}.access-panel__heading{margin-bottom:18px}.access-panel__heading h2{margin:5px 0;font-size:23px}.access-panel__heading p{margin:0;color:var(--adm-muted);font-size:13px}.access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.access-card{padding:20px;border:1px solid var(--adm-line);border-radius:16px;background:var(--adm-surface,rgba(255,255,255,.025));min-width:0}.access-card h3{margin:0 0 16px;font-size:15px}.access-card label{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:12px;color:var(--adm-muted)}.access-card input:not([type=checkbox]),.access-card select{min-width:0;width:100%;padding:10px 11px;border:1px solid var(--adm-line);border-radius:9px;background:var(--adm-bg);color:var(--adm-text);font:inherit}.access-card__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.access-card fieldset{border:1px solid var(--adm-line);border-radius:10px;padding:12px;margin:4px 0 16px}.access-card legend{padding:0 5px;color:var(--adm-muted);font-size:12px}.access-permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.access-permissions label{display:flex;flex-direction:row;align-items:center;margin:0;color:var(--adm-text);font-size:12px}.access-card--wide{margin-bottom:16px}.access-user-edit{display:flex;align-items:center;gap:8px}.access-user-edit>form:first-child{display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));gap:7px;flex:1}.access-user-edit input,.access-user-edit select{width:100%;min-width:0;padding:8px;border:1px solid var(--adm-line);border-radius:8px;background:var(--adm-bg);color:var(--adm-text)}.access-role-list{display:grid;gap:9px}.access-role{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px;border:1px solid var(--adm-line);border-radius:10px}.access-role strong,.access-role span{display:block}.access-role__detail span{margin-top:4px;color:var(--adm-muted);font-size:12px}.access-role__badge{font-size:11px!important;color:var(--adm-muted)}.access-role__edit{margin-left:auto}.access-role__edit summary{cursor:pointer;color:var(--adm-accent);font-size:12px}.access-role__edit form{min-width:300px;padding:14px;position:absolute;z-index:3;border:1px solid var(--adm-line);border-radius:12px;background:var(--adm-bg);box-shadow:0 12px 30px #0003}.access-role__edit input:not([type=checkbox]){width:100%;margin:8px 0;padding:9px;border:1px solid var(--adm-line);border-radius:8px;background:var(--adm-bg);color:var(--adm-text)}
+@media(max-width:850px){.access-grid{grid-template-columns:1fr}.access-user-edit{align-items:stretch;flex-direction:column}.access-user-edit>form:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.access-card__row{grid-template-columns:1fr}.access-user-edit>form:first-child{grid-template-columns:1fr}.access-permissions{grid-template-columns:1fr}}
+</style>
+        </main>
+
+        <footer class="adm-footer">
+            <span>© 2026 Amaranta Gótico</span>
+            <span class="adm-footer__dot"></span>
+            <span>Panel de administración</span>
+        </footer>
+    </div>
+</div>
+
+<div class="adm-modal" data-confirm-modal hidden>
+    <div class="adm-modal__backdrop" data-confirm-cancel></div>
+    <div class="adm-modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="adm-confirm-title">
+        <span class="adm-modal__icon"><svg class="adm-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            </svg>
+</span>
+        <h2 id="adm-confirm-title" data-confirm-title>Confirmar acción</h2>
+        <p data-confirm-text>Esta acción no se puede deshacer.</p>
+        <div class="adm-modal__actions">
+            <button type="button" class="adm-btn" data-variant="ghost" data-confirm-cancel>Cancelar</button>
+            <button type="button" class="adm-btn" data-variant="danger" data-confirm-accept>Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<div class="adm-toasts" data-toasts aria-live="polite" aria-atomic="true">
+        </div>
+
+<script src="/js/admin.js?v=1797001296" defer></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amaranta Gótico · Brasería en el Barrio Gótico</title>
+    <meta name="description" content="Brasería mediterránea en el Barrio Gótico de Barcelona. Carnes a la brasa, arroces para compartir y copas entre piedras y brasas.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css?v=1796757681">
+                <link rel="stylesheet" href="/css/legacy-base.css">
+        <link rel="stylesheet" href="/css/legacy-site.css">
+        <link rel="stylesheet" href="/css/legacy-home.css">
+        <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1796755661">
+    </head>
+<body data-page="home">
+<header class="site-header" data-hero="true">
+    <div class="container site-header__inner">
+        <a class="site-header__brand" href="/"><span class="site-header__brand-mark"><img src="/images/amaranta-logo.png" alt=""></span>Amaranta Gótico</a>
+        <input type="checkbox" id="nav-toggle" class="site-header__toggle" aria-label="Abrir menú">
+        <label for="nav-toggle" class="site-header__burger" aria-label="Abrir menú">☰</label>
+        <nav class="site-nav">
+            <a href="/"  class="active" data-active="true" >Inicio</a>
+            <a href="/menu" >Menú</a>
+            <a href="/grupos" >Grupos</a>
+            <a href="/ubicacion" >Ubicación</a>
+            <a href="/contacto" >Contacto</a>
+                            <a href="/reservar" class="site-nav__cta" data-cta>Reservar mesa</a>
+                                        <a href="/admin">Panel</a>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                    <button type="submit" class="site-nav__logout">Salir</button>
+                </form>
+                    </nav>
+    </div>
+</header>
+
+<main>
+    
+<section class="hero">
+    <img class="hero__bg" src="/media/catedral.JPG" alt="" fetchpriority="high" decoding="async">
+    <div class="hero__overlay"></div>
+            <figure class="hero__emblem">
+            <img src="/media/amarantalogo.JPG" alt="Logotipo de Amaranta Gótico" fetchpriority="high">
+        </figure>
+        <div class="container hero__inner">
+        <div class="hero__content">
+            <span class="eyebrow hero__eyebrow">Braseria</span>
+            <h1>Fuego, piedra y una mesa larga en el Gótico</h1>
+                            <p class="hero__subtitle">Carnes a la brasa, arroces para compartir y copas bajo la luz baja de la Baixada de Sant Miquel. A un paso de la Catedral de Barcelona.</p>
+                        <div class="hero__actions">
+                <a class="button" data-size="lg" href="/reservar">Reservar mesa</a>
+                <a class="hero__link" href="/menu">Ver el menú <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="menu-band">
+    <div class="container">
+        <div class="menu-band__grid stagger">
+                            <article class="menu-band__item reveal">
+                    <div class="menu-band__figure">
+                        <div class="menu-band__arch">
+                            <div class="menu-band__arch-inner">
+                                                                    <img src="/images/amaranta-brasa.jpg" alt="De la brasa" loading="lazy" decoding="async">
+                                                            </div>
+                        </div>
+                    </div>
+                    <span class="menu-band__index">01</span>
+                    <h3>De la brasa</h3>
+                    <p>Carrilleras, paletilla de cordero y entrecot madurado marcados por el fuego.</p>
+                </article>
+                            <article class="menu-band__item reveal">
+                    <div class="menu-band__figure">
+                        <div class="menu-band__arch">
+                            <div class="menu-band__arch-inner">
+                                                                    <img src="/images/amaranta-mesa.jpg" alt="Arroces" loading="lazy" decoding="async">
+                                                            </div>
+                        </div>
+                    </div>
+                    <span class="menu-band__index">02</span>
+                    <h3>Arroces</h3>
+                    <p>Paellas y arroces melosos de pulpo y langostinos para compartir.</p>
+                </article>
+                            <article class="menu-band__item reveal">
+                    <div class="menu-band__figure">
+                        <div class="menu-band__arch">
+                            <div class="menu-band__arch-inner">
+                                                                    <img src="/images/amaranta-ambiente.jpg" alt="Tapas" loading="lazy" decoding="async">
+                                                            </div>
+                        </div>
+                    </div>
+                    <span class="menu-band__index">03</span>
+                    <h3>Tapas</h3>
+                    <p>Gambas al ajillo, tataki de atún y patatas amarantas para ir picando.</p>
+                </article>
+                            <article class="menu-band__item reveal">
+                    <div class="menu-band__figure">
+                        <div class="menu-band__arch">
+                            <div class="menu-band__arch-inner">
+                                                                    <img src="/images/amaranta-ambiente.jpg" alt="Copas" loading="lazy" decoding="async">
+                                                            </div>
+                        </div>
+                    </div>
+                    <span class="menu-band__index">04</span>
+                    <h3>Copas</h3>
+                    <p>Coctelería, vino de la casa y sobremesa larga en el Gótico.</p>
+                </article>
+                    </div>
+        <div class="menu-band__cta reveal"><a class="button" href="/menu">Ver la carta completa <span aria-hidden="true">↗</span></a></div>
+    </div>
+</section>
+
+    <section class="brasa-feature">
+        <div class="carousel carousel--brasa">
+            <div class="carousel__track">
+                <div class="carousel__slide" data-active="true">
+                    <video class="carousel__video" data-carousel-video muted loop playsinline preload="metadata" poster="/images/amaranta-brasa.jpg" aria-hidden="true" tabindex="-1">
+                        <source src="/videos/amaranta-fuego.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            <div class="brasa-feature__label reveal">
+                <span class="eyebrow">La brasa, viva</span>
+            </div>
+        </div>
+    </section>
+
+<section class="features container stagger">
+            <div class="feature-card reveal">
+            <div class="feature-card__icon">🔥</div>
+            <h3>La brasa manda</h3>
+            <p>Carnes, pescados y verduras marcados por el fuego, con producto fresco y técnica visible.</p>
+        </div>
+            <div class="feature-card reveal">
+            <div class="feature-card__icon">🍚</div>
+            <h3>Para compartir</h3>
+            <p>Arroces melosos y fideuás que se piden en el centro de la mesa y se reparten entre todos.</p>
+        </div>
+            <div class="feature-card reveal">
+            <div class="feature-card__icon">🕯️</div>
+            <h3>Gótico de noche</h3>
+            <p>Piedra, luz baja y callejones estrechos a dos pasos de la Catedral y la Plaça Reial.</p>
+        </div>
+    </section>
+
+<section class="origin container stagger">
+    <div class="origin__block reveal">
+        <h2>El barrio</h2>
+        <p>Amaranta Gótico nació en la Baixada de Sant Miquel, entre piedras antiguas y el rumor de la Catedral. Aquí el fuego marca el ritmo: carnes a la brasa, arroces que se comparten y tapas que invitan a quedarse.</p>
+    </div>
+    <div class="origin__block reveal">
+        <h2>La brasa</h2>
+        <p>Somos un local de barrio con alma bohemia: luz baja, paredes de piedra, copas bien servidas y sitio para todos. Venga solo, en pareja o con veinte personas: la mesa se hace grande cuando hace falta.</p>
+    </div>
+    <div class="origin__block reveal">
+        <h2>Nuestra firma</h2>
+        <p>“El fuego no tiene prisa, y aquí tampoco.” — Amaranta Gótico</p>
+    </div>
+</section>
+
+<section class="ribbon">
+    <a class="reveal" href="/reservar">¡Reserva tu mesa en Amaranta Gótico! Llama al +34 644 260 818</a>
+</section>
+
+<section class="home-map">
+    <div class="home-map__canvas" id="home-map" data-lat="41.3814694" data-lng="2.1767447" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel"></div>
+    <a class="home-map__link" href="https://www.google.com/maps?q=Baixada%20de%20Sant%20Miquel%2C%206%20%2008002%20Barcelona&amp;z=16" target="_blank" rel="noopener">Ver en Google Maps</a>
+</section>
+
+    <section class="dish-showcase container">
+        <div class="section-head reveal" data-align="center">
+            <span class="eyebrow">De la brasa</span>
+            <h2>Platos para compartir en el Gótico</h2>
+        </div>
+        <div class="dish-grid stagger">
+                            <div class="dish-card reveal">
+                                            <div class="dish-card__image-wrap"><img src="/images/amaranta-brasa.jpg" alt="Paletilla de cordero a la brasa" loading="lazy" decoding="async"></div>
+                                        <div class="dish-card__body">
+                        <h3>
+                            Paletilla de cordero a la brasa
+                            <span class="menu-item__price">24 €</span>                        </h3>
+                        <p>Cordero marcado por el fuego, tierno y jugoso.</p>
+                    </div>
+                </div>
+                            <div class="dish-card reveal">
+                                            <div class="dish-card__image-wrap"><img src="/images/amaranta-mesa.jpg" alt="Arroz meloso de pulpo y langostinos" loading="lazy" decoding="async"></div>
+                                        <div class="dish-card__body">
+                        <h3>
+                            Arroz meloso de pulpo y langostinos
+                            <span class="menu-item__price">24 €</span>                        </h3>
+                        <p>Arroz cremoso con pulpo tierno y langostinos.</p>
+                    </div>
+                </div>
+                            <div class="dish-card reveal">
+                                            <div class="dish-card__image-wrap"><img src="/images/amaranta-ambiente.jpg" alt="Tataki de atún rojo" loading="lazy" decoding="async"></div>
+                                        <div class="dish-card__body">
+                        <h3>
+                            Tataki de atún rojo
+                            <span class="menu-item__price">18,50 €</span>                        </h3>
+                        <p>Atún rojo marcado con sésamo y salsa de soja.</p>
+                    </div>
+                </div>
+                    </div>
+    </section>
+
+    <section class="gallery">
+        <div class="reveal">
+            <div class="carousel">
+                <div class="carousel__track">
+                                            <div class="carousel__slide"  data-active="true" >
+                            <img  src="/images/amaranta-ambiente.jpg" loading="lazy"  alt="El ambiente del local, entre piedras y luz baja" decoding="async">
+                            <div class="carousel__caption"><span>El ambiente del local, entre piedras y luz baja</span></div>                        </div>
+                                    </div>
+                            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-head reveal" data-align="center">
+                <span class="eyebrow">Opiniones</span>
+                <h2>Lo que dicen nuestros comensales</h2>
+            </div>
+        </div>
+        <div class="testimonial-viewport">
+            <div class="testimonial-track">
+                <div class="testimonial-group">
+                                            <article class="testimonial-card">
+                            <div class="testimonial-card__stars">★★★★★</div>
+                            <p class="testimonial-card__quote">“Juntaron las mesas en un rincón precioso del Gótico. Los arroces y la paletilla a la brasa, espectaculares.”</p>
+                            <p class="testimonial-card__author">
+                                <span class="testimonial-card__avatar">M</span>
+                                Mesa de doce
+                            </p>
+                        </article>
+                                            <article class="testimonial-card">
+                            <div class="testimonial-card__stars">★★★★★</div>
+                            <p class="testimonial-card__quote">“Cena de empresa en pleno centro, con música suave y servicio atento. Repetimos arroz meloso dos veces.”</p>
+                            <p class="testimonial-card__author">
+                                <span class="testimonial-card__avatar">E</span>
+                                Equipo de oficina
+                            </p>
+                        </article>
+                                            <article class="testimonial-card">
+                            <div class="testimonial-card__stars">★★★★★</div>
+                            <p class="testimonial-card__quote">“Un local con carácter, luz baja y olor a brasa nada más entrar. Justo lo que buscábamos tras pasear por la Catedral.”</p>
+                            <p class="testimonial-card__author">
+                                <span class="testimonial-card__avatar">P</span>
+                                Paseantes del barrio
+                            </p>
+                        </article>
+                                    </div>
+            </div>
+        </div>
+    </section>
+
+<section class="stats">
+    <div class="container stats__inner stagger">
+                    <div class="stats__item reveal">
+                <span class="stats__number">100%</span>
+                <span class="stats__label">Cocina a la brasa</span>
+            </div>
+                    <div class="stats__item reveal">
+                <span class="stats__number">24 €</span>
+                <span class="stats__label">Menús de grupo desde</span>
+            </div>
+                    <div class="stats__item reveal">
+                <span class="stats__number">50</span>
+                <span class="stats__label">Personas en eventos</span>
+            </div>
+                    <div class="stats__item reveal">
+                <span class="stats__number">08002</span>
+                <span class="stats__label">Barri Gòtic, Barcelona</span>
+            </div>
+            </div>
+</section>
+
+<section class="cta-banner">
+    <div class="container cta-banner__inner reveal">
+        <div>
+            <h2>¿Vienes en grupo o celebras algo especial?</h2>
+            <p>Mesas juntas, arroces para compartir y la brasa encendida: cuéntanos qué celebras y lo preparamos contigo.</p>
+        </div>
+        <a class="button" data-size="lg" href="/grupos">Ver grupos y eventos</a>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer__ornament" aria-hidden="true"><i></i><span></span><i></i></div>
+
+    <div class="container site-footer__grid">
+        <div class="site-footer__col">
+            <strong class="site-footer__brand">Amaranta Gótico</strong>
+            <p class="site-footer__lead">Brasería mediterránea en el Barrio Gótico de Barcelona. Carnes a la brasa, arroces para compartir y copas entre piedras y brasas, a un paso de la Catedral.</p>
+            <div class="site-footer__social">
+                <a href="https://www.instagram.com/amarantagotico/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="tel:+34644260818" aria-label="Teléfono">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </a>
+                <a href="mailto:amarantagotico@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 8.1 5.6a1.6 1.6 0 0 0 1.8 0L21 6.5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="site-footer__col">
+            <h3>Horario</h3>
+            <ul class="site-footer__hours">
+                                    <li>
+                        <span class="site-footer__label">Lunes – Domingo</span>
+                        <span class="site-footer__leader" aria-hidden="true"></span>
+                        <span class="site-footer__time">11:00–16:00, 18:45–23:00</span>
+                    </li>
+                            </ul>
+        </div>
+
+        <div class="site-footer__col">
+            <h3>Ubicación</h3>
+            <address class="site-footer__address">
+                                    <p>Baixada de Sant Miquel, 6</p>
+                                    <p>08002 Barcelona</p>
+                            </address>
+            <p><a href="tel:+34644260818">+34 644 260 818</a></p>
+            <p><a href="mailto:amarantagotico@gmail.com">amarantagotico@gmail.com</a></p>
+        </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+        <span>© 2026 Amaranta Gótico. Todos los derechos reservados.</span>
+        <a class="site-footer__cta" href="/reservar">Reservar mesa</a>
+    </div>
+</footer>
+
+<button type="button" class="to-top" aria-label="Volver arriba">↑</button>
+    <script src="/vendor/leaflet/leaflet.js?v=1796755661" defer></script>
+    <script src="/js/home-map.js?v=1796755661" defer></script>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

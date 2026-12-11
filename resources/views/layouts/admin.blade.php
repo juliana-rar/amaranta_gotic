@@ -14,6 +14,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel · Amaranta Gótico')</title>
     <script>
         try {
@@ -27,8 +28,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/admin.css?v={{ filemtime(public_path('css/admin.css')) }}">
+    {{-- Turbo Drive: navegación sin recarga completa dentro del panel. Debe ir
+         en <head> para que no se re-evalúe en cada cambio de página. --}}
+    <script src="/vendor/turbo.min.js?v={{ filemtime(public_path('vendor/turbo.min.js')) }}" defer></script>
 </head>
 <body data-page="admin" data-admin-app>
+{{-- Estado del sidebar antes del primer pintado: evita un parpadeo al
+     reemplazar el <body> en cada navegación Turbo. --}}
+<script>try{if(localStorage.getItem('amaranta.admin.sidebar')==='1'&&window.innerWidth>1000)document.body.dataset.sidebar='collapsed';}catch(e){}</script>
 <a class="adm-skip" href="#adm-main">Saltar al contenido</a>
 
 <div class="adm-shell" data-admin-shell>
@@ -147,7 +154,7 @@
                     <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">{{ $adminInitials }}</span><div><strong>{{ $adminUser->name }}</strong><small>{{ $adminUser->email }}</small></div></div>
                     @if($adminUser->canAccess('profile'))<a href="/admin/perfil" class="adm-menu-item"><x-admin.icon name="user" :size="17" /><span>Mi perfil</span></a>@endif
                     @if(collect(['users','hours','profile','content','texts'])->contains(fn($permission) => $adminUser->canAccess($permission)))<a href="/admin/configuracion" class="adm-menu-item"><x-admin.icon name="settings" :size="17" /><span>Configuración</span></a>@endif
-                    <form method="POST" action="/logout" class="adm-menu-form">@csrf<button type="submit" class="adm-menu-item adm-menu-item--danger"><x-admin.icon name="logout" :size="17" /><span>Cerrar sesión</span></button></form>
+                    <form method="POST" action="/logout" class="adm-menu-form" data-turbo="false">@csrf<button type="submit" class="adm-menu-item adm-menu-item--danger"><x-admin.icon name="logout" :size="17" /><span>Cerrar sesión</span></button></form>
                 </div>
             </div>
         </div>

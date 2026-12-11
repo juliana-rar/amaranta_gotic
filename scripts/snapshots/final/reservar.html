@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservar mesa · Amaranta Gótico</title>
+    <meta name="description" content="Brasería mediterránea en el Barrio Gótico de Barcelona. Carnes a la brasa, arroces para compartir y copas entre piedras y brasas.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css?v=1796757681">
+        </head>
+<body data-page="reservar">
+<header class="site-header" data-hero="true">
+    <div class="container site-header__inner">
+        <a class="site-header__brand" href="/"><span class="site-header__brand-mark"><img src="/images/amaranta-logo.png" alt=""></span>Amaranta Gótico</a>
+        <input type="checkbox" id="nav-toggle" class="site-header__toggle" aria-label="Abrir menú">
+        <label for="nav-toggle" class="site-header__burger" aria-label="Abrir menú">☰</label>
+        <nav class="site-nav">
+            <a href="/" >Inicio</a>
+            <a href="/menu" >Menú</a>
+            <a href="/grupos" >Grupos</a>
+            <a href="/ubicacion" >Ubicación</a>
+            <a href="/contacto" >Contacto</a>
+                                        <a href="/admin">Panel</a>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                    <button type="submit" class="site-nav__logout">Salir</button>
+                </form>
+                    </nav>
+    </div>
+</header>
+
+<main>
+    <section data-reserve>
+    <div class="container">
+        <div data-head>
+            <span class="resv-kicker">UNA EXPERIENCIA EN EL GÓTICO</span>
+            <h1>Reserva tu mesa</h1>
+            <p>Comida de 13:00 a 16:00 y cena de 20:00 a 23:00 en Amaranta Gótico. Si vienes en grupo de 10 personas o más, contáctanos y preparamos la mesa larga contigo.</p>
+        </div>
+
+        <div class="resv" data-wizard="1"  data-period="lunch" >
+                            <form method="POST" action="/reservar">
+                    <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                    <input type="hidden" name="step" value="1">
+
+                                            <input type="hidden" name="customer_name" value="">
+                                            <input type="hidden" name="phone" value="">
+                                            <input type="hidden" name="email" value="">
+                                            <input type="hidden" name="party_size" value="2">
+                                            <input type="hidden" name="children_count" value="0">
+                                            <input type="hidden" name="high_chair_count" value="0">
+                                            <input type="hidden" name="date" value="2026-12-12">
+                                            <input type="hidden" name="period" value="lunch">
+                                            <input type="hidden" name="time" value="13:00">
+                                            <input type="hidden" name="comments" value="">
+                    
+                    <div data-steps>
+                                                    <button type="submit" name="go" value="1" data-step="1" aria-current="step" >
+                                <span>1</span>
+                                <span>Datos</span>
+                            </button>
+                                                    <button type="submit" name="go" value="2" data-step="2" aria-current="false"  disabled >
+                                <span>2</span>
+                                <span>Fecha</span>
+                            </button>
+                                                    <button type="submit" name="go" value="3" data-step="3" aria-current="false"  disabled >
+                                <span>3</span>
+                                <span>Hora</span>
+                            </button>
+                                                    <button type="submit" name="go" value="4" data-step="4" aria-current="false"  disabled >
+                                <span>4</span>
+                                <span>Resumen</span>
+                            </button>
+                                            </div>
+
+                    <div data-panels>
+                        <div data-panel class="is-active">
+                            <h2>¿Quién viene?</h2>
+                            <div data-field>
+                                <label for="customer_name">Nombre y apellidos</label>
+                                <input id="customer_name" type="text" name="customer_name" value="" placeholder="Tu nombre" autocomplete="name">
+                            </div>
+                            <div class="resv-contact-grid">
+                                <div data-field>
+                                    <label for="phone">Teléfono</label>
+                                    <input id="phone" type="tel" name="phone" value="" placeholder="600 000 000" autocomplete="tel">
+                                </div>
+                                <div data-field>
+                                    <label for="email">Correo electrónico</label>
+                                    <input id="email" type="email" name="email" value="" placeholder="tu@email.com" autocomplete="email" required>
+                                </div>
+                            </div>
+                            <div data-field-group>
+                                <div data-field>
+                                    <label for="party_size">Comensales</label>
+                                    <div class="resv-quantity" data-quantity-stepper>
+                                        <input id="party_size" type="number" min="1" max="20" step="1" name="party_size" value="2">
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un comensal">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar un comensal">↓</button></span>
+                                    </div>
+                                </div>
+                                <div data-field>
+                                    <label for="children_count">Niños</label>
+                                    <div class="resv-quantity" data-quantity-stepper>
+                                        <input id="children_count" type="number" min="0" max="20" step="1" name="children_count" value="0">
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un niño">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar un niño">↓</button></span>
+                                    </div>
+                                </div>
+                                <div data-field>
+                                    <label for="high_chair_count">Sillas altas</label>
+                                    <div class="resv-quantity" data-quantity-stepper>
+                                        <input id="high_chair_count" type="number" min="0" max="20" step="1" name="high_chair_count" value="0">
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir una silla alta">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar una silla alta">↓</button></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-panel class="">
+                            <h2>¿Qué día?</h2>
+                            <div data-field>
+                                <label for="date">Elige la fecha de tu visita</label>
+                                <input class="resv-calendar__native" id="date" type="date" name="date" value="2026-12-12" min="2026-12-11" aria-hidden="true" tabindex="-1">
+                                <div class="resv-calendar" data-calendar-picker data-date-input="date" data-min-date="2026-12-11">
+                                    <div class="resv-calendar__top">
+                                        <div><small>FECHA SELECCIONADA</small><strong data-calendar-selected>Selecciona un día</strong></div>
+                                        <div class="resv-calendar__controls"><button type="button" data-calendar-prev aria-label="Mes anterior">‹</button><strong data-calendar-month></strong><button type="button" data-calendar-next aria-label="Mes siguiente">›</button></div>
+                                    </div>
+                                    <div class="resv-calendar__weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                                    <div class="resv-calendar__days" data-calendar-days role="grid" aria-label="Calendario de reservas"></div>
+                                    <p class="resv-calendar__hint">Las fechas anteriores a hoy no están disponibles.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-panel class="">
+                            <h2>¿A qué hora?</h2>
+                            <div data-picker>
+                                <label>
+                                    <input type="radio" name="period" value="lunch"  checked >
+                                    <span>☀️ Comida</span>
+                                    <small>13:00 – 16:00</small>
+                                </label>
+                                <label>
+                                    <input type="radio" name="period" value="dinner" >
+                                    <span>🌙 Cena</span>
+                                    <small>20:00 – 23:00</small>
+                                </label>
+                            </div>
+                                                            <div data-slots="lunch">
+                                    <h3>Comida</h3>
+                                    <div>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="13:00"  checked >
+                                                <span>13:00</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="13:30" >
+                                                <span>13:30</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="14:00" >
+                                                <span>14:00</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="14:30" >
+                                                <span>14:30</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="15:00" >
+                                                <span>15:00</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="15:30" >
+                                                <span>15:30</span>
+                                            </label>
+                                                                            </div>
+                                </div>
+                                                            <div data-slots="dinner">
+                                    <h3>Cena</h3>
+                                    <div>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="20:00" >
+                                                <span>20:00</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="20:30" >
+                                                <span>20:30</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="21:00" >
+                                                <span>21:00</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="21:30" >
+                                                <span>21:30</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="22:00" >
+                                                <span>22:00</span>
+                                            </label>
+                                                                                    <label>
+                                                <input type="radio" name="time" value="22:30" >
+                                                <span>22:30</span>
+                                            </label>
+                                                                            </div>
+                                </div>
+                                                    </div>
+
+                        <div data-panel class="">
+                            <h2>Confirma tu reserva</h2>
+                            <div data-summary>
+                                <div><span>Nombre</span><strong></strong></div>
+                                <div><span>Teléfono</span><strong>—</strong></div>
+                                <div><span>Email</span><strong></strong></div>
+                                <div><span>Comensales</span><strong>2</strong></div>
+                                <div><span>Fecha</span><strong>12/12/2026</strong></div>
+                                <div><span>Hora</span><strong>13:00 · comida</strong></div>
+                            </div>
+                            <div data-field>
+                                <label for="comments">Algo que debamos saber</label>
+                                <textarea id="comments" name="comments" rows="3" placeholder="Celebración, alergias, silla alta…"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div data-nav>
+                                                                            <button type="submit" class="btn" name="go" value="2">Siguiente →</button>
+                                            </div>
+                </form>
+                    </div>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer__ornament" aria-hidden="true"><i></i><span></span><i></i></div>
+
+    <div class="container site-footer__grid">
+        <div class="site-footer__col">
+            <strong class="site-footer__brand">Amaranta Gótico</strong>
+            <p class="site-footer__lead">Brasería mediterránea en el Barrio Gótico de Barcelona. Carnes a la brasa, arroces para compartir y copas entre piedras y brasas, a un paso de la Catedral.</p>
+            <div class="site-footer__social">
+                <a href="https://www.instagram.com/amarantagotico/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="tel:+34644260818" aria-label="Teléfono">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </a>
+                <a href="mailto:amarantagotico@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 8.1 5.6a1.6 1.6 0 0 0 1.8 0L21 6.5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="site-footer__col">
+            <h3>Horario</h3>
+            <ul class="site-footer__hours">
+                                    <li>
+                        <span class="site-footer__label">Lunes – Domingo</span>
+                        <span class="site-footer__leader" aria-hidden="true"></span>
+                        <span class="site-footer__time">11:00–16:00, 18:45–23:00</span>
+                    </li>
+                            </ul>
+        </div>
+
+        <div class="site-footer__col">
+            <h3>Ubicación</h3>
+            <address class="site-footer__address">
+                                    <p>Baixada de Sant Miquel, 6</p>
+                                    <p>08002 Barcelona</p>
+                            </address>
+            <p><a href="tel:+34644260818">+34 644 260 818</a></p>
+            <p><a href="mailto:amarantagotico@gmail.com">amarantagotico@gmail.com</a></p>
+        </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+        <span>© 2026 Amaranta Gótico. Todos los derechos reservados.</span>
+        <a class="site-footer__cta" href="/reservar">Reservar mesa</a>
+    </div>
+</footer>
+
+<button type="button" class="to-top" aria-label="Volver arriba">↑</button>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

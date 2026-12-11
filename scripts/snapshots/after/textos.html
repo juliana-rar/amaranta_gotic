@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="TOKEN">
+    <title>Textos de la web · Amaranta Gótico</title>
+    <script>
+        try {
+            if (localStorage.getItem('amaranta.admin.theme') === 'light') {
+                document.documentElement.dataset.adminTheme = 'light';
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css?v=1797027190">
+    
+    <script src="/vendor/turbo.min.js?v=1796846024" defer></script>
+</head>
+<body data-page="admin" data-admin-app>
+
+<script>try{if(localStorage.getItem('amaranta.admin.sidebar')==='1'&&window.innerWidth>1000)document.body.dataset.sidebar='collapsed';}catch(e){}</script>
+<a class="adm-skip" href="#adm-main">Saltar al contenido</a>
+
+<div class="adm-shell" data-admin-shell>
+    <aside class="adm-sidebar" data-sidebar aria-label="Menú de administración">
+        <div class="adm-sidebar__top">
+            <a class="adm-brand" href="/admin" aria-label="Ir al panel">
+                <span class="adm-brand__mark"><img src="/images/amaranta-logo.png" alt="Amaranta Gótico"></span>
+            </a>
+            <button type="button" class="adm-icon-btn adm-sidebar__collapse" data-sidebar-collapse
+                    aria-label="Contraer menú" title="Contraer menú">
+                <svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M9 3v18"/>
+            </svg>
+            </button>
+        </div>
+
+        <nav class="adm-nav" aria-label="Secciones del panel">
+            <div class="adm-nav__group">
+                <span class="adm-nav__label">Principal</span>
+                <a href="/admin" class="adm-nav__item" data-active="false" title="Panel">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Panel</span>
+                </a>
+            </div>
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Gestión</span>
+                                <a href="/admin/calendario" class="adm-nav__item" data-active="false" title="Calendario y reservas">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Calendario</span>
+                                            <span class="adm-nav__badge" data-tone="warning">10</span>
+                                    </a>
+                                                <a href="/admin/clientes" class="adm-nav__item" data-active="false" title="Clientes">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Clientes</span>
+                </a>
+                                                <a href="/admin/platos" class="adm-nav__item" data-active="false" title="Carta">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 7v14"/>
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Carta</span>
+                </a>
+                                                <a href="/admin/galeria" class="adm-nav__item" data-active="false" title="Galería">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Galería</span>
+                </a>
+                                                <a href="/admin/testimonios" class="adm-nav__item" data-active="false" title="Opiniones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Opiniones</span>
+                </a>
+                            </div>
+            
+                        <div class="adm-nav__group">
+                <span class="adm-nav__label">Sistema</span>
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="true" title="Configuración">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+</span>
+                    <span class="adm-nav__text">Configuración</span>
+                </a>
+            </div>
+                    </nav>
+
+        <div class="adm-sidebar__utilities" aria-label="Herramientas">
+            <span class="adm-sidebar__utility-label">Preferencias y cuenta</span>
+            <button type="button" class="adm-nav__item adm-theme-toggle" data-theme-toggle
+                    aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+                <span class="adm-nav__icon">
+                    <span data-theme-icon="sun"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+</span>
+                    <span data-theme-icon="moon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+</span>
+                </span>
+                <span class="adm-nav__text">Tema claro/oscuro</span>
+            </button>
+
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-bell" data-pop-trigger="notifications"
+                        aria-label="Notificaciones" aria-expanded="false" title="Notificaciones">
+                    <span class="adm-nav__icon"><svg class="adm-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+                        <span class="adm-bell__dot"></span>                    </span>
+                    <span class="adm-nav__text">Notificaciones</span>
+                    <span class="adm-nav__badge" data-tone="warning">10</span>                </button>
+                <div class="adm-pop__panel" data-pop-panel="notifications" hidden>
+                    <div class="adm-pop__head"><div><strong>Notificaciones</strong><small>10 reservas pendientes</small></div><a href="/admin/calendario" class="adm-link">Ver calendario</a></div>
+                    <div class="adm-pop__body">
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-09" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Juliana</strong><small>09/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-10" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>asddas</strong><small>10/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>jj</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-08" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>adsdsa</strong><small>08/12 · 13:00 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-03" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Marta Roca</strong><small>03/12 · 20:30 · 2 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                                    <a href="http://localhost:8000/admin/calendario?mes=2026-12#agenda-2026-12-15" class="adm-notif">
+                                <span class="adm-notif__icon"><svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M8 2v4M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            </svg>
+</span>
+                                <span class="adm-notif__text"><strong>Ruth Navarro</strong><small>15/12 · 14:00 · 3 pers.</small></span>
+                                <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendiente</span>
+                            </a>
+                                            </div>
+                </div>
+            </div>
+            <div class="adm-pop" data-pop>
+                <button type="button" class="adm-nav__item adm-sidebar__account-button" data-pop-trigger="user" aria-label="Cuenta de usuario" aria-expanded="false" title="Cuenta de usuario">
+                    <span class="adm-nav__icon"><span class="adm-avatar">AA</span></span>
+                    <span class="adm-nav__text adm-sidebar__account-meta"><strong>Administrador Amaranta</strong><small>Administrador</small></span><svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+                </button>
+                <div class="adm-pop__panel adm-pop__panel--user" data-pop-panel="user" hidden>
+                    <div class="adm-pop__account"><span class="adm-avatar adm-avatar--lg">AA</span><div><strong>Administrador Amaranta</strong><small>admin@amaranta.local</small></div></div>
+                    <a href="/admin/perfil" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            </svg>
+<span>Mi perfil</span></a>                    <a href="/admin/configuracion" class="adm-menu-item"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+            </svg>
+<span>Configuración</span></a>                    <form method="POST" action="/logout" class="adm-menu-form" data-turbo="false"><input type="hidden" name="_token" value="TOKEN" autocomplete="off"><button type="submit" class="adm-menu-item adm-menu-item--danger"><svg class="adm-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+<span>Cerrar sesión</span></button></form>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="adm-backdrop" data-sidebar-backdrop hidden></div>
+
+    <button type="button" class="adm-mobile-menu" data-sidebar-open aria-label="Abrir menú" title="Abrir menú"><svg class="adm-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+</button>
+    <div class="adm-main">
+        <main class="adm-content" id="adm-main">
+            
+<header class="adm-page-head">
+        <div class="adm-page-head__actions"><a href="/" target="_blank" rel="noopener" class="adm-btn" data-variant="secondary">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+            Ver la web
+        </a></div>
+    </header>
+
+<div class="adm-content-layout">
+    <aside class="adm-content-nav adm-content-nav--filters" aria-label="Grupos de textos">
+        <span class="adm-content-nav__label">Grupos</span>
+        <label class="adm-search adm-search--nav">
+            <svg class="adm-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" placeholder="Buscar texto…" data-text-search autocomplete="off">
+        </label>
+        <button type="button" class="adm-content-nav__item" data-text-filter="all" data-active="true">
+            <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <line x1="8" x2="21" y1="6" y2="6"/>
+            <line x1="8" x2="21" y1="12" y2="12"/>
+            <line x1="8" x2="21" y1="18" y2="18"/>
+            <line x1="3" x2="3.01" y1="6" y2="6"/>
+            <line x1="3" x2="3.01" y1="12" y2="12"/>
+            <line x1="3" x2="3.01" y1="18" y2="18"/>
+            </svg>
+            <span>Todos</span>
+            <span class="adm-content-nav__count">94</span>
+        </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Navegación">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Navegación</span>
+                <span class="adm-content-nav__count">6</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Inicio">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Inicio</span>
+                <span class="adm-content-nav__count">22</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Carta">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Carta</span>
+                <span class="adm-content-nav__count">8</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Grupos y eventos">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Grupos y eventos</span>
+                <span class="adm-content-nav__count">26</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Ubicación">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Ubicación</span>
+                <span class="adm-content-nav__count">5</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Contacto">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Contacto</span>
+                <span class="adm-content-nav__count">6</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Reservas">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Reservas</span>
+                <span class="adm-content-nav__count">7</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Pie de página">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Pie de página</span>
+                <span class="adm-content-nav__count">7</span>
+            </button>
+                    <button type="button" class="adm-content-nav__item" data-text-filter="Panel">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+                <span>Panel</span>
+                <span class="adm-content-nav__count">7</span>
+            </button>
+            </aside>
+
+    <form method="POST" action="/admin/textos" class="adm-form" data-texts>
+        <input type="hidden" name="_token" value="TOKEN" autocomplete="off">
+                    <section class="adm-card adm-content-section" data-text-group="Navegación">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Navegación</h2>
+                        <p class="adm-card__subtitle">6 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_nav_home">
+            Inicio
+                    </label>
+
+                    <input id="texts_nav_home" type="text" name="texts.nav.home" value="Inicio"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_nav_menu">
+            Menú
+                    </label>
+
+                    <input id="texts_nav_menu" type="text" name="texts.nav.menu" value="Menú"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_nav_groups">
+            Grupos
+                    </label>
+
+                    <input id="texts_nav_groups" type="text" name="texts.nav.groups" value="Grupos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_nav_location">
+            Ubicación
+                    </label>
+
+                    <input id="texts_nav_location" type="text" name="texts.nav.location" value="Ubicación"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_nav_contact">
+            Contacto
+                    </label>
+
+                    <input id="texts_nav_contact" type="text" name="texts.nav.contact" value="Contacto"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_nav_reserve">
+            Reservar mesa
+                    </label>
+
+                    <input id="texts_nav_reserve" type="text" name="texts.nav.reserve" value="Reservar mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Inicio">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Inicio</h2>
+                        <p class="adm-card__subtitle">22 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_home_hero_cta">
+            Botón reservar
+                    </label>
+
+                    <input id="texts_home_hero_cta" type="text" name="texts.home.hero.cta" value="Reservar mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_hero_secondary">
+            Botón menú
+                    </label>
+
+                    <input id="texts_home_hero_secondary" type="text" name="texts.home.hero.secondary" value="Ver el menú"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_hero_trust1">
+            Dato destacado 1
+                    </label>
+
+                    <input id="texts_home_hero_trust1" type="text" name="texts.home.hero.trust1" value="📍 Barrio Gótico, Barcelona"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_hero_trust2">
+            Dato destacado 2
+                    </label>
+
+                    <input id="texts_home_hero_trust2" type="text" name="texts.home.hero.trust2" value="🔥 Cocina a la brasa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_hero_trust3">
+            Dato destacado 3
+                    </label>
+
+                    <input id="texts_home_hero_trust3" type="text" name="texts.home.hero.trust3" value="👥 Mesas para grupos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_menu_title">
+            Título de la carta
+                    </label>
+
+                    <input id="texts_home_menu_title" type="text" name="texts.home.menu.title" value="Nuestra carta"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_menu_cta">
+            Botón de la carta
+                    </label>
+
+                    <input id="texts_home_menu_cta" type="text" name="texts.home.menu.cta" value="Ver la carta completa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_origin_heading1">
+            Título historia 1
+                    </label>
+
+                    <input id="texts_home_origin_heading1" type="text" name="texts.home.origin.heading1" value="El barrio"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_origin_heading2">
+            Título historia 2
+                    </label>
+
+                    <input id="texts_home_origin_heading2" type="text" name="texts.home.origin.heading2" value="La brasa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_origin_heading3">
+            Título historia 3
+                    </label>
+
+                    <input id="texts_home_origin_heading3" type="text" name="texts.home.origin.heading3" value="Nuestra firma"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_ribbon">
+            Cinta de reservas
+                    </label>
+
+                    <input id="texts_home_ribbon" type="text" name="texts.home.ribbon" value="¡Reserva tu mesa en Amaranta Gótico! Llama al {phone}"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_break_title">
+            Título foto grande
+                    </label>
+
+                    <input id="texts_home_break_title" type="text" name="texts.home.break.title" value="Arroces y brasa para compartir, a un paso de la Catedral"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_break_cta">
+            Botón foto grande
+                    </label>
+
+                    <input id="texts_home_break_cta" type="text" name="texts.home.break.cta" value="Ver grupos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_dishes_eyebrow">
+            Etiqueta de platos
+                    </label>
+
+                    <input id="texts_home_dishes_eyebrow" type="text" name="texts.home.dishes.eyebrow" value="De la brasa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_dishes_title">
+            Título de platos
+                    </label>
+
+                    <input id="texts_home_dishes_title" type="text" name="texts.home.dishes.title" value="Platos para compartir en el Gótico"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_gallery_eyebrow">
+            Etiqueta de galería
+                    </label>
+
+                    <input id="texts_home_gallery_eyebrow" type="text" name="texts.home.gallery.eyebrow" value="Galería"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_gallery_title">
+            Título de galería
+                    </label>
+
+                    <input id="texts_home_gallery_title" type="text" name="texts.home.gallery.title" value="Así es Amaranta Gótico"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_testimonials_eyebrow">
+            Etiqueta de opiniones
+                    </label>
+
+                    <input id="texts_home_testimonials_eyebrow" type="text" name="texts.home.testimonials.eyebrow" value="Opiniones"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_testimonials_title">
+            Título de opiniones
+                    </label>
+
+                    <input id="texts_home_testimonials_title" type="text" name="texts.home.testimonials.title" value="Lo que dicen nuestros comensales"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_cta_title">
+            Título cierre
+                    </label>
+
+                    <input id="texts_home_cta_title" type="text" name="texts.home.cta.title" value="¿Vienes en grupo o celebras algo especial?"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_home_cta_text">
+            Texto cierre
+                    </label>
+
+                    <textarea id="texts_home_cta_text" name="texts.home.cta.text" rows="4" placeholder=""
+                      class="adm-textarea" >Mesas juntas, arroces para compartir y la brasa encendida: cuéntanos qué celebras y lo preparamos contigo.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_home_cta_button">
+            Botón cierre
+                    </label>
+
+                    <input id="texts_home_cta_button" type="text" name="texts.home.cta.button" value="Ver grupos y eventos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Carta">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Carta</h2>
+                        <p class="adm-card__subtitle">8 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_menu_hero_title">
+            Título
+                    </label>
+
+                    <input id="texts_menu_hero_title" type="text" name="texts.menu.hero.title" value="La carta"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_menu_hero_subtitle">
+            Subtítulo
+                    </label>
+
+                    <textarea id="texts_menu_hero_subtitle" name="texts.menu.hero.subtitle" rows="4" placeholder=""
+                      class="adm-textarea" >Cocina mediterránea a la brasa, arroces melosos y fideuás para compartir. Producto, técnica y alma en cada mesa del Gótico.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_menu_groups_title">
+            Título menús de grupo
+                    </label>
+
+                    <input id="texts_menu_groups_title" type="text" name="texts.menu.groups.title" value="Menús de grupo"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_menu_groups_line1">
+            Menú de grupo 1
+                    </label>
+
+                    <input id="texts_menu_groups_line1" type="text" name="texts.menu.groups.line1" value="Menú Brasa — desde 24 € por persona"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_menu_groups_line2">
+            Menú de grupo 2
+                    </label>
+
+                    <input id="texts_menu_groups_line2" type="text" name="texts.menu.groups.line2" value="Menú Banquete — consulta precio según grupo"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_menu_groups_line3">
+            Menú de grupo 3
+                    </label>
+
+                    <input id="texts_menu_groups_line3" type="text" name="texts.menu.groups.line3" value="Privatización del local — hasta 50 personas"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_menu_groups_cta">
+            Botón grupos
+                    </label>
+
+                    <input id="texts_menu_groups_cta" type="text" name="texts.menu.groups.cta" value="Ver grupos y eventos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_menu_empty">
+            Sin platos
+                    </label>
+
+                    <input id="texts_menu_empty" type="text" name="texts.menu.empty" value="Todavía no hay platos disponibles."
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Grupos y eventos">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Grupos y eventos</h2>
+                        <p class="adm-card__subtitle">26 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_hero_eyebrow">
+            Etiqueta
+                    </label>
+
+                    <input id="texts_grupos_hero_eyebrow" type="text" name="texts.grupos.hero.eyebrow" value="Grupos y eventos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_hero_title">
+            Título
+                    </label>
+
+                    <input id="texts_grupos_hero_title" type="text" name="texts.grupos.hero.title" value="La mesa larga"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_grupos_hero_text">
+            Texto
+                    </label>
+
+                    <textarea id="texts_grupos_hero_text" name="texts.grupos.hero.text" rows="4" placeholder=""
+                      class="adm-textarea" >Cuando se sienta mucha gente alrededor, la brasa hace el resto. Reúnase tu equipo, tu familia o tus amigos: juntamos las mesas, encendemos el fuego y servimos arroces para compartir en plena callejuela del Gótico.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_title">
+            Título bloque 1
+                    </label>
+
+                    <input id="texts_grupos_s1_title" type="text" name="texts.grupos.s1.title" value="Menús de grupo"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col1_title">
+            Título columna 1
+                    </label>
+
+                    <input id="texts_grupos_s1_col1_title" type="text" name="texts.grupos.s1.col1.title" value="La mesa, lista"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col1_line1">
+            Texto 1.1
+                    </label>
+
+                    <input id="texts_grupos_s1_col1_line1" type="text" name="texts.grupos.s1.col1.line1" value="Menú Brasa — desde 24 € por persona"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col1_line2">
+            Texto 1.2
+                    </label>
+
+                    <input id="texts_grupos_s1_col1_line2" type="text" name="texts.grupos.s1.col1.line2" value="Mínimo 10 personas"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col1_line3">
+            Texto 1.3
+                    </label>
+
+                    <input id="texts_grupos_s1_col1_line3" type="text" name="texts.grupos.s1.col1.line3" value="Mesas juntas bajo la luz baja del local"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col2_title">
+            Título columna 2
+                    </label>
+
+                    <input id="texts_grupos_s1_col2_title" type="text" name="texts.grupos.s1.col2.title" value="Para compartir"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col2_line1">
+            Texto 2.1
+                    </label>
+
+                    <input id="texts_grupos_s1_col2_line1" type="text" name="texts.grupos.s1.col2.line1" value="Arroces melosos y fideuás en el centro de la mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col2_line2">
+            Texto 2.2
+                    </label>
+
+                    <input id="texts_grupos_s1_col2_line2" type="text" name="texts.grupos.s1.col2.line2" value="Carnes y verduras a la brasa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s1_col2_line3">
+            Texto 2.3
+                    </label>
+
+                    <input id="texts_grupos_s1_col2_line3" type="text" name="texts.grupos.s1.col2.line3" value="Tapas elaboradas y coctelería"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_title">
+            Título bloque 2
+                    </label>
+
+                    <input id="texts_grupos_s2_title" type="text" name="texts.grupos.s2.title" value="Celebraciones, afterworks y privatizaciones"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col1_title">
+            Título columna 3
+                    </label>
+
+                    <input id="texts_grupos_s2_col1_title" type="text" name="texts.grupos.s2.col1.title" value="Tu ocasión"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col1_line1">
+            Texto 3.1
+                    </label>
+
+                    <input id="texts_grupos_s2_col1_line1" type="text" name="texts.grupos.s2.col1.line1" value="Cenas de empresa, cumpleaños y afterworks"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col1_line2">
+            Texto 3.2
+                    </label>
+
+                    <input id="texts_grupos_s2_col1_line2" type="text" name="texts.grupos.s2.col1.line2" value="Eventos y privatizaciones del local"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col1_line3">
+            Texto 3.3
+                    </label>
+
+                    <input id="texts_grupos_s2_col1_line3" type="text" name="texts.grupos.s2.col1.line3" value="Hasta 50 personas · 46 sentadas"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col2_title">
+            Título columna 4
+                    </label>
+
+                    <input id="texts_grupos_s2_col2_title" type="text" name="texts.grupos.s2.col2.title" value="Cómo lo hacemos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col2_line1">
+            Texto 4.1
+                    </label>
+
+                    <input id="texts_grupos_s2_col2_line1" type="text" name="texts.grupos.s2.col2.line1" value="Hablamos contigo y elegimos el menú a medida"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col2_line2">
+            Texto 4.2
+                    </label>
+
+                    <input id="texts_grupos_s2_col2_line2" type="text" name="texts.grupos.s2.col2.line2" value="Reservamos la zona o el local completo"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s2_col2_line3">
+            Texto 4.3
+                    </label>
+
+                    <input id="texts_grupos_s2_col2_line3" type="text" name="texts.grupos.s2.col2.line3" value="Nos ocupamos del fuego; tú solo llegas"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s3_title">
+            Título contacto
+                    </label>
+
+                    <input id="texts_grupos_s3_title" type="text" name="texts.grupos.s3.title" value="Hablemos de tu grupo"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s3_phone_label">
+            Etiqueta teléfono
+                    </label>
+
+                    <input id="texts_grupos_s3_phone_label" type="text" name="texts.grupos.s3.phone.label" value="Llámanos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s3_email_label">
+            Etiqueta email
+                    </label>
+
+                    <input id="texts_grupos_s3_email_label" type="text" name="texts.grupos.s3.email.label" value="Escríbenos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s3_cta1">
+            Botón contacto
+                    </label>
+
+                    <input id="texts_grupos_s3_cta1" type="text" name="texts.grupos.s3.cta1" value="Contactar"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_grupos_s3_cta2">
+            Botón reservar
+                    </label>
+
+                    <input id="texts_grupos_s3_cta2" type="text" name="texts.grupos.s3.cta2" value="Reservar mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Ubicación">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Ubicación</h2>
+                        <p class="adm-card__subtitle">5 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_ubicacion_hero_title">
+            Título
+                    </label>
+
+                    <input id="texts_ubicacion_hero_title" type="text" name="texts.ubicacion.hero.title" value="Dónde estamos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_ubicacion_hero_subtitle">
+            Subtítulo
+                    </label>
+
+                    <input id="texts_ubicacion_hero_subtitle" type="text" name="texts.ubicacion.hero.subtitle" value="Un callejón del Gótico, a un paso de la Catedral."
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_ubicacion_address_title">
+            Título dirección
+                    </label>
+
+                    <input id="texts_ubicacion_address_title" type="text" name="texts.ubicacion.address.title" value="Dirección"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_ubicacion_hours_title">
+            Título horario
+                    </label>
+
+                    <input id="texts_ubicacion_hours_title" type="text" name="texts.ubicacion.hours.title" value="Horario"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_ubicacion_transport">
+            Cómo llegar
+                    </label>
+
+                    <textarea id="texts_ubicacion_transport" name="texts.ubicacion.transport" rows="4" placeholder=""
+                      class="adm-textarea" >Llegas con el metro L4 hasta Jaume I o con el L3 hasta Liceu; desde la Plaça Reial, un paseo corto por callejones de piedra te deja en nuestra puerta.</textarea>
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Contacto">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Contacto</h2>
+                        <p class="adm-card__subtitle">6 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_contacto_hero_title">
+            Título
+                    </label>
+
+                    <input id="texts_contacto_hero_title" type="text" name="texts.contacto.hero.title" value="Hablemos de tu mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_contacto_hero_text">
+            Texto
+                    </label>
+
+                    <textarea id="texts_contacto_hero_text" name="texts.contacto.hero.text" rows="4" placeholder=""
+                      class="adm-textarea" >Grupos, cenas de empresa, cumpleaños o privatizaciones: cuéntanos qué tienes en mente y te respondemos con la mesa lista.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_contacto_hero_groups">
+            Texto grupos
+                    </label>
+
+                    <input id="texts_contacto_hero_groups" type="text" name="texts.contacto.hero.groups" value="Para grupos de 10 personas o más, llámanos al {phone} y lo organizamos contigo."
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_contacto_phone_label">
+            Etiqueta teléfono
+                    </label>
+
+                    <input id="texts_contacto_phone_label" type="text" name="texts.contacto.phone.label" value="Teléfono"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_contacto_email_label">
+            Etiqueta email
+                    </label>
+
+                    <input id="texts_contacto_email_label" type="text" name="texts.contacto.email.label" value="Email"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_contacto_instagram_label">
+            Etiqueta Instagram
+                    </label>
+
+                    <input id="texts_contacto_instagram_label" type="text" name="texts.contacto.instagram.label" value="Instagram"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Reservas">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Reservas</h2>
+                        <p class="adm-card__subtitle">7 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_reservar_title">
+            Título
+                    </label>
+
+                    <input id="texts_reservar_title" type="text" name="texts.reservar.title" value="Reserva tu mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_reservar_intro">
+            Texto
+                    </label>
+
+                    <textarea id="texts_reservar_intro" name="texts.reservar.intro" rows="4" placeholder=""
+                      class="adm-textarea" >Comida de 13:00 a 16:00 y cena de 20:00 a 23:00 en Amaranta Gótico. Si vienes en grupo de 10 personas o más, contáctanos y preparamos la mesa larga contigo.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_reservar_success">
+            Mensaje final
+                    </label>
+
+                    <textarea id="texts_reservar_success" name="texts.reservar.success" rows="4" placeholder=""
+                      class="adm-textarea" >¡Gracias, {name}! Hemos recibido tu solicitud en Amaranta Gótico para el {date} a las {time}. Te confirmaremos por teléfono en breve.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_reservar_step1">
+            Paso 1
+                    </label>
+
+                    <input id="texts_reservar_step1" type="text" name="texts.reservar.step1" value="Datos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_reservar_step2">
+            Paso 2
+                    </label>
+
+                    <input id="texts_reservar_step2" type="text" name="texts.reservar.step2" value="Fecha"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_reservar_step3">
+            Paso 3
+                    </label>
+
+                    <input id="texts_reservar_step3" type="text" name="texts.reservar.step3" value="Hora"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_reservar_step4">
+            Paso 4
+                    </label>
+
+                    <input id="texts_reservar_step4" type="text" name="texts.reservar.step4" value="Resumen"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Pie de página">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Pie de página</h2>
+                        <p class="adm-card__subtitle">7 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field adm-field--full">
+        <label for="texts_footer_description">
+            Descripción
+                    </label>
+
+                    <textarea id="texts_footer_description" name="texts.footer.description" rows="4" placeholder=""
+                      class="adm-textarea" >Brasería mediterránea en el Barrio Gótico de Barcelona. Carnes a la brasa, arroces para compartir y copas entre piedras y brasas, a un paso de la Catedral.</textarea>
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_footer_hours_title">
+            Título horario
+                    </label>
+
+                    <input id="texts_footer_hours_title" type="text" name="texts.footer.hours.title" value="Horario"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_footer_location_title">
+            Título ubicación
+                    </label>
+
+                    <input id="texts_footer_location_title" type="text" name="texts.footer.location.title" value="Ubicación"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_footer_copyright">
+            Copyright
+                    </label>
+
+                    <input id="texts_footer_copyright" type="text" name="texts.footer.copyright" value="Amaranta Gótico. Todos los derechos reservados."
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_footer_cta">
+            Botón reservar
+                    </label>
+
+                    <input id="texts_footer_cta" type="text" name="texts.footer.cta" value="Reservar mesa"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_error_title">
+            Mensaje de error
+                    </label>
+
+                    <input id="texts_error_title" type="text" name="texts.error.title" value="Ha ocurrido un error inesperado."
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_error_reload">
+            Botón recargar
+                    </label>
+
+                    <input id="texts_error_reload" type="text" name="texts.error.reload" value="Recargar"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+                    <section class="adm-card adm-content-section" data-text-group="Panel">
+                <div class="adm-card__head">
+                    <div class="adm-card__head-icon"><svg class="adm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+            </svg>
+</div>
+                    <div>
+                        <h2 class="adm-card__title">Panel</h2>
+                        <p class="adm-card__subtitle">7 textos editables</p>
+                    </div>
+                </div>
+                <div class="adm-card__body">
+                    <div class="adm-form-grid">
+                                                    <div class="adm-field ">
+        <label for="texts_admin_sidebar_brand">
+            Nombre del panel
+                    </label>
+
+                    <input id="texts_admin_sidebar_brand" type="text" name="texts.admin.sidebar.brand" value="Panel de Amaranta Gótico"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_admin_nav_carta">
+            Enlace carta
+                    </label>
+
+                    <input id="texts_admin_nav_carta" type="text" name="texts.admin.nav.carta" value="🔥 Carta"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_admin_nav_galeria">
+            Enlace fotos
+                    </label>
+
+                    <input id="texts_admin_nav_galeria" type="text" name="texts.admin.nav.galeria" value="📷 Fotos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_admin_nav_opiniones">
+            Enlace opiniones
+                    </label>
+
+                    <input id="texts_admin_nav_opiniones" type="text" name="texts.admin.nav.opiniones" value="💬 Opiniones"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_admin_nav_horarios">
+            Enlace horarios
+                    </label>
+
+                    <input id="texts_admin_nav_horarios" type="text" name="texts.admin.nav.horarios" value="🕒 Horarios"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_admin_nav_contenido">
+            Enlace contenido
+                    </label>
+
+                    <input id="texts_admin_nav_contenido" type="text" name="texts.admin.nav.contenido" value="📝 Contenido"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                                    <div class="adm-field ">
+        <label for="texts_admin_nav_textos">
+            Enlace textos
+                    </label>
+
+                    <input id="texts_admin_nav_textos" type="text" name="texts.admin.nav.textos" value="✍️ Textos"
+                   placeholder="" class="adm-input" >
+        
+                    </div>
+                                            </div>
+                </div>
+            </section>
+        
+        <div class="adm-texts-empty" data-texts-empty hidden>
+            <div class="adm-empty">
+    <span class="adm-empty__icon"><svg class="adm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            </svg>
+</span>
+    <h3>No hay textos con esa búsqueda</h3>
+            <p>Prueba con otra palabra o selecciona otro grupo.</p>
+        </div>
+        </div>
+
+        <div class="adm-form-actions adm-form-actions--sticky">
+            <button type="submit" class="adm-btn" data-variant="primary">
+                <svg class="adm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+            </svg>
+                Guardar textos
+            </button>
+            <span class="adm-form-actions__hint">Si dejas un campo vacío, se mostrará su clave interna.</span>
+        </div>
+    </form>
+</div>
+        </main>
+
+        <footer class="adm-footer">
+            <span>© 2026 Amaranta Gótico</span>
+            <span class="adm-footer__dot"></span>
+            <span>Panel de administración</span>
+        </footer>
+    </div>
+</div>
+
+<div class="adm-modal" data-confirm-modal hidden>
+    <div class="adm-modal__backdrop" data-confirm-cancel></div>
+    <div class="adm-modal__dialog" role="alertdialog" aria-modal="true" aria-labelledby="adm-confirm-title">
+        <span class="adm-modal__icon"><svg class="adm-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            </svg>
+</span>
+        <h2 id="adm-confirm-title" data-confirm-title>Confirmar acción</h2>
+        <p data-confirm-text>Esta acción no se puede deshacer.</p>
+        <div class="adm-modal__actions">
+            <button type="button" class="adm-btn" data-variant="ghost" data-confirm-cancel>Cancelar</button>
+            <button type="button" class="adm-btn" data-variant="danger" data-confirm-accept>Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<div class="adm-toasts" data-toasts aria-live="polite" aria-atomic="true">
+        </div>
+
+<script src="/js/admin.js?v=1797001296" defer></script>
+</body>
+</html>

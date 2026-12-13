@@ -244,7 +244,23 @@ main > section { padding: 0; }
 .menu-band__cta .button { border-radius: 0; letter-spacing: var(--tracking-widest); padding: .75rem 1.6rem; }
 .menu-band__cta .button span { margin-left: .35rem; font-size: 1rem; line-height: 1; }
 
-.origin { max-width: 46rem; padding-block: var(--section-space); display: grid; gap: var(--space-6); }
+/* Rejilla editorial: los tres bloques ocupan todo el ancho del contenedor
+   en tres columnas separadas por filetes verticales, al estilo revista.
+   En móvil siguen apilados, separados por un filete horizontal. */
+.origin {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding-block: var(--section-space);
+}
+.origin__block {
+    position: relative;
+    padding-top: var(--space-4);
+    background-image: linear-gradient(90deg, var(--color-primary), transparent);
+    background-repeat: no-repeat;
+    background-size: 2.75rem 1px;
+    background-position: left top;
+}
 .origin__block h2 {
     font-size: var(--text-lg);
     font-family: var(--font-body);
@@ -254,6 +270,26 @@ main > section { padding: 0; }
     margin-bottom: var(--space-2);
 }
 .origin__block p { color: var(--color-text-muted); margin: 0; }
+.origin__block:last-child p {
+    color: var(--color-on-dark);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: 400;
+    line-height: var(--leading-snug);
+    letter-spacing: -.005em;
+}
+
+@media (min-width: 60rem) {
+    .origin {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+    }
+    .origin__block { padding: var(--space-4) var(--space-5) 0; background-position: var(--space-5) top; }
+    .origin__block:first-child { padding-left: 0; background-position: left top; }
+    .origin__block:last-child { padding-right: 0; }
+    .origin__block + .origin__block { border-left: 1px solid var(--color-border); }
+}
 
 .ribbon {
     background: var(--color-bg-soft);

@@ -1478,6 +1478,7 @@
     const clientMenu = $('[data-client-menu]', createReservationModal || document);
     const clientEmpty = $('[data-client-empty]', createReservationModal || document);
     let createReservationReturnFocus = null;
+    let suppressClientMenuOnFocus = false;
 
     if (clientSearch && clientIdInput && clientPicker && clientMenu) {
         const clientOptions = $$('[data-client-option]', clientMenu);
@@ -1528,6 +1529,13 @@
 
         clientSearch.addEventListener('focus', () => {
             filterClientOptions();
+            /* Al abrir el modal el foco aterriza en este campo: no por eso
+               debe desplegarse la lista de clientes. Solo se abre cuando el
+               usuario hace clic o escribe. */
+            if (suppressClientMenuOnFocus) {
+                suppressClientMenuOnFocus = false;
+                return;
+            }
             openClientMenu();
         });
         clientSearch.addEventListener('input', () => {
@@ -1577,7 +1585,11 @@
         document.body.style.overflow = 'hidden';
         window.requestAnimationFrame(() => {
             const firstField = $('input[name="customer_name"]', createReservationDialog || document);
-            if (firstField) firstField.focus();
+            if (firstField) {
+                suppressClientMenuOnFocus = true;
+                firstField.focus();
+            }
+            window.setTimeout(() => { suppressClientMenuOnFocus = false; }, 0);
         });
     }
 

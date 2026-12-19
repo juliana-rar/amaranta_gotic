@@ -49,32 +49,6 @@
             </div>
         </div>
 
-        <section class="adm-calendar-side-card adm-calendar-mini" aria-label="Mini calendario">
-            <div class="adm-calendar-mini__head">
-                <strong>{{ ucfirst($monthStart->translatedFormat('F Y')) }}</strong>
-                <div>
-                    <a href="{{ $calendarUrl($previousQuery) }}" aria-label="Periodo anterior"><x-admin.icon name="chevron-left" :size="14" /></a>
-                    <a href="{{ $calendarUrl($nextQuery) }}" aria-label="Periodo siguiente"><x-admin.icon name="chevron-right" :size="14" /></a>
-                </div>
-            </div>
-            <div class="adm-calendar-mini__grid adm-calendar-mini__weekdays">
-                @foreach(['L', 'M', 'X', 'J', 'V', 'S', 'D'] as $dayName)
-                    <span>{{ $dayName }}</span>
-                @endforeach
-            </div>
-            <div class="adm-calendar-mini__grid">
-                @foreach($miniDays as $miniDay)
-                    @php($miniDateKey = $miniDay['date']->toDateString())
-                    @if($selectedView === 'mes' && $miniDay['in_month'])
-                        <a href="#cal-day-{{ $miniDateKey }}" data-today="{{ $miniDay['is_today'] ? 'true' : 'false' }}">{{ $miniDay['date']->format('j') }}</a>
-                    @else
-                        @php($miniQuery = $selectedView === 'mes' ? ['vista' => 'mes', 'mes' => $miniDay['date']->format('Y-m')] : ['vista' => $selectedView, 'fecha' => $miniDateKey])
-                        <a href="{{ route('admin.calendar', array_filter(array_merge($miniQuery, ['estado' => $selectedStatus, 'ocasion' => $selectedOccasion, 'origen' => $selectedOrigin]))) }}" data-outside="{{ $miniDay['in_month'] ? 'false' : 'true' }}" data-today="{{ $miniDay['is_today'] ? 'true' : 'false' }}">{{ $miniDay['date']->format('j') }}</a>
-                    @endif
-                @endforeach
-            </div>
-        </section>
-
         <section class="adm-calendar-side-card">
             <h2>Estados</h2>
             <nav class="adm-calendar-side-links" aria-label="Filtrar calendario por estado">
@@ -421,11 +395,37 @@
         <div class="adm-table-scroll adm-reservations-table-scroll">
             @if($reservations->isNotEmpty())
                 <table class="adm-table adm-reservations-table">
-                    <thead><tr><th class="adm-reservations-table__created-head">Fecha de creación</th><th>Estado</th><th>Hora / personas</th><th class="adm-reservations-table__day-head">Día reservado</th><th>Cliente</th><th>Teléfono</th><th>Ocasión</th><th>Origen</th><th>Observaciones</th></tr></thead>
+                    <thead><tr><th>Cliente</th><th>Hora / personas</th><th>Estado</th><th>Origen</th><th>Ocasión</th><th class="adm-reservations-table__day-head">Día reservado</th><th class="adm-reservations-table__created-head">Fecha de creación</th><th>Observaciones</th></tr></thead>
                     <tbody>
                     @foreach($reservations as $reservation)
                         <tr id="reserva-{{ $reservation->id }}" class="adm-reservations-table__row" data-status="{{ $reservation->status }}" data-reservations-row data-date="{{ $reservation->date->toDateString() }}" data-time="{{ substr((string) $reservation->time, 0, 5) }}" data-client="{{ $reservation->customer_name }} {{ $reservation->phone }} {{ $reservation->client?->email }}">
-                            <td data-label="Creación"><time class="adm-reservations-table__created" @if($reservation->created_at) datetime="{{ $reservation->created_at->toIso8601String() }}" @endif><strong>{{ $reservation->created_at?->format('d/m/Y') ?? '—' }}</strong><small>{{ $reservation->created_at?->format('H:i') }}</small></time></td>
+                            <td class="adm-reservations-table__customer-cell" data-label="Cliente">
+                                <a href="#reserva-{{ $reservation->id }}" class="adm-reservations-table__customer"
+                                   data-reservation-open
+                                   data-reservation-name="{{ $reservation->customer_name }}"
+                                   data-reservation-phone="{{ $reservation->phone }}"
+                                   data-reservation-date="{{ $reservation->date->translatedFormat('l, j \\d\\e F') }}"
+                                   data-reservation-date-value="{{ $reservation->date->format('Y-m-d') }}"
+                                   data-reservation-time="{{ substr((string) $reservation->time, 0, 5) }}"
+                                   data-reservation-party="{{ $reservation->party_size }}"
+                                   data-reservation-children="{{ $reservation->children_count }}"
+                                   data-reservation-high-chairs="{{ $reservation->high_chair_count }}"
+                                   data-reservation-comments="{{ $reservation->comments }}"
+                                   data-reservation-occasion="{{ $reservation->occasion }}"
+                                   data-reservation-occasion-label="{{ $occasionLabels[$reservation->occasion] ?? '' }}"
+                                   data-reservation-origin="{{ $reservation->origin_id }}"
+                                   data-reservation-origin-label="{{ $reservation->origin?->name }}"
+                                   data-reservation-status="{{ $reservation->status }}"
+                                   data-reservation-update-url="{{ route('admin.calendar.reservations.update', $reservation) }}"
+                                   data-reservation-status-url="{{ route('admin.calendar.reservations.status', $reservation) }}"
+                                   data-reservation-delete-url="{{ route('admin.calendar.reservations.destroy', $reservation) }}"
+                                   aria-haspopup="dialog" title="Abrir reserva de {{ $reservation->customer_name }}">
+                                    {{ $reservation->customer_name }}
+                                </a>
+                                @if($reservation->client?->email)<span class="adm-reservations-table__contact-detail adm-reservations-table__email" title="{{ $reservation->client->email }}">{{ $reservation->client->email }}</span>@endif
+                                @if($reservation->phone)<a class="adm-reservations-table__contact-detail adm-reservations-table__phone" href="tel:{{ preg_replace('/[^+\d]/', '', $reservation->phone) }}" title="Llamar a {{ $reservation->customer_name }}">{{ $reservation->phone }}</a>@else<span class="adm-reservations-table__contact-detail adm-reservations-table__muted">Sin teléfono</span>@endif
+                            </td>
+                            <td class="adm-reservations-table__when-cell" data-label="Hora / personas"><span class="adm-reservations-table__when"><span class="adm-reservations-table__time">{{ substr((string) $reservation->time, 0, 5) }}</span><span class="adm-reservations-table__party">{{ $reservation->party_size }} <small>pers.</small></span></span></td>
                             <td data-label="Estado">
                                 <form class="adm-reservations-status-form" method="POST" action="{{ route('admin.calendar.reservations.status', $reservation) }}" data-reservation-status-form>
                                     @csrf
@@ -450,36 +450,10 @@
                                     <noscript><button class="adm-btn" type="submit" data-variant="secondary">Guardar</button></noscript>
                                 </form>
                             </td>
-                            <td class="adm-reservations-table__when-cell" data-label="Hora / personas"><span class="adm-reservations-table__when"><span class="adm-reservations-table__time">{{ substr((string) $reservation->time, 0, 5) }}</span><span class="adm-reservations-table__party">{{ $reservation->party_size }} <small>pers.</small></span></span></td>
-                            <td data-label="Día"><span class="adm-reservations-table__date"><strong @if($loop->first || $reservations->get($loop->index - 1)?->date?->toDateString() !== $reservation->date->toDateString()) id="agenda-{{ $reservation->date->toDateString() }}" @endif>{{ $reservation->date->format('d/m/Y') }}</strong><small>{{ ucfirst(day_names()[$reservation->date->dayOfWeekIso - 1]) }}</small></span></td>
-                            <td data-label="Cliente">
-                                <a href="#reserva-{{ $reservation->id }}" class="adm-reservations-table__customer"
-                                   data-reservation-open
-                                   data-reservation-name="{{ $reservation->customer_name }}"
-                                   data-reservation-phone="{{ $reservation->phone }}"
-                                   data-reservation-date="{{ $reservation->date->translatedFormat('l, j \\d\\e F') }}"
-                                   data-reservation-date-value="{{ $reservation->date->format('Y-m-d') }}"
-                                   data-reservation-time="{{ substr((string) $reservation->time, 0, 5) }}"
-                                   data-reservation-party="{{ $reservation->party_size }}"
-                                   data-reservation-children="{{ $reservation->children_count }}"
-                                   data-reservation-high-chairs="{{ $reservation->high_chair_count }}"
-                                   data-reservation-comments="{{ $reservation->comments }}"
-                                   data-reservation-occasion="{{ $reservation->occasion }}"
-                                   data-reservation-occasion-label="{{ $occasionLabels[$reservation->occasion] ?? '' }}"
-                                   data-reservation-origin="{{ $reservation->origin_id }}"
-                                   data-reservation-origin-label="{{ $reservation->origin?->name }}"
-                                   data-reservation-status="{{ $reservation->status }}"
-                                   data-reservation-update-url="{{ route('admin.calendar.reservations.update', $reservation) }}"
-                                   data-reservation-status-url="{{ route('admin.calendar.reservations.status', $reservation) }}"
-                                   data-reservation-delete-url="{{ route('admin.calendar.reservations.destroy', $reservation) }}"
-                                   aria-haspopup="dialog" title="Abrir reserva de {{ $reservation->customer_name }}">
-                                    {{ $reservation->customer_name }}
-                                </a>
-                                @if($reservation->client?->email)<span class="adm-reservations-table__contact-detail adm-reservations-table__email" title="{{ $reservation->client->email }}">{{ $reservation->client->email }}</span>@endif
-                            </td>
-                            <td class="adm-reservations-table__phone-cell" data-label="Teléfono">@if($reservation->phone)<a class="adm-reservations-table__phone" href="tel:{{ preg_replace('/[^+\d]/', '', $reservation->phone) }}" title="Llamar a {{ $reservation->customer_name }}">{{ $reservation->phone }}</a>@else<span class="adm-reservations-table__muted">—</span>@endif</td>
-                            <td data-label="Ocasión">@if($reservation->occasion)<span class="adm-reservations-table__occasion" data-occasion="{{ $reservation->occasion }}">{{ $occasionLabels[$reservation->occasion] ?? 'Evento' }}</span>@else<span class="adm-reservations-table__muted">—</span>@endif</td>
                             <td data-label="Origen">@if($reservation->origin)<span class="adm-reservations-table__origin" style="--origin-color: {{ $reservation->origin->color }}"><i aria-hidden="true"></i>{{ $reservation->origin->name }}</span>@else<span class="adm-reservations-table__muted">—</span>@endif</td>
+                            <td data-label="Ocasión">@if($reservation->occasion)<span class="adm-reservations-table__occasion" data-occasion="{{ $reservation->occasion }}">{{ $occasionLabels[$reservation->occasion] ?? 'Evento' }}</span>@else<span class="adm-reservations-table__muted">—</span>@endif</td>
+                            <td data-label="Día"><span class="adm-reservations-table__date"><strong @if($loop->first || $reservations->get($loop->index - 1)?->date?->toDateString() !== $reservation->date->toDateString()) id="agenda-{{ $reservation->date->toDateString() }}" @endif>{{ $reservation->date->format('d/m/Y') }}</strong><small>{{ ucfirst(day_names()[$reservation->date->dayOfWeekIso - 1]) }}</small></span></td>
+                            <td data-label="Creación"><time class="adm-reservations-table__created" @if($reservation->created_at) datetime="{{ $reservation->created_at->toIso8601String() }}" @endif><strong>{{ $reservation->created_at?->format('d/m/Y') ?? '—' }}</strong><small>{{ $reservation->created_at?->format('H:i') }}</small></time></td>
                             <td data-label="Observaciones">
                                 <form class="adm-reservation-notes" method="POST" action="{{ route('admin.calendar.reservations.notes', $reservation) }}" data-notes-form>
                                     @csrf
@@ -492,7 +466,7 @@
                             </td>
                         </tr>
                     @endforeach
-                    <tr data-reservations-empty hidden><td colspan="9">No hay reservas que coincidan con esos filtros.</td></tr>
+                    <tr data-reservations-empty hidden><td colspan="8">No hay reservas que coincidan con esos filtros.</td></tr>
                     </tbody>
                 </table>
             @else

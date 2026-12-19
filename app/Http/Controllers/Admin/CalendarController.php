@@ -86,17 +86,6 @@ class CalendarController extends Controller
             ];
         }
 
-        $miniStart = $monthStart->copy()->startOfWeek(Carbon::MONDAY);
-        $miniEnd = $monthEnd->copy()->endOfWeek(Carbon::SUNDAY);
-        $miniDays = [];
-        for ($day = $miniStart->copy(); $day->lte($miniEnd); $day->addDay()) {
-            $miniDays[] = [
-                'date' => $day->copy(),
-                'in_month' => $day->month === $monthStart->month && $day->year === $monthStart->year,
-                'is_today' => $day->isToday(),
-            ];
-        }
-
         $periodQuery = $selectedView === 'mes'
             ? ['vista' => 'mes', 'mes' => $anchorDate->format('Y-m')]
             : ['vista' => $selectedView, 'fecha' => $anchorDate->toDateString()];
@@ -144,7 +133,6 @@ class CalendarController extends Controller
             'monthEnd' => $monthEnd,
             'anchorDate' => $anchorDate,
             'days' => $days,
-            'miniDays' => $miniDays,
             'byDay' => $byDay,
             'reservations' => $reservations,
             'clients' => Client::orderBy('name')->get(['id', 'name', 'phone', 'email']),

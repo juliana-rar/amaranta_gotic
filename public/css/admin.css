@@ -1329,14 +1329,13 @@ body[data-sidebar="expanded"] .adm-user__meta {
 
 .adm-reservations-table { min-width: 1344px; table-layout: fixed; }
 .adm-reservations-table th { padding: 10px 15px; font-size: 9px; letter-spacing: .1em; }
-.adm-reservations-table th:nth-child(1) { width: 92px; }
-.adm-reservations-table th:nth-child(2) { width: 145px; }
-.adm-reservations-table th:nth-child(3) { width: 162px; }
-.adm-reservations-table th:nth-child(4) { width: 125px; }
-.adm-reservations-table th:nth-child(5) { width: 250px; }
-.adm-reservations-table th:nth-child(6) { width: 130px; }
-.adm-reservations-table th:nth-child(7) { width: 177px; }
-.adm-reservations-table th:nth-child(8) { width: 263px; }
+.adm-reservations-table th:nth-child(1) { width: 260px; }
+.adm-reservations-table th:nth-child(2) { width: 172px; }
+.adm-reservations-table th:nth-child(3) { width: 150px; }
+.adm-reservations-table th:nth-child(4) { width: 172px; }
+.adm-reservations-table th:nth-child(5) { width: 150px; }
+.adm-reservations-table th:nth-child(6) { width: 125px; }
+.adm-reservations-table th:nth-child(7) { width: 96px; }
 /* `.adm-table th` impone `white-space: nowrap` con más especificidad:
    aquí se recupera el salto de línea para que las cabeceras largas no
    invadan la columna contigua. */
@@ -1357,15 +1356,15 @@ body[data-sidebar="expanded"] .adm-user__meta {
 .adm-reservations-table__created small { color: var(--adm-faint); font-size: 9px; }
 .adm-reservations-table__date strong { color: var(--adm-text-2); font-size: 11.5px; font-weight: 650; white-space: nowrap; }
 .adm-reservations-table__date small { color: var(--adm-faint); font-size: 10px; }
-.adm-reservations-table th:nth-child(3),
+.adm-reservations-table th:nth-child(2),
 .adm-reservations-table__when-cell { border-right: 1px solid var(--adm-line); }
 .adm-reservations-table__when-cell .adm-reservations-table__when { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
 .adm-reservations-table__time { display: inline-flex; min-width: 70px; justify-content: center; padding: 5px 10px; border: 1px solid var(--adm-line-strong); border-radius: 8px; background: rgba(0,0,0,.2); color: var(--adm-accent-2); font-size: 16px; font-weight: 700; letter-spacing: .01em; font-variant-numeric: tabular-nums; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
 .adm-reservations-table__customer { display: block; max-width: 100%; overflow: hidden; color: var(--adm-text-2); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .adm-reservations-table__customer:hover { color: var(--adm-accent-2); }
 .adm-reservations-table__contact-detail { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.adm-reservations-table__phone-cell { overflow: hidden; }
-.adm-reservations-table__phone { display: inline-block; max-width: 100%; overflow: hidden; color: var(--adm-text-2); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; transition: color .16s ease; }
+.adm-reservations-table__customer-cell { overflow: hidden; }
+.adm-reservations-table__phone { display: block; max-width: 100%; overflow: hidden; color: var(--adm-text-2); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; transition: color .16s ease; }
 .adm-reservations-table__phone:hover { color: var(--adm-accent-2); text-decoration: underline; }
 .adm-reservations-table__email { display: block; max-width: 100%; overflow: hidden; color: var(--adm-muted); font-size: 10.5px; text-overflow: ellipsis; white-space: nowrap; }
 .adm-reservations-table__party { display: inline-flex; align-items: baseline; gap: 4px; color: var(--adm-text-2); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -1387,12 +1386,12 @@ body[data-sidebar="expanded"] .adm-user__meta {
 .adm-reservations-table tbody .adm-reservations-table__row[data-status="confirmada"]:hover { background: rgba(126,197,154,.18); }
 .adm-reservations-table tbody .adm-reservations-table__row[data-status="cancelada"]:hover { background: rgba(232,131,115,.18); }
 .adm-reservations-table tbody .adm-reservations-table__row[data-status="completada"]:hover { background: rgba(138,180,224,.18); }
-.adm-reservations-table__row[data-status="pendiente"] > td:nth-child(2) { border-left: 3px solid var(--adm-warning); }
-.adm-reservations-table__row[data-status="confirmada"] > td:nth-child(2) { border-left: 3px solid var(--adm-success); }
-.adm-reservations-table__row[data-status="cancelada"] > td:nth-child(2) { border-left: 3px solid var(--adm-danger); }
-.adm-reservations-table__row[data-status="completada"] > td:nth-child(2) { border-left: 3px solid var(--adm-info); }
+.adm-reservations-table__row[data-status="pendiente"] > td:nth-child(3) { border-left: 3px solid var(--adm-warning); }
+.adm-reservations-table__row[data-status="confirmada"] > td:nth-child(3) { border-left: 3px solid var(--adm-success); }
+.adm-reservations-table__row[data-status="cancelada"] > td:nth-child(3) { border-left: 3px solid var(--adm-danger); }
+.adm-reservations-table__row[data-status="completada"] > td:nth-child(3) { border-left: 3px solid var(--adm-info); }
 .adm-reservations-table__row > td:first-child { padding-inline: 12px 9px; }
-.adm-reservations-table__row > td:nth-child(2) { padding-left: 12px; }
+.adm-reservations-table__row > td:nth-child(3) { padding-left: 12px; }
 .adm-reservations-status-form { display: inline-flex; min-width: 0; align-items: center; }
 .adm-reservations-status { position: relative; display: inline-flex; min-width: 134px; }
 .adm-reservations-status__trigger { display: inline-flex; width: 100%; min-height: 34px; align-items: center; gap: 9px; padding: 0 10px; border: 1px solid var(--adm-line-strong); border-radius: 10px; background: linear-gradient(180deg, var(--adm-surface-2), var(--adm-surface)); color: var(--adm-text-2); font: 600 11px/1 var(--adm-sans); text-align: left; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 2px 5px rgba(0,0,0,.12); transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
@@ -1473,21 +1472,37 @@ html[data-admin-theme="light"] .adm-reservations-filters input { color-scheme: l
 .adm-reservations-filters__count { min-width: 66px; padding-bottom: 8px; color: var(--adm-muted); font-size: 10px; text-align: right; white-space: nowrap; }
 .adm-reservations-table tbody tr[data-reservations-empty] td { padding: 26px 15px; color: var(--adm-muted); text-align: center; }
 .adm-calendar-main input[type="date"],
+.adm-calendar-main input[type="time"],
 .adm-reservation-modal input[type="date"],
+.adm-reservation-modal input[type="time"],
 .adm-create-reservation input[type="date"],
-.adm-reservations-filters input[type="date"] { color-scheme: dark; accent-color: var(--adm-accent); font-variant-numeric: tabular-nums; cursor: pointer; }
+.adm-create-reservation input[type="time"],
+.adm-reservations-filters input[type="date"],
+.adm-reservations-filters input[type="time"] { color-scheme: dark; accent-color: var(--adm-accent); font-variant-numeric: tabular-nums; cursor: pointer; }
 .adm-calendar-main input[type="date"]::-webkit-calendar-picker-indicator,
+.adm-calendar-main input[type="time"]::-webkit-calendar-picker-indicator,
 .adm-reservation-modal input[type="date"]::-webkit-calendar-picker-indicator,
+.adm-reservation-modal input[type="time"]::-webkit-calendar-picker-indicator,
 .adm-create-reservation input[type="date"]::-webkit-calendar-picker-indicator,
-.adm-reservations-filters input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .76; transition: opacity .18s ease, transform .18s ease; }
+.adm-create-reservation input[type="time"]::-webkit-calendar-picker-indicator,
+.adm-reservations-filters input[type="date"]::-webkit-calendar-picker-indicator,
+.adm-reservations-filters input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .76; transition: opacity .18s ease, transform .18s ease; }
 .adm-calendar-main input[type="date"]:hover::-webkit-calendar-picker-indicator,
+.adm-calendar-main input[type="time"]:hover::-webkit-calendar-picker-indicator,
 .adm-reservation-modal input[type="date"]:hover::-webkit-calendar-picker-indicator,
+.adm-reservation-modal input[type="time"]:hover::-webkit-calendar-picker-indicator,
 .adm-create-reservation input[type="date"]:hover::-webkit-calendar-picker-indicator,
-.adm-reservations-filters input[type="date"]:hover::-webkit-calendar-picker-indicator { opacity: 1; transform: scale(1.08); }
+.adm-create-reservation input[type="time"]:hover::-webkit-calendar-picker-indicator,
+.adm-reservations-filters input[type="date"]:hover::-webkit-calendar-picker-indicator,
+.adm-reservations-filters input[type="time"]:hover::-webkit-calendar-picker-indicator { opacity: 1; transform: scale(1.08); }
 html[data-admin-theme="light"] .adm-calendar-main input[type="date"],
+html[data-admin-theme="light"] .adm-calendar-main input[type="time"],
 html[data-admin-theme="light"] .adm-reservation-modal input[type="date"],
+html[data-admin-theme="light"] .adm-reservation-modal input[type="time"],
 html[data-admin-theme="light"] .adm-create-reservation input[type="date"],
-html[data-admin-theme="light"] .adm-reservations-filters input[type="date"] { color-scheme: light; }
+html[data-admin-theme="light"] .adm-create-reservation input[type="time"],
+html[data-admin-theme="light"] .adm-reservations-filters input[type="date"],
+html[data-admin-theme="light"] .adm-reservations-filters input[type="time"] { color-scheme: light; }
 @media (max-width: 900px) {
     .adm-reservations-filters { justify-content: flex-start; width: 100%; }
     .adm-reservations-filters > label,
@@ -1509,14 +1524,14 @@ html[data-admin-theme="light"] .adm-reservations-filters input[type="date"] { co
 .adm-reservations-table-scroll { container-type: inline-size; }
 @container (max-width: 1343px) {
     .adm-reservations-table { width: 100%; min-width: 900px; }
-    .adm-reservations-table th:nth-child(1) { width: 8.33%; }
-    .adm-reservations-table th:nth-child(2) { width: 16.67%; }
-    .adm-reservations-table th:nth-child(3) { width: 15.04%; }
-    .adm-reservations-table th:nth-child(4) { width: 9.5%; }
-    .adm-reservations-table th:nth-child(5) { width: 10.82%; }
-    .adm-reservations-table th:nth-child(6) { width: 9.2%; }
-    .adm-reservations-table th:nth-child(7) { width: 10.28%; }
-    .adm-reservations-table th:nth-child(8) { width: 20.16%; }
+    .adm-reservations-table th:nth-child(1) { width: 18%; }
+    .adm-reservations-table th:nth-child(2) { width: 13%; }
+    .adm-reservations-table th:nth-child(3) { width: 13%; }
+    .adm-reservations-table th:nth-child(4) { width: 12%; }
+    .adm-reservations-table th:nth-child(5) { width: 11%; }
+    .adm-reservations-table th:nth-child(6) { width: 10%; }
+    .adm-reservations-table th:nth-child(7) { width: 8%; }
+    .adm-reservations-table th:nth-child(8) { width: 15%; }
     .adm-reservations-table th,
     .adm-reservations-table td { padding-inline: 10px; }
     .adm-reservations-status { min-width: 0; }
@@ -1548,7 +1563,7 @@ html[data-admin-theme="light"] .adm-reservations-filters input[type="date"] { co
     .adm-reservations-table__row[data-status="confirmada"] { border-left-color: var(--adm-success); }
     .adm-reservations-table__row[data-status="cancelada"] { border-left-color: var(--adm-danger); }
     .adm-reservations-table__row[data-status="completada"] { border-left-color: var(--adm-info); }
-    .adm-reservations-table__row[data-status] > td:nth-child(2) { border-left: 0; }
+    .adm-reservations-table__row[data-status] > td:nth-child(3) { border-left: 0; }
     .adm-reservations-table td {
         display: grid;
         grid-template-columns: 96px minmax(0, 1fr);
@@ -1558,7 +1573,7 @@ html[data-admin-theme="light"] .adm-reservations-filters input[type="date"] { co
         border: 0;
     }
     .adm-reservations-table__row > td:first-child,
-    .adm-reservations-table__row > td:nth-child(2) { padding: 4px 0; border: 0; }
+    .adm-reservations-table__row > td:nth-child(3) { padding: 4px 0; border: 0; }
     .adm-reservations-table td::before {
         content: attr(data-label);
         padding-top: 4px;
@@ -2388,17 +2403,6 @@ html[data-admin-theme="light"] .adm-reservations-filters input[type="date"] { co
 .adm-notif__empty { padding: 16px 8px; color: var(--adm-faint); font-size: 11.5px; text-align: center; }
 .adm-calendar-side-card { padding: 14px; border: 1px solid var(--adm-line); border-radius: 14px; background: var(--adm-surface); box-shadow: var(--adm-shadow); }
 .adm-calendar-side-card h2 { margin-bottom: 12px; color: var(--adm-muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.adm-calendar-mini__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.adm-calendar-mini__head strong { color: var(--adm-text-2); font-size: 12px; font-weight: 600; }
-.adm-calendar-mini__head > div { display: flex; gap: 3px; }
-.adm-calendar-mini__head a { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; color: var(--adm-muted); }
-.adm-calendar-mini__head a:hover { background: var(--adm-accent-soft); color: var(--adm-accent-2); }
-.adm-calendar-mini__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px 1px; }
-.adm-calendar-mini__grid > * { display: grid; place-items: center; min-width: 0; aspect-ratio: 1; border-radius: 50%; color: var(--adm-text-2); font-size: 10px; }
-.adm-calendar-mini__weekdays > span { color: var(--adm-faint); font-size: 9px; font-weight: 600; }
-.adm-calendar-mini__grid a:hover { background: var(--adm-accent-soft); color: var(--adm-accent-2); }
-.adm-calendar-mini__grid a[data-outside="true"] { color: var(--adm-faint); opacity: .65; }
-.adm-calendar-mini__grid a[data-today="true"] { background: var(--adm-accent); color: #fff; font-weight: 700; }
 .adm-calendar-side-links { display: flex; flex-direction: column; gap: 3px; }
 .adm-calendar-side-links a { display: flex; align-items: center; gap: 9px; min-height: 31px; padding: 5px 8px; border-radius: 8px; color: var(--adm-muted); font-size: 11px; }
 .adm-calendar-side-links a:hover,
@@ -2726,10 +2730,10 @@ html[data-admin-theme="light"] .adm-menu-item:hover,
 html[data-admin-theme="light"] .adm-notif:hover { background: rgba(67, 51, 35, .055); }
 html[data-admin-theme="light"] .adm-input,
 html[data-admin-theme="light"] .adm-textarea,
-html[data-admin-theme="light"] .adm-select { background: rgba(255,255,255,.8); }
+html[data-admin-theme="light"] .adm-select { background-color: rgba(255,255,255,.8); }
 html[data-admin-theme="light"] .adm-input:focus,
 html[data-admin-theme="light"] .adm-textarea:focus,
-html[data-admin-theme="light"] .adm-select:focus { background: #fff; }
+html[data-admin-theme="light"] .adm-select:focus { background-color: #fff; }
 html[data-admin-theme="light"] .adm-table tbody tr:hover { background: rgba(67, 51, 35, .025); }
 html[data-admin-theme="light"] .adm-reservations-table__time { background: rgba(67, 51, 35, .06); }
 html[data-admin-theme="light"] .adm-cal__day[data-outside="true"],
@@ -2783,9 +2787,8 @@ html[data-admin-theme="light"] .adm-nav__item::after { background: #fffdfa; colo
     .adm-calendar-create { grid-column: 1 / -1; width: 100%; min-height: 58px; }
     .adm-notif { grid-column: 1 / -1; }
     .adm-notif__panel { position: fixed; top: auto; right: 12px; bottom: 12px; left: 12px; max-height: 60vh; overflow-y: auto; }
-    .adm-calendar-sidebar > .adm-calendar-side-card:not(.adm-calendar-mini) { grid-column: auto; min-width: 0; padding: 11px 9px; }
-    .adm-calendar-sidebar > .adm-calendar-side-card:not(.adm-calendar-mini) h2 { margin-bottom: 8px; font-size: 9px; }
-    .adm-calendar-mini { display: none; }
+    .adm-calendar-sidebar > .adm-calendar-side-card { grid-column: auto; min-width: 0; padding: 11px 9px; }
+    .adm-calendar-sidebar > .adm-calendar-side-card h2 { margin-bottom: 8px; font-size: 9px; }
     .adm-calendar-side-links a,
     .adm-calendar-side-tags a { gap: 5px; min-height: 29px; padding-inline: 5px; font-size: 9.5px; }
     .adm-calendar-side-links a span,

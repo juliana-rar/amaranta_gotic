@@ -76,7 +76,7 @@ class User extends Authenticatable
             'dashboard' => 'admin.dashboard', 'calendar' => 'admin.calendar', 'clients' => 'admin.clients',
             'dishes' => 'admin.dishes', 'gallery' => 'admin.gallery', 'testimonials' => 'admin.testimonials',
             'hours' => 'admin.hours', 'profile' => 'admin.profile', 'content' => 'admin.content',
-            'texts' => 'admin.texts', 'users' => 'admin.settings',
+            'texts' => 'admin.texts', 'users' => 'admin.users.index',
         ] as $permission => $route) {
             if ($this->canAccess($permission)) return $route;
         }

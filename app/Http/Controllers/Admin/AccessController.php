@@ -17,10 +17,33 @@ class AccessController extends Controller
 {
     public function settings(): View
     {
-        return view('admin.settings', [
-            'roles' => AdminRole::withCount('users')->orderBy('name')->get(),
-            'users' => User::with('adminRole')->orderBy('name')->get(),
-            'permissions' => AdminPermissionCatalog::options(),
+        return view('admin.settings');
+    }
+
+    /**
+     * Página dedicada de usuarios y roles: personas con acceso, roles
+     * disponibles, matriz de permisos y formularios de alta.
+     */
+    public function users(): View
+    {
+        $permissions = AdminPermissionCatalog::options();
+        $roles = AdminRole::withCount('users')
+            ->with(['users' => fn ($query) => $query->orderBy('name')])
+            ->orderByDesc('is_system')
+            ->orderBy('name')
+            ->get();
+        $users = User::with('adminRole')->orderBy('name')->get();
+
+        return view('admin.users', [
+            'roles' => $roles,
+            'users' => $users,
+            'permissions' => $permissions,
+            'stats' => [
+                'users' => $users->count(),
+                'roles' => $roles->count(),
+                'sections' => count($permissions),
+                'systemRoles' => $roles->where('is_system', true)->count(),
+            ],
         ]);
     }
 

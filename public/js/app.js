@@ -83,6 +83,31 @@ if ('IntersectionObserver' in window) {
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Revelado por palabra de la sección "historia" (.origin): cada texto se
+   reparte en máscaras `.w > .wi` y cada palabra sube con su propio retardo
+   cuando el bloque entra en pantalla. Sin JS (o con movimiento reducido)
+   los bloques entran completos con el fade del propio CSS. */
+if (!prefersReducedMotion) {
+    document.querySelectorAll('.origin__content').forEach((content) => {
+        content.querySelectorAll('h2, p').forEach((block) => {
+            const words = block.textContent.trim().split(/\s+/);
+            if (words.length < 2) return;
+            block.textContent = '';
+            words.forEach((word, index) => {
+                const mask = document.createElement('span');
+                mask.className = 'w';
+                const inner = document.createElement('span');
+                inner.className = 'wi';
+                inner.textContent = word;
+                inner.style.setProperty('--wd', `${Math.min(index * 65, 780)}ms`);
+                mask.appendChild(inner);
+                block.append(mask, document.createTextNode(' '));
+            });
+        });
+        content.classList.add('is-split');
+    });
+}
+
 document.querySelectorAll('.carousel').forEach((carousel) => {
     const slides = [...carousel.querySelectorAll('.carousel__slide')];
     const dots = [...carousel.querySelectorAll('.carousel__dot')];

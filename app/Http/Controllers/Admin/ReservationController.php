@@ -84,6 +84,7 @@ class ReservationController extends Controller
             'children_count' => 'required|integer|min:0|max:100',
             'high_chair_count' => 'required|integer|min:0|max:100',
             'occasion' => 'nullable|in:cumpleanos,aniversario,cena_empresa,celebracion,comunion,otro',
+            'origin_id' => 'nullable|integer|exists:reservation_origins,id',
             'comments' => 'nullable|string|max:2000',
         ]);
 
@@ -138,6 +139,7 @@ class ReservationController extends Controller
             'high_chair_count' => 'required|integer|min:0|max:100',
             'status' => 'required|in:pendiente,confirmada,cancelada,completada',
             'occasion' => 'nullable|in:cumpleanos,aniversario,cena_empresa,celebracion,comunion,otro',
+            'origin_id' => 'nullable|integer|exists:reservation_origins,id',
             'comments' => 'nullable|string|max:2000',
         ]);
 

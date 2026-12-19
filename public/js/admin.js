@@ -393,7 +393,7 @@
                     if (textarea) return cleanText(textarea.value);
                     const current = $('[data-status-current]', cell);
                     if (current) return cleanText(current.textContent);
-                    const parts = $$('strong, small, a, .adm-reservations-table__time, .adm-reservations-table__party, .adm-reservations-table__email, .adm-reservations-table__occasion', cell);
+                    const parts = $$('strong, small, a, .adm-reservations-table__time, .adm-reservations-table__party, .adm-reservations-table__email, .adm-reservations-table__occasion, .adm-reservations-table__origin', cell);
                     const text = parts.length
                         ? parts.map((part) => cleanText(part.textContent)).filter(Boolean).join(' · ')
                         : cleanText(cell.textContent);
@@ -861,6 +861,8 @@
     const reservationCallLink = $('[data-reservation-call]', reservationModal || document);
     const reservationOccasionRow = $('[data-reservation-occasion-row]', reservationModal || document);
     const reservationOccasionLabel = $('[data-reservation-occasion-label]', reservationModal || document);
+    const reservationOriginRow = $('[data-reservation-origin-row]', reservationModal || document);
+    const reservationOriginLabel = $('[data-reservation-origin-label]', reservationModal || document);
     let reservationModalReturnFocus = null;
     let reservationModalAnchorPosition = null;
 
@@ -871,10 +873,28 @@
         if (reservationDeleteForm) reservationDeleteForm.hidden = editing;
         if (reservationModalDialog) {
             if (editing) {
-                const top = Math.max(12, reservationModalAnchorPosition?.top ?? 12);
+                /* El formulario de edición es más alto que la vista de detalle.
+                   Si el ancla (el chip de la reserva) está baja en pantalla, el
+                   espacio por debajo no basta y hay que hacer scroll para llegar
+                   a "Guardar cambios"/"Cancelar". Se mide el contenido real y el
+                   diálogo sube lo justo para que todo el modal entre de un
+                   vistazo; solo se mueve cuando hace falta. */
+                const anchorTop = Math.max(12, reservationModalAnchorPosition?.top ?? 12);
+                /* Se mide con max-height liberado para conocer la altura real
+                   del contenido (si no, scrollHeight devolvería la altura
+                   visible actual y la cuenta saldría corta). */
+                const previousMaxHeight = reservationModalDialog.style.maxHeight;
+                reservationModalDialog.style.maxHeight = 'none';
+                const needed = reservationModalDialog.offsetHeight;
+                reservationModalDialog.style.maxHeight = previousMaxHeight;
+                const top = Math.max(12, Math.min(anchorTop, window.innerHeight - needed - 12));
+                reservationModalDialog.style.top = `${top}px`;
                 reservationModalDialog.style.maxHeight = `calc(100vh - ${top + 12}px)`;
             } else {
                 reservationModalDialog.style.maxHeight = '';
+                if (reservationModalAnchorPosition) {
+                    reservationModalDialog.style.top = `${reservationModalAnchorPosition.top}px`;
+                }
             }
         }
     }
@@ -975,6 +995,7 @@
                     high_chair_count: get('reservationHighChairs'),
                     status: get('reservationStatus'),
                     occasion: get('reservationOccasion'),
+                    origin_id: get('reservationOrigin'),
                     comments: get('reservationComments'),
                 };
                 field.value = values[key] ?? '';
@@ -984,6 +1005,11 @@
             const occasionLabel = get('reservationOccasionLabel');
             reservationOccasionRow.hidden = occasionLabel === '';
             reservationOccasionLabel.textContent = occasionLabel;
+        }
+        if (reservationOriginRow && reservationOriginLabel) {
+            const originLabel = get('reservationOriginLabel');
+            reservationOriginRow.hidden = originLabel === '';
+            reservationOriginLabel.textContent = originLabel;
         }
         if (reservationDeleteForm) reservationDeleteForm.action = get('reservationDeleteUrl');
         modalStatusLink = reservationLink;
@@ -1866,6 +1892,7 @@
             if (Number(reservation.children_count) > 0) extras.push(`Niños: ${reservation.children_count}`);
             if (Number(reservation.high_chair_count) > 0) extras.push(`Tronas: ${reservation.high_chair_count}`);
             if (reservation.occasion) extras.push(`Ocasión: ${occasionLabels[reservation.occasion] || reservation.occasion}`);
+            if (reservation.origin) extras.push(`Origen: ${reservation.origin}`);
             if (extras.length > 0) {
                 const extraLine = document.createElement('small');
                 extraLine.textContent = extras.join(' · ');
@@ -1918,6 +1945,21 @@
         }
         setText('[data-client-first]', formatClientDate(stats.first_date));
         setText('[data-client-last]', formatClientDate(stats.last_date));
+
+        // Canal por el que suele reservar este cliente.
+        const originPill = $('[data-client-origin-pill]', clientModal);
+        if (originPill) {
+            const origin = data.origin || null;
+            setText('[data-client-origin]', origin ? origin.name : 'Sin datos');
+            originPill.classList.toggle('is-empty', !origin);
+            originPill.style.setProperty('--origin-color', origin ? (origin.color || '#64748b') : 'transparent');
+            originPill.title = origin
+                ? `Reservó ${origin.total} de ${stats.total} veces por este canal (${origin.share}%)`
+                : 'Este cliente todavía no tiene reservas con origen registrado.';
+            const originDot = $('[data-client-origin-dot]', originPill);
+            if (originDot) originDot.hidden = !origin;
+        }
+
         setText('[data-client-history-count]', `${reservations.length} reserva${reservations.length === 1 ? '' : 's'}`);
         renderClientReservations(reservations);
         if (clientNotes) clientNotes.value = client.notes || '';

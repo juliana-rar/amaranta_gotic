@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             GallerySeeder::class,
             TestimonialSeeder::class,
             BusinessHourSeeder::class,
+            ReservationOriginSeeder::class,
             AdminUserSeeder::class,
         ]);
     }

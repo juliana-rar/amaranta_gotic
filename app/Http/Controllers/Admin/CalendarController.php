@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Reservation;
+use App\Models\ReservationOrigin;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -47,15 +48,26 @@ class CalendarController extends Controller
         $occasionParam = (string) $request->query('ocasion', '');
         $selectedOccasion = in_array($occasionParam, $occasionOptions, true) ? $occasionParam : '';
 
-        $periodReservations = Reservation::with('client:id,email')->where('date', '>=', $periodStart->toDateString())
+        // Origen/canal de la reserva: '' (todos), 'sin' o el id de un origen.
+        $origins = ReservationOrigin::orderBy('name')->get();
+        $originParam = (string) $request->query('origen', '');
+        $selectedOrigin = $originParam === 'sin'
+            ? 'sin'
+            : (ctype_digit($originParam) && $origins->contains('id', (int) $originParam) ? (int) $originParam : '');
+
+        $periodReservations = Reservation::with(['client:id,email', 'origin:id,name,color'])->where('date', '>=', $periodStart->toDateString())
             ->where('date', '<=', $periodEnd->toDateString())
             ->get();
         $monthStatusCounts = $periodReservations->countBy('status');
         $monthOccasionCounts = $periodReservations->filter(fn (Reservation $reservation) => $reservation->occasion !== null)->countBy('occasion');
+        $monthOriginCounts = $periodReservations->filter(fn (Reservation $reservation) => $reservation->origin_id !== null)->countBy('origin_id');
+        $noOriginCount = $periodReservations->whereNull('origin_id')->count();
 
         $reservations = $periodReservations
             ->when($selectedStatus !== '', fn ($items) => $items->where('status', $selectedStatus))
             ->when($selectedOccasion !== '', fn ($items) => $items->where('occasion', $selectedOccasion))
+            ->when($selectedOrigin === 'sin', fn ($items) => $items->whereNull('origin_id'))
+            ->when(is_int($selectedOrigin), fn ($items) => $items->where('origin_id', $selectedOrigin))
             ->sortBy([['date', 'asc'], ['time', 'asc']])->values();
 
         $byDay = $reservations->groupBy(fn (Reservation $reservation) => $reservation->date->toDateString());
@@ -153,6 +165,12 @@ class CalendarController extends Controller
             'occasionOptions' => $occasionOptions,
             'monthOccasionCounts' => $monthOccasionCounts,
             'monthStatusCounts' => $monthStatusCounts,
+            'origins' => $origins,
+            'activeOrigins' => $origins->where('is_active', true)->values(),
+            'selectedOrigin' => $selectedOrigin,
+            'monthOriginCounts' => $monthOriginCounts,
+            'noOriginCount' => $noOriginCount,
+            'defaultOriginId' => $origins->first(fn (ReservationOrigin $origin) => $origin->slug === 'telefono' && $origin->is_active)?->id,
             'allMonthCount' => $monthStatusCounts->sum(),
             'stats' => [
                 'total' => $reservations->count(),

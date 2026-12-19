@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ReservationConfirmation;
 use App\Models\Reservation;
+use App\Models\ReservationOrigin;
 use App\Models\Client;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -35,7 +36,7 @@ class ReservationController extends Controller
         ];
     }
 
-    public function create(Request $request): View
+    public function create(Request $request): View|RedirectResponse
     {
         if ($request->has('restart')) {
             $request->session()->forget(['reserva', 'reserva_step', 'reserva_max_step']);
@@ -111,6 +112,8 @@ class ReservationController extends Controller
                     'children_count' => $validated['children_count'] ?? 0,
                     'high_chair_count' => $validated['high_chair_count'] ?? 0,
                     'comments' => $validated['comments'] ?? null,
+                    // Reserva hecha desde el asistente público de la web.
+                    'origin_id' => ReservationOrigin::where('slug', 'web')->value('id'),
                 ]);
             });
 

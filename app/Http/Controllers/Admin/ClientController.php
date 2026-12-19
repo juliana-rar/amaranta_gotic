@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Reservation;
+use App\Models\ReservationOrigin;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -24,6 +25,28 @@ class ClientController extends Controller
             ->selectRaw('MAX(date) AS last_date')
             ->groupBy('client_id');
 
+        // Reservas con origen registradas, agrupadas por cliente y canal.
+        $originTotals = Reservation::query()
+            ->whereNotNull('client_id')
+            ->whereNotNull('origin_id')
+            ->groupBy('client_id', 'origin_id')
+            ->selectRaw('client_id, origin_id, COUNT(*) AS total')
+            ->orderBy('client_id')
+            ->orderBy('origin_id')
+            ->get()
+            ->groupBy('client_id');
+        $origins = ReservationOrigin::orderBy('name')->get()->keyBy('id');
+
+        // Canal por el que suele reservar cada cliente: el más usado en su historial.
+        $dominantOrigin = function (int $clientId) use ($originTotals, $origins): array {
+            $row = $originTotals->get($clientId)?->sortByDesc('total')->first();
+
+            return [
+                'origin' => $row ? $origins->get($row->origin_id) : null,
+                'total' => $row ? (int) $row->total : 0,
+            ];
+        };
+
         $clients = Client::query()
             ->leftJoinSub($reservationSummary, 'reservation_summary', 'reservation_summary.client_id', '=', 'clients.id')
             ->where('reservation_summary.total', '>', 0)
@@ -41,16 +64,24 @@ class ClientController extends Controller
             ->orderByDesc('reservation_summary.last_date')
             ->orderBy('clients.name')
             ->get()
-            ->map(fn ($client) => [
-                'id' => (int) $client->id,
-                'name' => $client->name,
-                'phone' => $client->phone,
-                'total' => (int) $client->total,
-                'guests' => (int) $client->guests,
-                'upcoming' => (int) $client->upcoming,
-                'last_date' => Carbon::parse($client->last_date),
-                'last_status' => $client->last_status,
-            ]);
+            ->map(function ($client) use ($dominantOrigin) {
+                $origin = $dominantOrigin((int) $client->id);
+
+                return [
+                    'id' => (int) $client->id,
+                    'name' => $client->name,
+                    'phone' => $client->phone,
+                    'total' => (int) $client->total,
+                    'guests' => (int) $client->guests,
+                    'upcoming' => (int) $client->upcoming,
+                    'last_date' => Carbon::parse($client->last_date),
+                    'last_status' => $client->last_status,
+                    'origin_id' => $origin['origin']?->id,
+                    'origin_name' => $origin['origin']?->name,
+                    'origin_color' => $origin['origin']?->color,
+                    'origin_total' => $origin['total'],
+                ];
+            });
 
         $reservationCount = (int) $clients->sum('total');
         $guestCount = (int) $clients->sum('guests');
@@ -70,13 +101,23 @@ class ClientController extends Controller
     public function show(Client $client): JsonResponse
     {
         $reservations = $client->reservations()
+            ->with('origin:id,name,color')
             ->orderByDesc('date')
             ->orderByDesc('time')
-            ->get(['id', 'date', 'time', 'party_size', 'children_count', 'high_chair_count', 'status', 'comments', 'occasion']);
+            ->get(['id', 'date', 'time', 'party_size', 'children_count', 'high_chair_count', 'status', 'comments', 'occasion', 'origin_id']);
         $today = now()->toDateString();
         $upcoming = $reservations->filter(fn (Reservation $reservation) => $reservation->date->toDateString() >= $today
             && in_array($reservation->status, ['pendiente', 'confirmada'], true));
         $past = $reservations->filter(fn (Reservation $reservation) => $reservation->date->toDateString() < $today);
+
+        // Canal más usado por este cliente entre sus reservas con origen.
+        $originTotals = $reservations->filter(fn (Reservation $reservation) => $reservation->origin_id !== null)
+            ->countBy('origin_id')
+            ->sortDesc();
+        $topOriginId = $originTotals->keys()->first();
+        $topOrigin = $topOriginId !== null
+            ? $reservations->firstWhere('origin_id', $topOriginId)?->origin
+            : null;
 
         return response()->json([
             'client' => [
@@ -104,6 +145,14 @@ class ClientController extends Controller
                 'first_date' => $reservations->last()?->date?->toDateString(),
                 'last_date' => $reservations->first()?->date?->toDateString(),
             ],
+            'origin' => $topOrigin ? [
+                'name' => $topOrigin->name,
+                'color' => $topOrigin->color,
+                'total' => (int) $originTotals->get($topOriginId),
+                'share' => $reservations->count() > 0
+                    ? (int) round($originTotals->get($topOriginId) / $reservations->count() * 100)
+                    : 0,
+            ] : null,
             'reservations' => $reservations->map(fn (Reservation $reservation) => [
                 'date' => $reservation->date->toDateString(),
                 'time' => substr((string) $reservation->time, 0, 5),
@@ -113,6 +162,7 @@ class ClientController extends Controller
                 'status' => $reservation->status,
                 'comments' => $reservation->comments,
                 'occasion' => $reservation->occasion,
+                'origin' => $reservation->origin?->name,
             ])->values(),
         ]);
     }

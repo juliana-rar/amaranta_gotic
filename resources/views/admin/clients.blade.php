@@ -7,7 +7,7 @@
 <x-admin.page-head
     eyebrow="Relaciones"
     title="Clientes"
-    subtitle="Consulta quién reserva, cuántas veces ha venido y todas sus fechas registradas."
+    subtitle="Consulta quién reserva, desde dónde suele hacerlo, cuántas veces ha venido y todas sus fechas registradas."
 >
     <x-slot:actions>
         <a href="/admin/calendario" class="adm-btn" data-variant="secondary">
@@ -50,6 +50,7 @@
                         <th data-sort="text">Cliente <x-admin.icon name="sort" :size="12" /></th>
                         <th data-sort="number">Reservas <x-admin.icon name="sort" :size="12" /></th>
                         <th data-sort="number">Comensales <x-admin.icon name="sort" :size="12" /></th>
+                        <th data-sort="text">Origen habitual <x-admin.icon name="sort" :size="12" /></th>
                         <th data-sort="text">Última reserva <x-admin.icon name="sort" :size="12" /></th>
                     </tr>
                 </thead>
@@ -58,7 +59,7 @@
                         @php($initials = collect(explode(' ', trim((string) $client['name'])))->filter()->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->implode(''))
                         <tr data-row
                             data-segment="{{ $client['total'] >= 2 ? 'repeat' : 'single' }} {{ $client['upcoming'] > 0 ? 'upcoming' : '' }}"
-                            data-search="{{ $client['name'] }} {{ $client['phone'] }}">
+                            data-search="{{ $client['name'] }} {{ $client['phone'] }} {{ $client['origin_name'] ?? '' }}">
                             <td>
                                 <div class="adm-person">
                                     <span class="adm-avatar adm-avatar--sm">{{ mb_strtoupper($initials ?: mb_substr($client['name'], 0, 1)) }}</span>
@@ -94,6 +95,14 @@
                             <td data-sort-value="{{ $client['guests'] }}">
                                 <span class="adm-people">{{ $client['guests'] }}</span>
                                 <span class="adm-table__sub">en total</span>
+                            </td>
+                            <td data-sort-value="{{ $client['origin_name'] ?? '' }}">
+                                @if($client['origin_name'])
+                                    <span class="adm-reservations-table__origin" style="--origin-color: {{ $client['origin_color'] }}"><i aria-hidden="true"></i>{{ $client['origin_name'] }}</span>
+                                    <span class="adm-table__sub">{{ $client['origin_total'] }} de {{ $client['total'] }} reserva{{ $client['total'] === 1 ? '' : 's' }}</span>
+                                @else
+                                    <span class="adm-table__sub">Sin datos</span>
+                                @endif
                             </td>
                             <td data-sort-value="{{ $client['last_date']->toDateString() }}">
                                 <span class="adm-client-last">{{ $client['last_date']->format('d/m/Y') }}</span>
@@ -144,6 +153,10 @@
             <div><span>Última reserva</span><strong data-client-last></strong></div>
             <div><span>Canceladas</span><strong data-client-cancelled></strong></div>
             <div><span>Niños · tronas</span><strong><span data-client-children></span> · <span data-client-high-chairs></span></strong></div>
+            <div>
+                <span>Origen habitual</span>
+                <strong><span class="adm-client-origin" data-client-origin-pill><i data-client-origin-dot></i><span data-client-origin>Sin datos</span></span></strong>
+            </div>
         </div>
         <div class="adm-client-modal__statuses" aria-label="Reservas por estado">
             <span class="adm-badge" data-tone="warning"><span class="adm-badge__dot"></span>Pendientes <strong data-client-pending></strong></span>

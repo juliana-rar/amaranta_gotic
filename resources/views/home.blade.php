@@ -104,16 +104,22 @@
 
 <section class="origin container stagger">
     <div class="origin__block reveal">
-        <h2>{{ t('home.origin.heading1') }}</h2>
-        <p>{{ $site->story_paragraph1 }}</p>
+        <div class="origin__content">
+            <h2>{{ t('home.origin.heading1') }}</h2>
+            <p>{{ $site->story_paragraph1 }}</p>
+        </div>
     </div>
     <div class="origin__block reveal">
-        <h2>{{ t('home.origin.heading2') }}</h2>
-        <p>{{ $site->story_paragraph2 }}</p>
+        <div class="origin__content">
+            <h2>{{ t('home.origin.heading2') }}</h2>
+            <p>{{ $site->story_paragraph2 }}</p>
+        </div>
     </div>
     <div class="origin__block reveal">
-        <h2>{{ t('home.origin.heading3') }}</h2>
-        <p>“{{ $site->story_quote }}” — {{ $site->story_quote_author }}</p>
+        <div class="origin__content">
+            <h2>{{ t('home.origin.heading3') }}</h2>
+            <p>“{{ $site->story_quote }}” — {{ $site->story_quote_author }}</p>
+        </div>
     </div>
 </section>
 

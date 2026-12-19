@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\HourController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReservationController as AdminReservationController;
+use App\Http\Controllers\Admin\ReservationOriginController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TextController;
 use App\Http\Controllers\AuthController;
@@ -62,9 +63,13 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::post('/calendario/notificaciones/leer', [AdminReservationController::class, 'markAllSeen'])->middleware('admin.permission:calendar')->name('admin.calendar.notifications.read');
     Route::patch('/calendario/reservas/{reservation}', [AdminReservationController::class, 'update'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.update');
     Route::delete('/calendario/reservas/{reservation}', [AdminReservationController::class, 'destroy'])->middleware('admin.permission:calendar')->name('admin.calendar.reservations.destroy');
+    Route::get('/calendario/origenes', [ReservationOriginController::class, 'index'])->middleware('admin.permission:calendar')->name('admin.calendar.origins');
+    Route::post('/calendario/origenes', [ReservationOriginController::class, 'store'])->middleware('admin.permission:calendar')->name('admin.calendar.origins.store');
+    Route::delete('/calendario/origenes/{reservationOrigin}', [ReservationOriginController::class, 'destroy'])->middleware('admin.permission:calendar')->name('admin.calendar.origins.destroy');
     Route::get('/clientes', [ClientController::class, 'index'])->middleware('admin.permission:clients')->name('admin.clients');
 
     Route::get('/configuracion', [AccessController::class, 'settings'])->middleware('admin.permission:any,users,hours,profile,content,texts')->name('admin.settings');
+    Route::get('/configuracion/usuarios', [AccessController::class, 'users'])->middleware('admin.permission:users')->name('admin.users.index');
     Route::post('/configuracion/usuarios', [AccessController::class, 'storeUser'])->middleware('admin.permission:users')->name('admin.users.store');
     Route::patch('/configuracion/usuarios/{user}', [AccessController::class, 'updateUser'])->middleware('admin.permission:users')->name('admin.users.update');
     Route::delete('/configuracion/usuarios/{user}', [AccessController::class, 'destroyUser'])->middleware('admin.permission:users')->name('admin.users.destroy');

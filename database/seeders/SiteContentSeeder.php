@@ -41,8 +41,8 @@ class SiteContentSeeder extends Seeder
 
             'story_eyebrow' => 'Nuestra historia',
             'story_title' => 'Una callejuela, una brasa y una mesa larga',
-            'story_paragraph1' => 'Amaranta Gótico nació en la Baixada de Sant Miquel, entre piedras antiguas y el rumor de la Catedral. Aquí el fuego marca el ritmo: carnes a la brasa, arroces que se comparten y tapas que invitan a quedarse.',
-            'story_paragraph2' => 'Somos un local de barrio con alma bohemia: luz baja, paredes de piedra, copas bien servidas y sitio para todos. Venga solo, en pareja o con veinte personas: la mesa se hace grande cuando hace falta.',
+            'story_paragraph1' => 'Nacimos en la Baixada de Sant Miquel, entre piedras antiguas y el rumor de la Catedral.',
+            'story_paragraph2' => 'Luz baja, paredes de piedra y una mesa que se hace grande cuando hace falta.',
             'story_quote' => 'El fuego no tiene prisa, y aquí tampoco.',
             'story_quote_author' => 'Amaranta Gótico',
 

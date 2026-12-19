@@ -101,7 +101,7 @@
             @if(collect(['users','hours','profile','content','texts'])->contains(fn($permission) => $adminUser->canAccess($permission)))
             <div class="adm-nav__group">
                 <span class="adm-nav__label">Sistema</span>
-                <a href="/admin/configuracion" class="adm-nav__item" data-active="{{ request()->routeIs('admin.settings', 'admin.hours*', 'admin.profile*', 'admin.content*', 'admin.texts*') ? 'true' : 'false' }}" title="Configuración">
+                <a href="/admin/configuracion" class="adm-nav__item" data-active="{{ request()->routeIs('admin.settings', 'admin.users*', 'admin.hours*', 'admin.profile*', 'admin.content*', 'admin.texts*') ? 'true' : 'false' }}" title="Configuración">
                     <span class="adm-nav__icon"><x-admin.icon name="settings" :size="19" /></span>
                     <span class="adm-nav__text">Configuración</span>
                 </a>

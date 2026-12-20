@@ -24,6 +24,13 @@
     $mapLink = "https://www.google.com/maps?q={$mapQuery}&z=16";
     $mapLat = 41.3814694;
     $mapLng = 2.1767447;
+    // Imagen representativa de cada menú de grupo (recortes 4:3 generados
+    // desde media/; si falta el archivo, la tarjeta se queda con el degradado).
+    $groupMenuImages = [
+        ['src' => '/images/menu-brasa.jpg', 'file' => public_path('images/menu-brasa.jpg'), 'alt' => 'Hamburguesa a la brasa servida en Amaranta Gótico'],
+        ['src' => '/images/menu-banquete.jpg', 'file' => public_path('images/menu-banquete.jpg'), 'alt' => 'Mesa de entrantes y platos para compartir junto a la brasa'],
+        ['src' => '/images/menu-local.jpg', 'file' => public_path('images/menu-local.jpg'), 'alt' => 'Salón del local montado con mesas y cubiertos para un grupo'],
+    ];
 @endphp
 
 <section class="hero">
@@ -85,21 +92,59 @@
                     </video>
                 </div>
             </div>
-            <div class="brasa-feature__label reveal">
-                <span class="eyebrow">La brasa, viva</span>
-            </div>
         </div>
     </section>
 @endif
 
-<section class="features container stagger">
-    @foreach(range(1, 3) as $i)
-        <div class="feature-card reveal">
-            <div class="feature-card__icon">{{ $site->{"feature{$i}_icon"} }}</div>
-            <h3>{{ $site->{"feature{$i}_title"} }}</h3>
-            <p>{{ $site->{"feature{$i}_description"} }}</p>
-        </div>
-    @endforeach
+@php
+    $serviceWords = explode(' ', trim(t('home.services.title')));
+    $lastServiceWord = count($serviceWords) - 1;
+    $services = [
+        [
+            'title' => 'Restaurante',
+            'text' => 'Cocina de brasa, arroces y pescados para compartir en el corazón del Gótico.',
+            'icon' => '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 4v10.5c-2.1-.7-3.5-2.8-3.9-5.3C16.7 7.2 18.5 5 21 4Z"/><path d="M19.1 14.5v7"/>',
+        ],
+        [
+            'title' => 'Cafetería',
+            'text' => 'Café, infusiones y algo dulce para alargar la sobremesa.',
+            'icon' => '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2"/><path d="M10 2v2"/><path d="M14 2v2"/>',
+        ],
+        [
+            'title' => 'Coctelería',
+            'text' => 'Copas, coctelería y vinos para cerrar la noche entre piedras y brasas.',
+            'icon' => '<path d="M4.5 3.5h15L12 12z"/><path d="M12 12v7.5"/><path d="M8.5 20.5h7"/><circle cx="12" cy="7.4" r="1.35"/>',
+        ],
+        [
+            'title' => 'Eventos',
+            'text' => 'Grupos, celebraciones y privatización del local hasta 50 personas.',
+            'icon' => '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="M3 10.5h18"/><path d="m12 12.9 1.06 2.14 2.36.35-1.71 1.67.41 2.35-2.12-1.11-2.12 1.11.41-2.35-1.71-1.67 2.36-.35z"/>',
+        ],
+    ];
+@endphp
+
+<section class="features container">
+    <div class="features__head reveal">
+        <h2 class="features__title">
+            @foreach ($serviceWords as $i => $word)
+                <span @if($i === $lastServiceWord) class="is-accent" @endif>{{ $word }}</span>
+            @endforeach
+        </h2>
+        <span class="features__ornament" aria-hidden="true"><i></i><b>✦</b><i></i></span>
+    </div>
+
+    <div class="features__grid stagger">
+        @foreach ($services as $i => $service)
+            <article class="feature-card reveal">
+                <span class="feature-card__index" aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                <span class="feature-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">{!! $service['icon'] !!}</svg>
+                </span>
+                <h3>{{ $service['title'] }}</h3>
+                <p>{{ $service['text'] }}</p>
+            </article>
+        @endforeach
+    </div>
 </section>
 
 <section class="origin container stagger">
@@ -132,32 +177,33 @@
     <a class="home-map__link" href="{{ $mapLink }}" target="_blank" rel="noopener">Ver en Google Maps</a>
 </section>
 
-@if($dishes->isNotEmpty())
-    <section class="dish-showcase container">
-        <div class="section-head reveal" data-align="center">
-            <span class="eyebrow">{{ t('home.dishes.eyebrow') }}</span>
-            <h2>{{ t('home.dishes.title') }}</h2>
-        </div>
-        <div class="dish-grid stagger">
-            @foreach($dishes as $dish)
-                <div class="dish-card reveal">
-                    @if(filled($dish->image_url))
-                        <div class="dish-card__image-wrap"><img src="{{ $dish->image_url }}" alt="{{ $dish->title }}" loading="lazy" decoding="async"></div>
-                    @else
-                        <div class="dish-card__image-wrap" data-empty="true">🔥</div>
+<section class="dish-showcase container">
+    <div class="section-head reveal" data-align="center">
+        <span class="eyebrow">{{ t('home.menus.eyebrow') }}</span>
+        <h2>{{ t('home.menus.title') }}</h2>
+    </div>
+
+    <div class="menus-grid stagger">
+        @foreach ([1, 2, 3] as $i)
+            @php($menuImage = $groupMenuImages[$i - 1])
+            <article class="menu-card{{ $i === 2 ? ' menu-card--featured' : '' }} reveal">
+                <div class="menu-card__media">
+                    @if (is_file($menuImage['file']))
+                        <img src="{{ $menuImage['src'] }}" alt="{{ $menuImage['alt'] }}" width="900" height="675" loading="lazy" decoding="async">
                     @endif
-                    <div class="dish-card__body">
-                        <h3>
-                            {{ $dish->title }}
-                            @if(filled($dish->price_text))<span class="menu-item__price">{{ $dish->price_text }}</span>@endif
-                        </h3>
-                        <p>{{ $dish->description }}</p>
-                    </div>
+                    <span class="menu-card__badge">{{ t("grupos.m{$i}.badge") }}</span>
                 </div>
-            @endforeach
-        </div>
-    </section>
-@endif
+                <div class="menu-card__body">
+                    <span class="menu-card__index" aria-hidden="true">0{{ $i }}</span>
+                    <h3 class="menu-card__name">{{ t("grupos.m{$i}.name") }}</h3>
+                    <p class="menu-card__price">{{ t("grupos.m{$i}.price") }}</p>
+                    <p class="menu-card__meta">{{ t("grupos.m{$i}.people") }}</p>
+                    <a class="menu-card__cta" href="/grupos">{{ t('grupos.s1.cta') }} <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        @endforeach
+    </div>
+</section>
 
 @if($gallery->isNotEmpty())
     <section class="gallery">

@@ -21,10 +21,15 @@ class GalleryController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp,gif|max:5120',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp,gif|max:20480',
             'caption' => 'nullable|string|max:200',
-            'display_order' => 'integer',
+            'display_order' => 'nullable|integer',
         ]);
+
+        // El middleware convierte los campos vacíos en null y las columnas de
+        // la tabla son NOT NULL: se normalizan a sus valores por defecto.
+        $validated['caption'] = $validated['caption'] ?? '';
+        $validated['display_order'] = $validated['display_order'] ?? 0;
 
         if (! $request->hasFile('image') && ! $request->filled('id')) {
             return back()->withErrors(['image' => 'Sube una imagen.'])->withInput();

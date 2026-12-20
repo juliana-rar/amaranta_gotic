@@ -96,21 +96,29 @@
                 @csrf
                 @if($editing->exists)<input type="hidden" name="id" value="{{ $editing->id }}">@endif
 
+                @if($errors->any())
+                    <div class="adm-form-errors" role="alert">
+                        @foreach($errors->all() as $formError)
+                            <p class="adm-error">{{ $formError }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
                 <div class="adm-field">
                     <label for="image">Imagen</label>
                     <input id="image" type="file" name="image" class="adm-file-input"
                            accept="image/png,image/jpeg,image/webp,image/gif"
                            data-preview-input="#gallery-image-preview"
                            @if(! $editing->exists) required @endif>
-                    <p class="adm-hint">Recomendado: horizontal, mínimo 1600 px de ancho · máximo 5 MB.</p>
+                    <p class="adm-hint">Recomendado: horizontal, mínimo 1600 px de ancho · máximo 20 MB.</p>
                     <div class="adm-preview" id="gallery-image-preview" data-preview-container @if(! filled($editing->image_url)) hidden @endif>
                         <img src="{{ $editing->image_url ?: '' }}" alt="Vista previa" data-preview-image loading="lazy" decoding="async">
                     </div>
                 </div>
 
                 <div class="adm-form-grid">
-                    <x-admin.field name="caption" label="Pie de foto" :value="$editing->caption" placeholder="Ej. La brasa encendida" />
-                    <x-admin.field name="display_order" label="Orden" type="number" :value="$editing->display_order ?? 0" hint="Menor número, antes aparece." />
+                    <x-admin.field name="caption" label="Pie de foto" :value="old('caption', $editing->caption)" placeholder="Ej. La brasa encendida" />
+                    <x-admin.field name="display_order" label="Orden" type="number" :value="old('display_order', $editing->display_order ?? 0)" hint="Menor número, antes aparece." />
                 </div>
 
                 <div class="adm-form-actions">

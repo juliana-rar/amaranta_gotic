@@ -16,39 +16,6 @@
             <span class="adm-calendar-create__copy"><strong>Crear reserva</strong></span>
         </button>
 
-        <div class="adm-notif {{ $newCount > 0 ? 'has-new' : '' }}" data-notif>
-            <button type="button" class="adm-notif__trigger" data-notif-toggle aria-expanded="false" aria-controls="adm-notif-panel">
-                <span class="adm-notif__icon">
-                    <x-admin.icon name="bell" :size="18" />
-                    <span class="adm-notif__badge" data-notif-badge @if($newCount === 0) hidden @endif>{{ $newCount > 99 ? '99+' : $newCount }}</span>
-                </span>
-                <span class="adm-notif__copy">
-                    <strong>Notificaciones</strong>
-                    <small data-notif-label>{{ $newCount > 0 ? $newCount.' reserva(s) nueva(s)' : 'Sin novedades' }}</small>
-                </span>
-            </button>
-            <div class="adm-notif__panel" id="adm-notif-panel" data-notif-panel hidden>
-                <div class="adm-notif__head">
-                    <strong>Nuevas reservas</strong>
-                    <button type="button" class="adm-notif__read" data-notif-read data-url="{{ route('admin.calendar.notifications.read') }}" @if($newCount === 0) hidden @endif>Marcar todas como vistas</button>
-                </div>
-                <ul class="adm-notif__list" data-notif-list>
-                    @foreach($newReservations as $newReservation)
-                    <li>
-                        <a href="{{ $calendarUrl(['fecha' => $newReservation->date->toDateString()]) }}" data-notif-item data-seen-url="{{ route('admin.calendar.reservations.seen', $newReservation) }}">
-                            <i data-status="{{ $newReservation->status }}"></i>
-                            <span class="adm-notif__body">
-                                <strong>{{ $newReservation->customer_name }}</strong>
-                                <small>{{ $newReservation->date->format('d/m/Y') }} · {{ substr((string) $newReservation->time, 0, 5) }} · {{ $newReservation->party_size }} pers.</small>
-                            </span>
-                        </a>
-                    </li>
-                    @endforeach
-                    <li class="adm-notif__empty" data-notif-empty @if($newCount > 0) hidden @endif>No hay reservas nuevas: todas están vistas.</li>
-                </ul>
-            </div>
-        </div>
-
         <section class="adm-calendar-side-card">
             <h2>Estados</h2>
             <nav class="adm-calendar-side-links" aria-label="Filtrar calendario por estado">
@@ -124,19 +91,6 @@
                 <input type="hidden" name="vista" value="{{ $selectedView }}">
                 <input type="hidden" name="ocasion" value="{{ $selectedOccasion }}">
                 @if($selectedOrigin !== '')<input type="hidden" name="origen" value="{{ $selectedOrigin }}">@endif
-                <div class="adm-cal__dropdown adm-cal__filter" data-calendar-dropdown data-dropdown-kind="status" data-status="{{ $selectedStatus }}">
-                    <button type="button" class="adm-cal__dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Filtrar reservas por estado">
-                        <span class="adm-cal__filter-dot" aria-hidden="true"></span>
-                        <span class="adm-cal__dropdown-current" data-dropdown-current>{{ ['' => 'Todos los estados', 'pendiente' => 'Pendientes', 'confirmada' => 'Confirmadas', 'cancelada' => 'Canceladas', 'completada' => 'Completadas'][$selectedStatus] }}</span>
-                        <x-admin.icon name="chevron-down" :size="15" />
-                    </button>
-                    <input type="hidden" name="estado" value="{{ $selectedStatus }}" data-dropdown-value>
-                    <div class="adm-cal__dropdown-menu" data-dropdown-menu role="listbox" aria-label="Filtrar por estado" hidden>
-                        @foreach(['' => 'Todos los estados', 'pendiente' => 'Pendientes', 'confirmada' => 'Confirmadas', 'cancelada' => 'Canceladas', 'completada' => 'Completadas'] as $statusValue => $statusLabel)
-                            <button type="button" role="option" class="adm-cal__dropdown-option" data-calendar-dropdown-option data-value="{{ $statusValue }}" data-label="{{ $statusLabel }}" data-status-option="{{ $statusValue ?: 'todos' }}" aria-selected="{{ $selectedStatus === $statusValue ? 'true' : 'false' }}"><i></i>{{ $statusLabel }}</button>
-                        @endforeach
-                    </div>
-                </div>
             </form>
         </div>
     </div>
@@ -262,14 +216,68 @@
             <div class="adm-reservation-edit-form__grid">
                 <label class="adm-field"><span>Nombre</span><input class="adm-input" name="customer_name" data-edit-field="customer_name" required maxlength="255"></label>
                 <label class="adm-field"><span>Teléfono</span><input class="adm-input" name="phone" data-edit-field="phone" type="tel" maxlength="30"></label>
-                <label class="adm-field"><span>Fecha</span><input class="adm-input" name="date" data-edit-field="date" type="date" required></label>
-                <label class="adm-field"><span>Hora</span><input class="adm-input" name="time" data-edit-field="time" type="time" required></label>
+                <span class="adm-field"><span>Fecha</span><span class="adm-picker" data-picker="date">
+                    <input class="adm-picker__native" type="date" name="date" data-edit-field="date" data-picker-native tabindex="-1" aria-hidden="true" required>
+                    <button type="button" class="adm-picker__control" data-picker-trigger aria-haspopup="dialog" aria-expanded="false" aria-label="Fecha de la reserva" title="Elegir fecha">
+                        <span class="adm-picker__value" data-picker-label>—</span>
+                        <x-admin.icon name="calendar" :size="15" class="adm-picker__icon" />
+                    </button>
+                    <span class="adm-picker__panel adm-picker__panel--calendar" data-picker-panel hidden role="dialog" aria-label="Elegir fecha">
+                        <span class="adm-picker__calhead">
+                            <button type="button" class="adm-picker__nav" data-picker-prev aria-label="Mes anterior"><x-admin.icon name="chevron-left" :size="14" /></button>
+                            <strong data-picker-month></strong>
+                            <button type="button" class="adm-picker__nav" data-picker-next aria-label="Mes siguiente"><x-admin.icon name="chevron-right" :size="14" /></button>
+                        </span>
+                        <span class="adm-picker__weekdays" data-picker-weekdays></span>
+                        <span class="adm-picker__days" data-picker-days></span>
+                    </span>
+                </span></span>
+
+                <span class="adm-field"><span>Hora</span><span class="adm-picker" data-picker="time">
+                    <input class="adm-picker__native" type="time" name="time" data-edit-field="time" data-picker-native tabindex="-1" aria-hidden="true" required>
+                    <button type="button" class="adm-picker__control" data-picker-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Hora de la reserva" title="Elegir hora">
+                        <span class="adm-picker__value" data-picker-label>—</span>
+                        <x-admin.icon name="clock" :size="15" class="adm-picker__icon" />
+                    </button>
+                    <span class="adm-picker__panel adm-picker__panel--times" data-picker-panel hidden>
+                        <span class="adm-picker__times" data-picker-times role="listbox" aria-label="Hora de la reserva"></span>
+                    </span>
+                </span></span>
                 <label class="adm-field"><span>Personas</span><input class="adm-input" name="party_size" data-edit-field="party_size" type="number" min="1" max="100" required></label>
                 <label class="adm-field"><span>Niños</span><input class="adm-input" name="children_count" data-edit-field="children_count" type="number" min="0" max="100" required></label>
                 <label class="adm-field"><span>Tronas</span><input class="adm-input" name="high_chair_count" data-edit-field="high_chair_count" type="number" min="0" max="100" required></label>
-                <label class="adm-field"><span>Estado</span><select class="adm-select" name="status" data-edit-field="status" required><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="cancelada">Cancelada</option><option value="completada">Completada</option></select></label>
+                <span class="adm-field"><span>Estado</span><span class="adm-picker" data-picker="select">
+                    <select class="adm-picker__native" name="status" data-edit-field="status" data-picker-native tabindex="-1" aria-hidden="true" required>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="confirmada">Confirmada</option>
+                        <option value="cancelada">Cancelada</option>
+                        <option value="completada">Completada</option>
+                    </select>
+                    <button type="button" class="adm-picker__control" data-picker-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Estado de la reserva" title="Cambiar estado">
+                        <span class="adm-picker__value" data-picker-label>—</span>
+                        <x-admin.icon name="chevron-down" :size="15" class="adm-picker__icon" />
+                    </button>
+                    <span class="adm-picker__panel" data-picker-panel hidden role="listbox" aria-label="Estado de la reserva">
+                        @foreach(['pendiente' => 'Pendiente', 'confirmada' => 'Confirmada', 'cancelada' => 'Cancelada', 'completada' => 'Completada'] as $statusValue => $statusLabel)
+                            <button type="button" role="option" class="adm-cal__dropdown-option" data-picker-option="{{ $statusValue }}" data-status-option="{{ $statusValue }}" aria-selected="false"><i aria-hidden="true"></i>{{ $statusLabel }}</button>
+                        @endforeach
+                    </span>
+                </span></span>
                 <label class="adm-field"><span>Ocasión</span><select class="adm-select" name="occasion" data-edit-field="occasion"><option value="">Sin etiqueta</option>@foreach($occasionLabels as $occasionValue => $occasionLabel)<option value="{{ $occasionValue }}">{{ $occasionLabel }}</option>@endforeach</select></label>
-                <label class="adm-field"><span>Origen</span><select class="adm-select" name="origin_id" data-edit-field="origin_id"><option value="">Sin origen</option>@foreach($origins as $origin)<option value="{{ $origin->id }}">{{ $origin->name }}{{ $origin->is_active ? '' : ' (inactivo)' }}</option>@endforeach</select></label>
+                <span class="adm-field"><span>Origen</span><span class="adm-picker" data-picker="select">
+                    <select class="adm-picker__native" name="origin_id" data-edit-field="origin_id" data-picker-native tabindex="-1" aria-hidden="true">
+                        <option value="">Sin origen</option>
+                        @foreach($origins as $origin)<option value="{{ $origin->id }}">{{ $origin->name }}{{ $origin->is_active ? '' : ' (inactivo)' }}</option>@endforeach
+                    </select>
+                    <button type="button" class="adm-picker__control" data-picker-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Origen de la reserva" title="Cambiar origen">
+                        <span class="adm-picker__value" data-picker-label>—</span>
+                        <x-admin.icon name="chevron-down" :size="15" class="adm-picker__icon" />
+                    </button>
+                    <span class="adm-picker__panel" data-picker-panel hidden role="listbox" aria-label="Origen de la reserva">
+                        <button type="button" role="option" class="adm-cal__dropdown-option" data-picker-option="" aria-selected="false">Sin origen</button>
+                        @foreach($origins as $origin)<button type="button" role="option" class="adm-cal__dropdown-option" data-picker-option="{{ $origin->id }}" aria-selected="false">{{ $origin->name }}{{ $origin->is_active ? '' : ' (inactivo)' }}</button>@endforeach
+                    </span>
+                </span></span>
                 <label class="adm-field adm-field--full"><span>Comentarios</span><textarea class="adm-textarea" name="comments" data-edit-field="comments" maxlength="2000"></textarea></label>
             </div>
             <div class="adm-reservation-edit-form__actions">

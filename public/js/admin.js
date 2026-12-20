@@ -803,10 +803,13 @@
        Confirmación de acciones destructivas
        ----------------------------------------------------- */
 
+    /* Los selectores se limitan al modal: los formularios de la página también
+       llevan data-confirm-title/label y, buscando en todo el documento, se
+       seleccionaba el formulario y vaciarlo con textContent. */
     const confirmModal = $('[data-confirm-modal]');
-    const confirmTitle = $('[data-confirm-title]');
-    const confirmText = $('[data-confirm-text]');
-    const confirmAccept = $('[data-confirm-accept]');
+    const confirmTitle = confirmModal && $('[data-confirm-title]', confirmModal);
+    const confirmText = confirmModal && $('[data-confirm-text]', confirmModal);
+    const confirmAccept = confirmModal && $('[data-confirm-accept]', confirmModal);
     let pendingForm = null;
     let confirmLastFocus = null;
 
@@ -896,6 +899,11 @@
                     reservationModalDialog.style.top = `${reservationModalAnchorPosition.top}px`;
                 }
             }
+        }
+        if (editing) {
+            syncAllPickers();
+        } else {
+            closeAllPickers();
         }
     }
 
@@ -1088,7 +1096,10 @@
         });
         if (reservationEditForm) {
             const field = $('[data-edit-field="status"]', reservationEditForm);
-            if (field) field.value = status;
+            if (field) {
+                field.value = status;
+                syncAllPickers();
+            }
         }
         if (!modalStatusLink) return;
 
@@ -1194,7 +1205,7 @@
                 return;
             }
             const focusable = $$('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])', reservationModalDialog)
-                .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
+                .filter((element) => !element.closest('[hidden]') && !element.hasAttribute('data-picker-native') && element.getClientRects().length > 0);
             if (focusable.length === 0) {
                 event.preventDefault();
                 reservationModalDialog.focus();
@@ -1212,8 +1223,262 @@
         });
     }
 
-    $$('[data-confirm-cancel]').forEach((element) => element.addEventListener('click', closeConfirm));
+    /* -----------------------------------------------------
+       Selectores propios del formulario de edición de reserva:
+       fecha, hora, estado y origen con el diseño de la página
+       ----------------------------------------------------- */
+    const pickerRoots = $$('[data-picker]');
+    const pickerDateLabel = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const pickerMonthLabel = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' });
+    const pickerWeekdayNames = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
+    const pickerPad = (value) => String(value).padStart(2, '0');
+    const pickerKeyOf = (date) => `${date.getFullYear()}-${pickerPad(date.getMonth() + 1)}-${pickerPad(date.getDate())}`;
+    const pickerDateOf = (key) => {
+        const [year, month, day] = String(key || '').split('-').map(Number);
+        return year && month && day ? new Date(year, month - 1, day) : null;
+    };
+    const pickerCapitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+    function pickerTimeOptions() {
+        const times = [];
+        for (let minutes = 7 * 60; minutes <= 23 * 60 + 45; minutes += 15) {
+            times.push(`${pickerPad(Math.floor(minutes / 60))}:${pickerPad(minutes % 60)}`);
+        }
+        return times;
+    }
+
+    function pickerLabelText(root, value) {
+        const kind = root.dataset.picker;
+        if (kind === 'date') {
+            const date = pickerDateOf(value);
+            return date ? pickerCapitalize(pickerDateLabel.format(date)) : 'Sin fecha';
+        }
+        if (kind === 'time') return value || 'Sin hora';
+        const native = $('[data-picker-native]', root);
+        const option = native ? $$('option', native).find((item) => item.value === value) : null;
+        return option ? option.textContent.trim() : 'Sin selección';
+    }
+
+    function syncPicker(root) {
+        const native = $('[data-picker-native]', root);
+        const label = $('[data-picker-label]', root);
+        const panel = $('[data-picker-panel]', root);
+        if (!native || !label) return;
+
+        label.textContent = pickerLabelText(root, native.value);
+
+        if (root.dataset.picker === 'date' && (!panel || panel.hidden)) {
+            root.dataset.pickerView = (native.value || pickerKeyOf(new Date())).slice(0, 7);
+        }
+        if (root.dataset.picker === 'select') {
+            $$('[data-picker-option]', root).forEach((option) => {
+                option.setAttribute('aria-selected', String(option.dataset.pickerOption === native.value));
+            });
+        }
+    }
+
+    function syncAllPickers() {
+        pickerRoots.forEach(syncPicker);
+    }
+
+    function closePicker(root) {
+        const panel = $('[data-picker-panel]', root);
+        const trigger = $('[data-picker-trigger]', root);
+        if (panel) {
+            panel.hidden = true;
+            panel.classList.remove('is-up');
+        }
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeAllPickers() {
+        pickerRoots.forEach(closePicker);
+    }
+
+    function renderPickerCalendar(root) {
+        const native = $('[data-picker-native]', root);
+        const daysHost = $('[data-picker-days]', root);
+        const monthHost = $('[data-picker-month]', root);
+        const weekdaysHost = $('[data-picker-weekdays]', root);
+        if (!daysHost) return;
+
+        const todayKey = pickerKeyOf(new Date());
+        const [viewYear, viewMonth] = (root.dataset.pickerView || (native?.value || todayKey).slice(0, 7)).split('-').map(Number);
+
+        if (monthHost) {
+            monthHost.textContent = pickerCapitalize(pickerMonthLabel.format(new Date(viewYear, viewMonth - 1, 1)));
+        }
+        if (weekdaysHost && !weekdaysHost.childElementCount) {
+            pickerWeekdayNames.forEach((name) => {
+                const span = document.createElement('span');
+                span.textContent = name;
+                weekdaysHost.appendChild(span);
+            });
+        }
+
+        const firstOfMonth = new Date(viewYear, viewMonth - 1, 1);
+        const start = new Date(viewYear, viewMonth - 1, 1 - ((firstOfMonth.getDay() + 6) % 7));
+        daysHost.textContent = '';
+        for (let index = 0; index < 42; index += 1) {
+            const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
+            const key = pickerKeyOf(day);
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'adm-picker__day';
+            button.dataset.pickerDay = key;
+            button.textContent = String(day.getDate());
+            if (day.getMonth() + 1 !== viewMonth || day.getFullYear() !== viewYear) button.classList.add('is-out');
+            if (key === todayKey) button.classList.add('is-today');
+            if (key === native?.value) button.classList.add('is-selected');
+            daysHost.appendChild(button);
+        }
+    }
+
+    function renderPickerTimes(root) {
+        const host = $('[data-picker-times]', root);
+        const native = $('[data-picker-native]', root);
+        if (!host) return;
+
+        const current = native?.value || '';
+        const times = pickerTimeOptions();
+        if (current && !times.includes(current)) times.unshift(current);
+
+        host.textContent = '';
+        times.forEach((time) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'adm-cal__dropdown-option';
+            button.setAttribute('role', 'option');
+            button.dataset.pickerOption = time;
+            button.setAttribute('aria-selected', String(time === current));
+            button.textContent = time;
+            host.appendChild(button);
+        });
+    }
+
+    function shiftPickerMonth(root, delta) {
+        const [year, month] = (root.dataset.pickerView || pickerKeyOf(new Date()).slice(0, 7)).split('-').map(Number);
+        const next = new Date(year, month - 1 + delta, 1);
+        root.dataset.pickerView = `${next.getFullYear()}-${pickerPad(next.getMonth() + 1)}`;
+        renderPickerCalendar(root);
+    }
+
+    function positionPicker(root) {
+        const panel = $('[data-picker-panel]', root);
+        const dialog = root.closest('.adm-reservation-modal__dialog');
+        if (!panel || !dialog) return;
+
+        panel.classList.remove('is-up');
+        const dialogRect = dialog.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+        const pickerRect = root.getBoundingClientRect();
+        /* Si el panel se sale por abajo del diálogo (que tiene scroll propio),
+           se abre hacia arriba mientras haya sitio. */
+        if (panelRect.bottom > dialogRect.bottom - 8 && pickerRect.top - panelRect.height - 14 >= dialogRect.top) {
+            panel.classList.add('is-up');
+        }
+    }
+
+    function openPicker(root) {
+        const panel = $('[data-picker-panel]', root);
+        const trigger = $('[data-picker-trigger]', root);
+        if (!panel || !trigger) return;
+
+        const willOpen = panel.hidden;
+        closeAllPickers();
+        if (!willOpen) return;
+
+        syncPicker(root);
+        if (root.dataset.picker === 'date') renderPickerCalendar(root);
+        if (root.dataset.picker === 'time') renderPickerTimes(root);
+
+        panel.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+
+        window.requestAnimationFrame(() => {
+            positionPicker(root);
+            if (root.dataset.picker === 'time') {
+                const selected = $('[aria-selected="true"]', panel);
+                const host = $('[data-picker-times]', root);
+                if (selected && host) {
+                    host.scrollTop = Math.max(0, selected.offsetTop - host.clientHeight / 2 + selected.offsetHeight / 2);
+                }
+            }
+            const target = $('.is-selected', panel)
+                || $('[aria-selected="true"]', panel)
+                || $('.adm-picker__day:not(.is-out)', panel)
+                || $('button', panel);
+            if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+        });
+    }
+
+    function pickerFocusables(root) {
+        const panel = $('[data-picker-panel]', root);
+        if (!panel) return [];
+        if (root.dataset.picker === 'date') return $$('[data-picker-day]', panel);
+        return $$('button', panel);
+    }
+
+    function commitPickerValue(root, value) {
+        const native = $('[data-picker-native]', root);
+        const trigger = $('[data-picker-trigger]', root);
+        if (!native) return;
+
+        native.value = value;
+        native.dispatchEvent(new Event('change', { bubbles: true }));
+        syncPicker(root);
+        closePicker(root);
+        trigger?.focus({ preventScroll: true });
+    }
+
+    pickerRoots.forEach((root) => {
+        const trigger = $('[data-picker-trigger]', root);
+        const panel = $('[data-picker-panel]', root);
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener('click', () => openPicker(root));
+        trigger.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+            event.preventDefault();
+            openPicker(root);
+        });
+
+        $('[data-picker-prev]', root)?.addEventListener('click', () => shiftPickerMonth(root, -1));
+        $('[data-picker-next]', root)?.addEventListener('click', () => shiftPickerMonth(root, 1));
+
+        panel.addEventListener('click', (event) => {
+            const day = event.target.closest('[data-picker-day]');
+            if (day) {
+                commitPickerValue(root, day.dataset.pickerDay);
+                return;
+            }
+            const option = event.target.closest('[data-picker-option]');
+            if (option) commitPickerValue(root, option.dataset.pickerOption);
+        });
+
+        panel.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.stopPropagation();
+                closePicker(root);
+                trigger.focus({ preventScroll: true });
+                return;
+            }
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+            const buttons = pickerFocusables(root);
+            const index = buttons.indexOf(document.activeElement);
+            if (index === -1) return;
+            event.preventDefault();
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            buttons[(index + step + buttons.length) % buttons.length]?.focus({ preventScroll: true });
+        });
+    });
+
+    onDoc('click', (event) => {
+        if (!event.target.closest('[data-picker]')) closeAllPickers();
+    });
+
+    $$('[data-confirm-cancel]').forEach((element) => element.addEventListener('click', closeConfirm));
     if (confirmAccept) {
         confirmAccept.addEventListener('click', () => {
             const form = pendingForm;
@@ -1743,7 +2008,7 @@
         dishModalDialog.addEventListener('keydown', (event) => {
             if (event.key !== 'Tab') return;
             const focusable = $$('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]', dishModalDialog)
-                .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
+                .filter((element) => !element.closest('[hidden]') && !element.hasAttribute('data-picker-native') && element.getClientRects().length > 0);
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
             if (event.shiftKey && document.activeElement === first) {
@@ -1919,6 +2184,16 @@
         });
     }
 
+    // El historial solo muestra scroll cuando hay más de 5 reservas.
+    function limitClientHistory() {
+        if (!clientHistoryList) return;
+        clientHistoryList.style.maxHeight = '';
+        const items = clientHistoryList.children;
+        if (items.length <= 5) return;
+        const fifth = items[4];
+        clientHistoryList.style.maxHeight = `${Math.ceil(fifth.offsetTop + fifth.offsetHeight)}px`;
+    }
+
     function fillClientDetail(data, button) {
         const setText = (selector, value) => {
             const element = $(selector, clientModal);
@@ -1994,6 +2269,7 @@
             fillClientDetail(data, button);
             if (clientLoading) clientLoading.hidden = true;
             if (clientDetailContent) clientDetailContent.hidden = false;
+            limitClientHistory();
         } catch (error) {
             if (error.name === 'AbortError' || requestId !== clientDetailRequest) return;
             if (clientLoading) clientLoading.hidden = true;
@@ -2045,6 +2321,16 @@
     $$('[data-client-open]').forEach((button) => {
         button.addEventListener('click', () => openClientModal(button));
     });
+    // Toda la fila del cliente también abre la ficha (el nombre ya tiene su propio listener).
+    $$('tr[data-row]').forEach((row) => {
+        const trigger = $('[data-client-open]', row);
+        if (!trigger) return;
+        row.addEventListener('click', (event) => {
+            if (event.target.closest('a[href], button, input, select, textarea')) return;
+            trigger.focus({ preventScroll: true });
+            openClientModal(trigger);
+        });
+    });
     $$('[data-client-modal-close]').forEach((element) => element.addEventListener('click', closeClientModal));
     if (clientNotesForm) {
         clientNotesForm.addEventListener('submit', async (event) => {
@@ -2077,7 +2363,7 @@
         clientModalDialog.addEventListener('keydown', (event) => {
             if (event.key === 'Tab') {
                 const focusable = $$('button:not([disabled]), a[href], textarea:not([disabled])', clientModalDialog)
-                    .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
+                    .filter((element) => !element.closest('[hidden]') && !element.hasAttribute('data-picker-native') && element.getClientRects().length > 0);
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
                 if (event.shiftKey && document.activeElement === first) {

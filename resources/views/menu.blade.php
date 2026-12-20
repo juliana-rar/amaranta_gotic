@@ -19,7 +19,6 @@
                 <span class="menu-book__spinner" aria-hidden="true"></span>
                 <p>Preparando la carta…</p>
                 <div class="menu-book__progress" aria-hidden="true"><span data-book-progress></span></div>
-                <small>Un momento, estamos maquetando las páginas.</small>
             </div>
 
             <div class="menu-book__stage" data-book-stage hidden>

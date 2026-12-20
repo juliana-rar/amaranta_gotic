@@ -30,7 +30,7 @@ class CalendarNotificationsTest extends TestCase
         ]);
     }
 
-    public function test_calendar_shows_new_reservations_in_the_bell(): void
+    public function test_calendar_does_not_show_the_new_reservations_bell(): void
     {
         $this->login();
         $this->makeReservation('Ana Nueva');
@@ -38,20 +38,22 @@ class CalendarNotificationsTest extends TestCase
 
         $html = $this->get('/admin/calendario')->assertOk()->getContent();
 
-        $this->assertStringContainsString('data-notif-badge', $html);
-        $this->assertStringContainsString('>2</span>', $html, 'El contador debe mostrar 2 reservas nuevas.');
-        $this->assertStringContainsString('2 reserva(s) nueva(s)', $html);
-        $this->assertStringContainsString('Ana Nueva', $html);
-        $this->assertStringContainsString('Luis Nuevo', $html);
-        $this->assertStringContainsString('Marcar todas como vistas', $html);
+        $this->assertStringNotContainsString('data-notif', $html, 'La campana de reservas nuevas ya no aparece en el calendario.');
+        $this->assertStringNotContainsString('adm-notif__badge', $html);
+        $this->assertStringNotContainsString('has-new', $html);
+        $this->assertStringNotContainsString('Marcar todas como vistas', $html);
     }
 
-    /** Devuelve el HTML del panel desplegable de la campana. */
-    private function panelHtml(string $html): string
+    public function test_calendar_does_not_show_the_status_filter_dropdown(): void
     {
-        preg_match('/data-notif-panel.*?<\/ul>/s', $html, $matches);
+        $this->login();
+        $this->makeReservation('Ana Nueva');
 
-        return $matches[0] ?? '';
+        $html = $this->get('/admin/calendario')->assertOk()->getContent();
+
+        $this->assertStringNotContainsString('data-dropdown-kind="status"', $html, 'El desplegable de filtro por estado ya no aparece.');
+        $this->assertStringNotContainsString('adm-cal__filter-dot', $html);
+        $this->assertStringNotContainsString('Filtrar reservas por estado', $html);
     }
 
     public function test_reservations_created_before_are_not_new(): void
@@ -62,8 +64,8 @@ class CalendarNotificationsTest extends TestCase
 
         $html = $this->get('/admin/calendario')->assertOk()->getContent();
 
-        $this->assertSame(0, substr_count($this->panelHtml($html), 'data-notif-item'), 'Una reserva vista no debe aparecer en la campana.');
-        $this->assertStringContainsString('Sin novedades', $html);
+        $this->assertStringNotContainsString('data-notif-item', $html, 'La lista de reservas nuevas ya no existe.');
+        $this->assertStringNotContainsString('data-notif-panel', $html);
     }
 
     public function test_mark_all_as_seen_clears_the_badge(): void
@@ -73,10 +75,8 @@ class CalendarNotificationsTest extends TestCase
 
         $this->postJson('/admin/calendario/notificaciones/leer')->assertOk()->assertJson(['pending' => 0]);
 
-        $html = $this->get('/admin/calendario')->assertOk()->getContent();
-        $this->assertStringContainsString('Sin novedades', $html);
-        $this->assertSame(0, substr_count($this->panelHtml($html), 'data-notif-item'));
-        $this->assertStringNotContainsString('Ana Nueva', $this->panelHtml($html));
+        $this->get('/admin/calendario')->assertOk();
+        $this->assertSame(0, Reservation::whereNull('seen_at')->count());
     }
 
     public function test_single_reservation_can_be_marked_as_seen(): void
@@ -91,11 +91,6 @@ class CalendarNotificationsTest extends TestCase
 
         $this->assertNotNull($seen->fresh()->seen_at);
         $this->assertNull($keep->fresh()->seen_at);
-
-        $html = $this->get('/admin/calendario')->assertOk()->getContent();
-        $panel = $this->panelHtml($html);
-        $this->assertSame(1, substr_count($panel, 'data-notif-item'), 'Solo la reserva sin vista debe seguir en la campana.');
-        $this->assertStringContainsString('Queda Nueva', $panel);
-        $this->assertStringNotContainsString('Ya Vista', $panel);
+        $this->assertSame(1, Reservation::whereNull('seen_at')->count());
     }
 }

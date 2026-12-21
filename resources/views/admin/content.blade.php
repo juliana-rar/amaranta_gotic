@@ -90,6 +90,14 @@
             <x-admin.icon name="file" :size="16" />
             Carta en PDF
         </a>
+        <a href="#seccion-cta" data-content-nav>
+            <x-admin.icon name="image" :size="16" />
+            Banner final
+        </a>
+        <a href="#seccion-grupos" data-content-nav>
+            <x-admin.icon name="image" :size="16" />
+            Hero de grupos
+        </a>
     </aside>
 
     <form method="POST" action="/admin/contenido" class="adm-form" data-content-form enctype="multipart/form-data">
@@ -164,6 +172,72 @@
                                 </label>
                             </div>
                         </div>
+                    @endif
+                </div>
+            </div>
+        </section>
+
+        <section class="adm-card adm-content-section" id="seccion-cta" data-content-section>
+            <div class="adm-card__head">
+                <div class="adm-card__head-icon">
+                    <x-admin.icon name="image" :size="19" />
+                </div>
+                <div>
+                    <h2 class="adm-card__title">Banner final</h2>
+                    <p class="adm-card__subtitle">Imagen de fondo del bloque de cierre de la portada. Se muestra detrás del degradado actual, que la tiñe para conservar el estilo.</p>
+                </div>
+            </div>
+            <div class="adm-card__body">
+                <div class="adm-form-grid">
+                    <x-admin.field
+                        name="cta_banner_image"
+                        label="Imagen de fondo"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        hint="JPG, PNG o WebP de hasta 5 MB. Recomendado horizontal y amplio (por ejemplo 1600×700)."
+                    />
+                    @if(filled($content->cta_banner_image))
+                        <div class="adm-field-preview">
+                            <img src="{{ $content->cta_banner_image }}" alt="Vista previa del banner final" loading="lazy" decoding="async">
+                        </div>
+                        <label class="adm-check" for="cta_banner_image_remove">
+                            <input id="cta_banner_image_remove" type="checkbox" name="cta_banner_image_remove" value="1">
+                            <span class="adm-check__box" aria-hidden="true"><x-admin.icon name="check" :size="13" /></span>
+                            <span class="adm-check__label">Quitar imagen</span>
+                        </label>
+                    @endif
+                </div>
+            </div>
+        </section>
+
+        <section class="adm-card adm-content-section" id="seccion-grupos" data-content-section>
+            <div class="adm-card__head">
+                <div class="adm-card__head-icon">
+                    <x-admin.icon name="image" :size="19" />
+                </div>
+                <div>
+                    <h2 class="adm-card__title">Hero de grupos</h2>
+                    <p class="adm-card__subtitle">Imagen de fondo de la cabecera de /grupos. Si no se elige ninguna, se usa la imagen por defecto del diseño.</p>
+                </div>
+            </div>
+            <div class="adm-card__body">
+                <div class="adm-form-grid">
+                    <x-admin.field
+                        name="grupos_hero_image"
+                        label="Imagen de la cabecera"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        hint="JPG, PNG o WebP de hasta 5 MB. Recomendado horizontal y amplio (por ejemplo 1920×1000); el texto se superpone a la izquierda."
+                    />
+                    @if(filled($content->grupos_hero_image))
+                        <div class="adm-field-preview">
+                            <img src="{{ $content->grupos_hero_image }}" alt="Vista previa de la cabecera de grupos" loading="lazy" decoding="async">
+                        </div>
+                        <label class="adm-check" for="grupos_hero_image_remove">
+                            <input id="grupos_hero_image_remove" type="checkbox" name="grupos_hero_image_remove" value="1">
+                            <span class="adm-check__box" aria-hidden="true"><x-admin.icon name="check" :size="13" /></span>
+                            <span class="adm-check__label">Quitar imagen</span>
+                        </label>
                     @endif
                 </div>
             </div>

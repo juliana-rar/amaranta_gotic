@@ -16,7 +16,7 @@
     @if(view()->yieldContent('page', 'home') === 'home')
         <link rel="stylesheet" href="/css/legacy-base.css">
         <link rel="stylesheet" href="/css/legacy-site.css">
-        <link rel="stylesheet" href="/css/legacy-home.css">
+        <link rel="stylesheet" href="/css/legacy-home.css?v={{ filemtime(public_path('css/legacy-home.css')) }}">
         <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v={{ filemtime(public_path('vendor/leaflet/leaflet.css')) }}">
     @endif
 </head>
@@ -38,6 +38,6 @@
     <script src="/vendor/pdfjs/pdf.min.js?v={{ filemtime(public_path('vendor/pdfjs/pdf.min.js')) }}" defer></script>
     <script src="/js/menu-book.js?v={{ filemtime(public_path('js/menu-book.js')) }}" defer></script>
 @endif
-<script src="/js/app.js" defer></script>
+<script src="/js/app.js?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
 </body>
 </html>

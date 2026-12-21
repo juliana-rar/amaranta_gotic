@@ -78,7 +78,6 @@
                 </article>
             @endforeach
         </div>
-        <div class="menu-band__cta reveal"><a class="button" href="/menu">{{ t('home.menu.cta') }} <span aria-hidden="true">↗</span></a></div>
     </div>
 </section>
 
@@ -97,8 +96,6 @@
 @endif
 
 @php
-    $serviceWords = explode(' ', trim(t('home.services.title')));
-    $lastServiceWord = count($serviceWords) - 1;
     $services = [
         [
             'title' => 'Restaurante',
@@ -125,11 +122,7 @@
 
 <section class="features container">
     <div class="features__head reveal">
-        <h2 class="features__title">
-            @foreach ($serviceWords as $i => $word)
-                <span @if($i === $lastServiceWord) class="is-accent" @endif>{{ $word }}</span>
-            @endforeach
-        </h2>
+        <h2 class="features__title">{{ t('home.services.title') }}</h2>
         <span class="features__ornament" aria-hidden="true"><i></i><b>✦</b><i></i></span>
     </div>
 
@@ -168,10 +161,6 @@
     </div>
 </section>
 
-<section class="ribbon">
-    <a class="reveal" href="/reservar">{{ str_replace('{phone}', $site->contact_phone, t('home.ribbon')) }}</a>
-</section>
-
 <section class="home-map">
     <div class="home-map__canvas" id="home-map" data-lat="{{ $mapLat }}" data-lng="{{ $mapLng }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel"></div>
     <a class="home-map__link" href="{{ $mapLink }}" target="_blank" rel="noopener">Ver en Google Maps</a>
@@ -180,7 +169,6 @@
 <section class="dish-showcase container">
     <div class="section-head reveal" data-align="center">
         <span class="eyebrow">{{ t('home.menus.eyebrow') }}</span>
-        <h2>{{ t('home.menus.title') }}</h2>
     </div>
 
     <div class="menus-grid stagger">
@@ -207,8 +195,8 @@
 
 @if($gallery->isNotEmpty())
     <section class="gallery">
-        <div class="reveal">
-            <div class="carousel">
+        <div>
+            <div class="carousel" data-autoplay="off">
                 <div class="carousel__track">
                     @foreach($gallery as $i => $image)
                         <div class="carousel__slide" @if($i === 0) data-active="true" @endif>
@@ -239,7 +227,6 @@
         <div class="container">
             <div class="section-head reveal" data-align="center">
                 <span class="eyebrow">{{ t('home.testimonials.eyebrow') }}</span>
-                <h2>{{ t('home.testimonials.title') }}</h2>
             </div>
         </div>
         <div class="testimonial-viewport">
@@ -272,7 +259,9 @@
     </div>
 </section>
 
-<section class="cta-banner">
+@php($ctaBannerImage = trim((string) $site->cta_banner_image))
+@php($ctaBannerReady = $ctaBannerImage !== '' && (! str_starts_with($ctaBannerImage, '/') || is_file(public_path(ltrim($ctaBannerImage, '/')))))
+<section class="cta-banner{{ $ctaBannerReady ? ' cta-banner--has-bg' : '' }}"@if($ctaBannerReady) style="--cta-img: url('{{ $ctaBannerImage }}')"@endif>
     <div class="container cta-banner__inner reveal">
         <div>
             <h2>{{ t('home.cta.title') }}</h2>

@@ -7,6 +7,7 @@ use App\Models\SiteContent;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 
 class ContentController extends Controller
@@ -22,11 +23,13 @@ class ContentController extends Controller
     {
         $request->validate([
             'menu_pdf' => ['nullable', 'file', 'mimes:pdf', 'max:51200'],
+            'cta_banner_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'grupos_hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $content = SiteContent::firstOrNew(['id' => 1]);
         $data = $request->only($content->getFillable());
-        unset($data['menu_pdf_path']);
+        unset($data['menu_pdf_path'], $data['cta_banner_image'], $data['grupos_hero_image']);
 
         if ($request->hasFile('menu_pdf')) {
             $this->deleteMenuPdf($content->menu_pdf_path);
@@ -44,6 +47,22 @@ class ContentController extends Controller
             $data['menu_pdf_path'] = null;
         }
 
+        if ($request->hasFile('cta_banner_image')) {
+            $this->deleteUploadedImage($content->cta_banner_image, '/uploads/cta/');
+            $data['cta_banner_image'] = $this->storeImage($request->file('cta_banner_image'), 'cta');
+        } elseif ($request->boolean('cta_banner_image_remove')) {
+            $this->deleteUploadedImage($content->cta_banner_image, '/uploads/cta/');
+            $data['cta_banner_image'] = null;
+        }
+
+        if ($request->hasFile('grupos_hero_image')) {
+            $this->deleteUploadedImage($content->grupos_hero_image, '/uploads/grupos/');
+            $data['grupos_hero_image'] = $this->storeImage($request->file('grupos_hero_image'), 'grupos');
+        } elseif ($request->boolean('grupos_hero_image_remove')) {
+            $this->deleteUploadedImage($content->grupos_hero_image, '/uploads/grupos/');
+            $data['grupos_hero_image'] = null;
+        }
+
         $content->fill($data);
         $content->save();
 
@@ -55,6 +74,34 @@ class ContentController extends Controller
     private function deleteMenuPdf(?string $path): void
     {
         if (! $path || ! str_starts_with($path, '/uploads/menu/')) {
+            return;
+        }
+
+        $absolute = public_path(ltrim($path, '/'));
+
+        if (is_file($absolute)) {
+            @unlink($absolute);
+        }
+    }
+
+    /** Guarda una imagen subida desde el panel en public/uploads/<carpeta>. */
+    private function storeImage(UploadedFile $file, string $folder): string
+    {
+        $directory = public_path('uploads/'.$folder);
+        if (! is_dir($directory)) {
+            @mkdir($directory, 0755, true);
+        }
+
+        $name = bin2hex(random_bytes(16)).'.'.($file->extension() ?: 'jpg');
+        $file->move($directory, $name);
+
+        return '/uploads/'.$folder.'/'.$name;
+    }
+
+    /** Borra el archivo solo si vive dentro de esa carpeta de subidas. */
+    private function deleteUploadedImage(?string $path, string $prefix): void
+    {
+        if (! $path || ! str_starts_with($path, $prefix)) {
             return;
         }
 

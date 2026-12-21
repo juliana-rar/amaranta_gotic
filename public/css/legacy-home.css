@@ -137,15 +137,28 @@ main > section { padding: 0; }
     .brasa-feature .carousel { height: clamp(7.5rem, 18vh, 12rem); }
 }
 
+/* Banda de la carta: filetes finos, retícula con divisores y arcos con halo.
+   Es una de las primeras secciones que se ve, así que se trata como una
+   página de catálogo: fondo degradado, hairlines de cobre y marcos dobles
+   en las fotografías. */
 .menu-band {
     --menu-arch: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%20preserveAspectRatio='none'%3E%3Cpath%20d='M50%200C62%200%20100%2018%20100%2035V100H0V35C0%2018%2038%200%2050%200Z'%20fill='white'/%3E%3C/svg%3E");
-    background: var(--color-bg-soft);
+    position: relative;
+    /* Degradado de tres zonas: negro puro arriba y abajo (dos tercios de la
+       banda entre los dos), y el tono cálido de siempre solo en el centro,
+       donde van las tarjetas. */
+    background:
+        radial-gradient(ellipse 58% 38% at 50% 50%, rgba(211, 138, 80, .16), transparent 70%),
+        linear-gradient(180deg, #000000 0%, #000000 20%, #161310 37%, #252019 50%, #161310 63%, #000000 80%, #000000 100%);
     color: var(--color-on-dark);
-    border-block: 1px solid var(--color-border);
-    padding-block: var(--space-6);
+    /* Menos aire arriba: la banda queda pegada a la sección anterior. */
+    padding-top: clamp(2.25rem, 3vw, 3.5rem);
+    padding-bottom: clamp(var(--space-6), 4.5vw, var(--space-7));
 }
+/* Sin filetes horizontales: la banda se funde con el hero (arriba) y con el
+   vídeo de brasa (abajo) sin ninguna línea de separación. */
 .menu-band__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-3); }
-@media (min-width: 42rem) { .menu-band__grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-7) var(--space-6); } }
+@media (min-width: 42rem) { .menu-band__grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-6) var(--space-4); } }
 .menu-band__arch, .menu-band__arch-inner, .menu-band__arch img, .menu-band__fallback {
     -webkit-mask-image: var(--menu-arch);
     mask-image: var(--menu-arch);
@@ -156,7 +169,7 @@ main > section { padding: 0; }
 }
 .menu-band__figure {
     position: relative;
-    width: min(100%, 9rem);
+    width: min(100%, 10.5rem);
     margin-inline: auto;
     isolation: isolate;
     transition: transform 700ms var(--ease);
@@ -164,12 +177,12 @@ main > section { padding: 0; }
 .menu-band__figure::before {
     content: '';
     position: absolute;
-    inset: 12% -14% 0;
+    inset: 14% -18% -6%;
     z-index: -1;
     border-radius: 50%;
-    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary) 34%, transparent), transparent 68%);
-    opacity: 0;
-    transform: scale(.8);
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary) 40%, transparent), transparent 68%);
+    opacity: .4;
+    transform: scale(.94);
     transition: opacity 700ms var(--ease), transform 700ms var(--ease);
 }
 .menu-band__arch {
@@ -178,25 +191,54 @@ main > section { padding: 0; }
     width: 100%;
     aspect-ratio: 0.65;
     padding: 1px;
-    background: linear-gradient(160deg, rgba(237, 196, 156, .9), rgba(211, 138, 80, .45) 50%, rgba(211, 138, 80, .12));
+    /* Marco metálico: luz arriba, cobre en el medio y vuelve a clararse abajo. */
+    background: linear-gradient(165deg, rgba(255, 247, 238, .82) 0%, rgba(237, 196, 156, .52) 24%, rgba(211, 138, 80, .4) 58%, rgba(169, 101, 53, .34) 80%, rgba(246, 234, 215, .28) 100%);
     transition: background 700ms var(--ease);
 }
-.menu-band__arch-inner { position: relative; width: 100%; height: 100%; padding: 4px; background: var(--color-bg-soft); overflow: hidden; }
+/* Paspartú con profundidad: degradado vertical y luz de captura arriba. */
+.menu-band__arch-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    background: linear-gradient(180deg, #241f19 0%, #171310 100%);
+    box-shadow: inset 0 1px 0 rgba(246, 234, 215, .06);
+    overflow: hidden;
+}
+/* Segundo arco, algo mayor: doble filete en silueta alrededor de la foto. */
+.menu-band__figure::after {
+    content: '';
+    position: absolute;
+    inset: -6px -6px 0;
+    z-index: -2;
+    background: linear-gradient(165deg, rgba(246, 234, 215, .3) 0%, rgba(211, 138, 80, .16) 58%, rgba(211, 138, 80, .05) 100%);
+    -webkit-mask-image: var(--menu-arch);
+    mask-image: var(--menu-arch);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    transition: opacity 700ms var(--ease);
+}
 .menu-band__arch-inner::before, .menu-band__arch-inner::after {
     content: '';
     position: absolute;
-    inset: 4px;
+    inset: 6px;
     z-index: 2;
     pointer-events: none;
-    opacity: 0;
 }
+/* Viñeta permanente: da profundidad a la foto incluso sin pasar el ratón.
+   En su borde interior se dibuja el segundo filete del marco. */
 .menu-band__arch-inner::before {
-    background: linear-gradient(180deg, transparent 45%, rgba(8, 7, 6, .5));
+    background: linear-gradient(180deg, rgba(8, 7, 6, .32) 0%, rgba(8, 7, 6, 0) 34%, rgba(8, 7, 6, .18) 62%, rgba(8, 7, 6, .62) 100%);
+    box-shadow: inset 0 0 0 1px rgba(246, 234, 215, .15);
+    opacity: .9;
     transition: opacity 700ms var(--ease);
 }
 .menu-band__arch-inner::after {
-    background: linear-gradient(110deg, transparent 30%, rgba(255, 235, 210, .42) 50%, transparent 70%);
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 235, 210, .38) 50%, transparent 70%);
     transform: translateX(-130%);
+    opacity: 0;
 }
 .menu-band__arch img, .menu-band__fallback {
     display: block;
@@ -204,35 +246,68 @@ main > section { padding: 0; }
     height: 100%;
     object-fit: cover;
     background: var(--color-bg);
+    filter: saturate(.92) contrast(1.06) brightness(.95);
     transition: transform 850ms cubic-bezier(.16, 1, .3, 1), filter 850ms var(--ease);
 }
 .menu-band__fallback { display: grid; place-items: center; font-size: 2rem; }
-.menu-band__item { text-align: center; }
+.menu-band__item { position: relative; text-align: center; padding-inline: clamp(.25rem, 1.2vw, 1.4rem); }
 .menu-band__item:hover .menu-band__figure { transform: translateY(-8px); }
 .menu-band__item:hover .menu-band__figure::before { opacity: 1; transform: scale(1); }
-.menu-band__item:hover .menu-band__arch { background: linear-gradient(160deg, rgba(255, 226, 193, 1), rgba(237, 196, 156, .75) 50%, rgba(211, 138, 80, .35)); }
-.menu-band__item:hover .menu-band__arch-inner::before { opacity: 1; }
+.menu-band__item:hover .menu-band__arch { background: linear-gradient(165deg, rgba(255, 252, 248, .95) 0%, rgba(246, 224, 200, .72) 26%, rgba(226, 166, 110, .58) 58%, rgba(211, 138, 80, .46) 82%, rgba(246, 234, 215, .44) 100%); }
+.menu-band__item:hover .menu-band__figure::after { opacity: 1; background: linear-gradient(165deg, rgba(246, 234, 215, .5) 0%, rgba(211, 138, 80, .3) 58%, rgba(211, 138, 80, .1) 100%); }
+.menu-band__item:hover .menu-band__arch-inner::before { opacity: .55; }
 .menu-band__item:hover .menu-band__arch-inner::after { animation: menu-band-sheen 900ms var(--ease) forwards; }
-.menu-band__item:hover .menu-band__arch img { transform: scale(1.08); }
+.menu-band__item:hover .menu-band__arch img { transform: scale(1.06); filter: saturate(1) contrast(1.06) brightness(1.02); }
 @keyframes menu-band-sheen {
     0% { opacity: 0; transform: translateX(-130%); }
     25% { opacity: 1; }
     100% { opacity: 0; transform: translateX(130%); }
 }
-.menu-band__index { display: block; margin-top: var(--space-3); color: var(--color-primary); font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-widest); transition: color 500ms var(--ease), transform 500ms var(--ease); }
+.menu-band__index {
+    display: block;
+    margin-top: clamp(1.1rem, 1.6vw, 1.5rem);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-widest);
+    transition: color 500ms var(--ease), transform 500ms var(--ease);
+}
+.menu-band__index::after {
+    content: '';
+    display: block;
+    width: 1.9rem;
+    height: 1px;
+    margin: .55rem auto 0;
+    background: linear-gradient(90deg, transparent, rgba(211, 138, 80, .75), transparent);
+    transition: width 500ms var(--ease);
+}
 .menu-band__item:hover .menu-band__index { color: var(--color-accent-light); transform: translateY(-2px); }
-.menu-band__item h3 { color: var(--color-on-dark); font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 500; letter-spacing: -.01em; margin: .4rem 0 .35rem; transition: color 500ms var(--ease); }
+.menu-band__item:hover .menu-band__index::after { width: 2.6rem; }
+.menu-band__item h3 {
+    color: var(--color-on-dark);
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 1.15rem + .9vw, 1.95rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.012em;
+    margin: .6rem 0 .45rem;
+    transition: color 500ms var(--ease);
+}
 .menu-band__item:hover h3 { color: var(--color-accent-light); }
-.menu-band__item p { color: var(--color-on-dark-muted); font-size: var(--text-sm); line-height: 1.6; margin: 0; }
+.menu-band__item p {
+    color: var(--color-on-dark-muted);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    max-width: 34ch;
+    margin: 0 auto;
+}
 @media (prefers-reduced-motion: reduce) {
-    .menu-band__figure, .menu-band__figure::before, .menu-band__arch, .menu-band__arch-inner::before, .menu-band__arch img, .menu-band__fallback, .menu-band__index, .menu-band__item h3 { transition: none; }
+    .menu-band__figure, .menu-band__figure::before, .menu-band__figure::after, .menu-band__arch, .menu-band__arch-inner::before, .menu-band__arch img, .menu-band__fallback, .menu-band__index, .menu-band__index::after, .menu-band__item h3 { transition: none; }
     .menu-band__item:hover .menu-band__figure { transform: none; }
     .menu-band__item:hover .menu-band__arch-inner::after { animation: none; }
     .menu-band__item:hover .menu-band__arch img { transform: none; }
 }
-.menu-band__cta { display: flex; justify-content: center; margin-top: var(--space-5); }
-.menu-band__cta .button { border-radius: 0; letter-spacing: var(--tracking-widest); padding: .75rem 1.6rem; }
-.menu-band__cta .button span { margin-left: .35rem; font-size: 1rem; line-height: 1; }
 
 /* Historia en vertical: los tres bloques se apilan en una sola columna,
    con un número editorial a la izquierda y un filete que se traza al
@@ -243,7 +318,9 @@ main > section { padding: 0; }
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-block: var(--section-space);
+    /* Menos aire: queda más pegada a la sección de servicios. */
+    padding-top: clamp(1.5rem, 2vw, 2.5rem);
+    padding-bottom: clamp(2rem, 3vw, 3.5rem);
     border-bottom: 1px solid var(--color-border);
 }
 .origin__block {
@@ -252,7 +329,7 @@ main > section { padding: 0; }
     grid-template-columns: clamp(2.6rem, 6vw, 5rem) minmax(0, 1fr);
     column-gap: clamp(1.1rem, 3.5vw, 3rem);
     align-items: start;
-    padding-block: clamp(1.75rem, 3.4vw, 2.9rem);
+    padding-block: clamp(1.25rem, 2.4vw, 2rem);
 }
 /* Filete superior: se dibuja de izquierda a derecha cuando el bloque entra */
 .origin__block::after {
@@ -353,22 +430,6 @@ main > section { padding: 0; }
     .origin__content .wi { transform: none; transition: none; }
     .origin .origin__block.reveal::after { transform: none; transition: none; }
 }
-
-.ribbon {
-    background: var(--color-bg-soft);
-    border-block: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
-    padding-block: var(--space-4);
-    text-align: center;
-}
-.ribbon a {
-    color: var(--color-on-dark);
-    text-decoration: none;
-    font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    letter-spacing: 0.01em;
-    transition: color var(--transition-fast) ease;
-}
-.ribbon a:hover { color: var(--color-accent-light); }
 
 .home-map {
     position: relative;
@@ -613,7 +674,8 @@ main > section { padding: 0; }
     --ease-out: cubic-bezier(.16, 1, .3, 1);
     display: block;
     padding-top: clamp(1.75rem, 2vw + 1rem, 2.75rem);
-    padding-bottom: var(--section-space);
+    /* Menos aire hacia la sección de historia que viene justo debajo. */
+    padding-bottom: clamp(2.25rem, 3vw, 3.75rem);
 }
 .features__head {
     display: flex;
@@ -623,21 +685,17 @@ main > section { padding: 0; }
     gap: var(--space-3);
     margin-bottom: clamp(1.75rem, 2.5vw + .5rem, 3rem);
 }
+/* Mismo estilo que el eyebrow «Menús de grupo» de la propia home: etiqueta
+   corta en cobre, Inter, mayúsculas y tracking amplio (sin cursiva). */
 .features__title {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(1.9rem, 1.1rem + 2vw, 2.9rem);
-    font-weight: 500;
-    line-height: 1.06;
-    letter-spacing: -0.015em;
-    color: var(--color-on-dark);
-}
-.features__title span { display: inline-block; }
-.features__title .is-accent {
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--color-accent-light);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-primary);
 }
 /* Filete ornamental: las dos líneas se dibujan desde fuera hacia dentro y
    la estrella aparece al final, cuando la cabecera ya entró en pantalla. */
@@ -879,8 +937,10 @@ main > section { padding: 0; }
 .section-head[data-align="center"] { flex-direction: column; align-items: center; text-align: center; }
 
 /* ——— Menús de grupo en portada: tres tarjetas editoriales ——— */
-.dish-showcase { padding-block: var(--section-space); }
-.dish-showcase .section-head { margin-bottom: clamp(var(--space-5), 3vw + 1rem, var(--space-7)); }
+/* Menos aire con el mapa que viene justo encima. */
+.dish-showcase { padding-top: clamp(2.25rem, 3vw, 3.5rem); padding-bottom: var(--section-space); }
+/* Solo queda la etiqueta: el hueco bajo ella se reduce. */
+.dish-showcase .section-head { margin-bottom: clamp(1.75rem, 2.5vw, 2.75rem); }
 
 .menus-grid {
     --ease-out: cubic-bezier(.16, 1, .3, 1);
@@ -1088,8 +1148,10 @@ main > section { padding: 0; }
     .menus-grid .menu-card__media { clip-path: none; transition: none; }
 }
 
-.testimonials { padding-block: var(--section-space); overflow: hidden; }
-.testimonials .section-head { margin-bottom: var(--space-6); }
+/* Menos aire con la galería que viene justo encima. */
+.testimonials { padding-top: clamp(2.25rem, 3vw, 3.5rem); padding-bottom: var(--section-space); overflow: hidden; }
+/* Solo queda la etiqueta: el hueco bajo ella se reduce. */
+.testimonials .section-head { margin-bottom: clamp(1.75rem, 2.5vw, 2.75rem); }
 .testimonial-viewport {
     width: 100%;
     overflow-x: auto;
@@ -1167,6 +1229,18 @@ main > section { padding: 0; }
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
     pointer-events: none;
+}
+/* Fondo con imagen elegida desde el admin (/admin/contenido → Banner final).
+   La foto se coloca por debajo del degradado original, que aquí va con
+   transparencia (78–84 %): el bloque recupera el aspecto de antes y la
+   foto asoma con poca opacidad, como una textura de fondo. */
+.cta-banner--has-bg::before {
+    background:
+        radial-gradient(ellipse at 12% 45%, rgba(211, 138, 80, .2), transparent 55%),
+        radial-gradient(ellipse at 88% 15%, rgba(237, 196, 156, .09), transparent 50%),
+        linear-gradient(120deg, rgba(27, 22, 18, .78) 0%, rgba(14, 12, 11, .84) 58%, rgba(25, 20, 16, .78) 100%),
+        var(--cta-img) center / cover no-repeat,
+        linear-gradient(120deg, #1b1612 0%, #0e0c0b 58%, #191410 100%);
 }
 .cta-banner__inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); text-align: center; }
 @media (min-width: 48rem) { .cta-banner__inner { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-6); text-align: left; } }

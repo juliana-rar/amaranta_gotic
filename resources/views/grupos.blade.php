@@ -5,7 +5,9 @@
 
 @section('content')
 @php($site = site_content())
-<section data-page-hero>
+@php($gruposHero = trim((string) $site->grupos_hero_image))
+@php($gruposHeroReady = $gruposHero !== '' && (! str_starts_with($gruposHero, '/') || is_file(public_path(ltrim($gruposHero, '/')))))
+<section data-page-hero @if($gruposHeroReady)style="--hero-img: url('{{ $gruposHero }}')"@endif>
     <div class="container">
         <span class="eyebrow">{{ t('grupos.hero.eyebrow') }}</span>
         <h1>{{ t('grupos.hero.title') }}</h1>

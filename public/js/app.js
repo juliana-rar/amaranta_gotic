@@ -116,6 +116,8 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
     const counterCurrent = carousel.querySelector('[data-carousel-current]');
     let index = Math.max(0, slides.findIndex((slide) => slide.dataset.active === 'true'));
     let timer;
+    // data-autoplay="off" → la sección no rota sola (p. ej. la galería).
+    const autoplay = carousel.dataset.autoplay !== 'off';
     let isVisible = !('IntersectionObserver' in window);
 
     const loadSlideImage = (slide) => {
@@ -154,7 +156,7 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
     const start = () => {
         stop();
         syncVideoPlayback();
-        if (slides.length > 1 && !prefersReducedMotion && isVisible && !document.hidden) {
+        if (autoplay && slides.length > 1 && !prefersReducedMotion && isVisible && !document.hidden) {
             timer = window.setInterval(() => {
                 index = (index + 1) % slides.length;
                 render();

@@ -45,7 +45,11 @@
 
                     <div data-panels>
                         <div data-panel class="{{ $step === 1 ? 'is-active' : '' }}">
-                            <h2>¿Quién viene?</h2>
+                            <div data-panel-head>
+                                <span class="resv-panel__eyebrow">Paso 01 · Tus datos</span>
+                                <h2>¿Quién viene?</h2>
+                                <p class="resv-panel__lead">Solo necesitamos tus datos de contacto para localizarte y confirmarte la mesa.</p>
+                            </div>
                             <div data-field>
                                 <label for="customer_name">Nombre y apellidos</label>
                                 <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name', $data['customer_name']) }}" placeholder="Tu nombre" autocomplete="name">
@@ -65,28 +69,32 @@
                                     <label for="party_size">Comensales</label>
                                     <div class="resv-quantity" data-quantity-stepper>
                                         <input id="party_size" type="number" min="1" max="20" step="1" name="party_size" value="{{ old('party_size', $data['party_size']) }}">
-                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un comensal">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar un comensal">↓</button></span>
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un comensal">+</button><button type="button" data-quantity-step="-1" aria-label="Quitar un comensal">−</button></span>
                                     </div>
                                 </div>
                                 <div data-field>
                                     <label for="children_count">Niños</label>
                                     <div class="resv-quantity" data-quantity-stepper>
                                         <input id="children_count" type="number" min="0" max="20" step="1" name="children_count" value="{{ old('children_count', $data['children_count']) }}">
-                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un niño">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar un niño">↓</button></span>
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir un niño">+</button><button type="button" data-quantity-step="-1" aria-label="Quitar un niño">−</button></span>
                                     </div>
                                 </div>
                                 <div data-field>
                                     <label for="high_chair_count">Sillas altas</label>
                                     <div class="resv-quantity" data-quantity-stepper>
                                         <input id="high_chair_count" type="number" min="0" max="20" step="1" name="high_chair_count" value="{{ old('high_chair_count', $data['high_chair_count']) }}">
-                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir una silla alta">↑</button><button type="button" data-quantity-step="-1" aria-label="Quitar una silla alta">↓</button></span>
+                                        <span class="resv-quantity__controls"><button type="button" data-quantity-step="1" aria-label="Añadir una silla alta">+</button><button type="button" data-quantity-step="-1" aria-label="Quitar una silla alta">−</button></span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <div data-panel class="{{ $step === 2 ? 'is-active' : '' }}">
-                            <h2>¿Qué día?</h2>
+                            <div data-panel-head>
+                                <span class="resv-panel__eyebrow">Paso 02 · La fecha</span>
+                                <h2>¿Qué día?</h2>
+                                <p class="resv-panel__lead">Elige el día de tu visita: las fechas anteriores a hoy no están disponibles.</p>
+                            </div>
                             <div data-field>
                                 <label for="date">Elige la fecha de tu visita</label>
                                 <input class="resv-calendar__native" id="date" type="date" name="date" value="{{ old('date', $data['date']) }}" min="{{ now()->toDateString() }}" aria-hidden="true" tabindex="-1">
@@ -103,7 +111,11 @@
                         </div>
 
                         <div data-panel class="{{ $step === 3 ? 'is-active' : '' }}">
-                            <h2>¿A qué hora?</h2>
+                            <div data-panel-head>
+                                <span class="resv-panel__eyebrow">Paso 03 · La hora</span>
+                                <h2>¿A qué hora?</h2>
+                                <p class="resv-panel__lead">Selecciona la franja y la hora que mejor te vengan.</p>
+                            </div>
                             <div data-picker>
                                 <label>
                                     <input type="radio" name="period" value="lunch" @if(old('period', $data['period']) === 'lunch') checked @endif>
@@ -132,7 +144,11 @@
                         </div>
 
                         <div data-panel class="{{ $step === 4 ? 'is-active' : '' }}">
-                            <h2>Confirma tu reserva</h2>
+                            <div data-panel-head>
+                                <span class="resv-panel__eyebrow">Paso 04 · Revisión</span>
+                                <h2>Confirma tu reserva</h2>
+                                <p class="resv-panel__lead">Comprueba que todo esté bien antes de enviar la solicitud.</p>
+                            </div>
                             <div data-summary>
                                 <div><span>Nombre</span><strong>{{ $data['customer_name'] }}</strong></div>
                                 <div><span>Teléfono</span><strong>{{ $data['phone'] ?: '—' }}</strong></div>
@@ -143,7 +159,7 @@
                             </div>
                             <div data-field>
                                 <label for="comments">Algo que debamos saber</label>
-                                <textarea id="comments" name="comments" rows="3" placeholder="Celebración, alergias, silla alta…">{{ old('comments', $data['comments']) }}</textarea>
+                                <textarea id="comments" name="comments" rows="2" placeholder="Celebración, alergias, silla alta…">{{ old('comments', $data['comments']) }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -156,6 +172,7 @@
                         @if($step > 1)
                             <button type="submit" class="btn" data-variant="outline" name="go" value="{{ $step - 1 }}">← Atrás</button>
                         @endif
+                        <span class="resv-nav__count" aria-hidden="true">Paso {{ $step }} de 4</span>
                         @if($step < 4)
                             <button type="submit" class="btn" name="go" value="{{ $step + 1 }}">Siguiente →</button>
                         @else

@@ -17,6 +17,8 @@
         <link rel="stylesheet" href="/css/legacy-base.css">
         <link rel="stylesheet" href="/css/legacy-site.css">
         <link rel="stylesheet" href="/css/legacy-home.css?v={{ filemtime(public_path('css/legacy-home.css')) }}">
+    @endif
+    @if(in_array(view()->yieldContent('page', 'home'), ['home', 'ubicacion'], true))
         <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v={{ filemtime(public_path('vendor/leaflet/leaflet.css')) }}">
     @endif
 </head>
@@ -30,7 +32,7 @@
 @include('partials.footer')
 
 <button type="button" class="to-top" aria-label="Volver arriba">↑</button>
-@if(view()->yieldContent('page', 'home') === 'home')
+@if(in_array(view()->yieldContent('page', 'home'), ['home', 'ubicacion'], true))
     <script src="/vendor/leaflet/leaflet.js?v={{ filemtime(public_path('vendor/leaflet/leaflet.js')) }}" defer></script>
     <script src="/js/home-map.js?v={{ filemtime(public_path('js/home-map.js')) }}" defer></script>
 @endif

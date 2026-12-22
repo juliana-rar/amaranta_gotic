@@ -162,8 +162,11 @@
 </section>
 
 <section class="home-map">
-    <div class="home-map__canvas" id="home-map" data-lat="{{ $mapLat }}" data-lng="{{ $mapLng }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel"></div>
-    <a class="home-map__link" href="{{ $mapLink }}" target="_blank" rel="noopener">Ver en Google Maps</a>
+    <div class="home-map__canvas" data-leaflet-map data-lat="{{ $mapLat }}" data-lng="{{ $mapLng }}" data-href="{{ $mapLink }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel, 6"></div>
+    <p class="map-caption">
+        <strong>{{ preg_replace('/\s+/', ' ', trim((string) $site->location_address)) }}</strong>
+        <span>Pulsa el mapa para abrirlo en Google Maps</span>
+    </p>
 </section>
 
 <section class="dish-showcase container">

@@ -98,6 +98,10 @@
             <x-admin.icon name="image" :size="16" />
             Hero de grupos
         </a>
+        <a href="#seccion-logo" data-content-nav>
+            <x-admin.icon name="image" :size="16" />
+            Logotipo
+        </a>
     </aside>
 
     <form method="POST" action="/admin/contenido" class="adm-form" data-content-form enctype="multipart/form-data">
@@ -237,6 +241,39 @@
                             <input id="grupos_hero_image_remove" type="checkbox" name="grupos_hero_image_remove" value="1">
                             <span class="adm-check__box" aria-hidden="true"><x-admin.icon name="check" :size="13" /></span>
                             <span class="adm-check__label">Quitar imagen</span>
+                        </label>
+                    @endif
+                </div>
+            </div>
+        </section>
+
+        <section class="adm-card adm-content-section" id="seccion-logo" data-content-section>
+            <div class="adm-card__head">
+                <div class="adm-card__head-icon">
+                    <x-admin.icon name="image" :size="19" />
+                </div>
+                <div>
+                    <h2 class="adm-card__title">Logotipo</h2>
+                    <p class="adm-card__subtitle">Archivo de la marca que se muestra en la cabecera de la web (site-header__brand-mark) y en la barra lateral del panel (adm-brand__mark, visible por ejemplo en el calendario).</p>
+                </div>
+            </div>
+            <div class="adm-card__body">
+                <div class="adm-form-grid">
+                    <x-admin.field
+                        name="brand_logo"
+                        label="Archivo del logotipo"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        hint="JPG, PNG o WebP de hasta 5 MB. Recomendado cuadrado y con fondo transparente (por ejemplo 300×300). Sin archivo, se usa el logotipo por defecto."
+                    />
+                    <div class="adm-field-preview">
+                        <img src="{{ filled($content->brand_logo) ? $content->brand_logo : '/images/amaranta-logo.png' }}" alt="Logotipo actual" loading="lazy" decoding="async">
+                    </div>
+                    @if(filled($content->brand_logo))
+                        <label class="adm-check" for="brand_logo_remove">
+                            <input id="brand_logo_remove" type="checkbox" name="brand_logo_remove" value="1">
+                            <span class="adm-check__box" aria-hidden="true"><x-admin.icon name="check" :size="13" /></span>
+                            <span class="adm-check__label">Quitar logotipo (volver al de diseño)</span>
                         </label>
                     @endif
                 </div>

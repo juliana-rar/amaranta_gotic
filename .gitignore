@@ -33,6 +33,8 @@ src/PosReserva.Web/wwwroot/uploads/
 !/public/uploads/dishes/.gitkeep
 /public/uploads/gallery/*
 !/public/uploads/gallery/.gitkeep
+/public/uploads/logo/*
+!/public/uploads/logo/.gitkeep
 
 ## Local media assets (only the images used by the site are tracked)
 /media/*

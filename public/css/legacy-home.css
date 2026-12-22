@@ -599,7 +599,7 @@ main > section { padding: 0; }
     letter-spacing: .01em;
 }
 .hero__actions { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; margin-top: var(--space-5); }
-.hero__actions .button { border-color: rgba(237, 196, 156, .7); border-radius: 0; padding: .85rem 1.9rem; letter-spacing: var(--tracking-widest); }
+.hero__actions .button { border-color: rgba(247, 236, 223, .34); border-radius: 0; padding: .85rem 1.9rem; letter-spacing: var(--tracking-widest); }
 .hero__link {
     display: inline-flex;
     align-items: center;
@@ -1246,7 +1246,8 @@ main > section { padding: 0; }
 @media (min-width: 48rem) { .cta-banner__inner { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-6); text-align: left; } }
 .cta-banner h2 { color: var(--color-on-dark); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; letter-spacing: -.02em; margin-bottom: .45rem; }
 .cta-banner p { color: var(--color-on-dark-muted); max-width: 34rem; margin: 0; }
-.cta-banner .button { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); border-radius: 0; letter-spacing: var(--tracking-widest); flex: none; }
-.cta-banner .button:hover { background: var(--color-accent-light); border-color: var(--color-accent-light); color: var(--color-bg); }
+.cta-banner .button { background: var(--btn-gradient); box-shadow: var(--btn-shadow); border-color: transparent; color: var(--btn-ink); text-shadow: var(--btn-ink-shadow); border-radius: 0; letter-spacing: var(--tracking-widest); flex: none; }
+.cta-banner .button:hover { background: var(--btn-gradient-hover); box-shadow: var(--btn-shadow-hover); border-color: transparent; color: var(--btn-ink); transform: translateY(-2px); }
+.cta-banner .button:active { box-shadow: var(--btn-shadow-active); transform: translateY(1px); }
 
 @media (prefers-reduced-motion: reduce) { .hero__bg { animation: none; } }

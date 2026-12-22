@@ -25,11 +25,12 @@ class ContentController extends Controller
             'menu_pdf' => ['nullable', 'file', 'mimes:pdf', 'max:51200'],
             'cta_banner_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'grupos_hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'brand_logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $content = SiteContent::firstOrNew(['id' => 1]);
         $data = $request->only($content->getFillable());
-        unset($data['menu_pdf_path'], $data['cta_banner_image'], $data['grupos_hero_image']);
+        unset($data['menu_pdf_path'], $data['cta_banner_image'], $data['grupos_hero_image'], $data['brand_logo']);
 
         if ($request->hasFile('menu_pdf')) {
             $this->deleteMenuPdf($content->menu_pdf_path);
@@ -61,6 +62,14 @@ class ContentController extends Controller
         } elseif ($request->boolean('grupos_hero_image_remove')) {
             $this->deleteUploadedImage($content->grupos_hero_image, '/uploads/grupos/');
             $data['grupos_hero_image'] = null;
+        }
+
+        if ($request->hasFile('brand_logo')) {
+            $this->deleteUploadedImage($content->brand_logo, '/uploads/logo/');
+            $data['brand_logo'] = $this->storeImage($request->file('brand_logo'), 'logo');
+        } elseif ($request->boolean('brand_logo_remove')) {
+            $this->deleteUploadedImage($content->brand_logo, '/uploads/logo/');
+            $data['brand_logo'] = null;
         }
 
         $content->fill($data);

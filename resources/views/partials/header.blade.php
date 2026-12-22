@@ -1,6 +1,6 @@
 <header class="site-header" data-hero="true">
     <div class="container site-header__inner">
-        <a class="site-header__brand" href="/"><span class="site-header__brand-mark"><img src="/images/amaranta-logo.png" alt=""></span>Amaranta Gótico</a>
+        <a class="site-header__brand" href="/"><span class="site-header__brand-mark"><img src="{{ brand_logo() }}" alt=""></span>Amaranta Gótico</a>
         <input type="checkbox" id="nav-toggle" class="site-header__toggle" aria-label="Abrir menú">
         <label for="nav-toggle" class="site-header__burger" aria-label="Abrir menú">☰</label>
         <nav class="site-nav">

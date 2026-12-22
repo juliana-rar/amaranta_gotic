@@ -21,6 +21,23 @@ if (! function_exists('site_content')) {
     }
 }
 
+if (! function_exists('brand_logo')) {
+    /**
+     * Ruta del logotipo de marca: la imagen subida desde /admin/contenido
+     * (columna brand_logo) o, si no hay archivo válido, la de diseño.
+     */
+    function brand_logo(): string
+    {
+        $custom = (string) (site_content()->brand_logo ?? '');
+
+        if ($custom !== '' && is_file(public_path(ltrim($custom, '/')))) {
+            return $custom;
+        }
+
+        return '/images/amaranta-logo.png';
+    }
+}
+
 if (! function_exists('day_names')) {
     function day_names(): array
     {

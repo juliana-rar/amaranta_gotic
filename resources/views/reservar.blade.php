@@ -7,7 +7,6 @@
 <section data-reserve>
     <div class="container">
         <div data-head>
-            <span class="resv-kicker">UNA EXPERIENCIA EN EL GÓTICO</span>
             <h1>{{ t('reservar.title') }}</h1>
             <p>{{ t('reservar.intro') }}</p>
         </div>
@@ -48,7 +47,6 @@
                             <div data-panel-head>
                                 <span class="resv-panel__eyebrow">Paso 01 · Tus datos</span>
                                 <h2>¿Quién viene?</h2>
-                                <p class="resv-panel__lead">Solo necesitamos tus datos de contacto para localizarte y confirmarte la mesa.</p>
                             </div>
                             <div data-field>
                                 <label for="customer_name">Nombre y apellidos</label>
@@ -93,7 +91,6 @@
                             <div data-panel-head>
                                 <span class="resv-panel__eyebrow">Paso 02 · La fecha</span>
                                 <h2>¿Qué día?</h2>
-                                <p class="resv-panel__lead">Elige el día de tu visita: las fechas anteriores a hoy no están disponibles.</p>
                             </div>
                             <div data-field>
                                 <label for="date">Elige la fecha de tu visita</label>
@@ -114,7 +111,6 @@
                             <div data-panel-head>
                                 <span class="resv-panel__eyebrow">Paso 03 · La hora</span>
                                 <h2>¿A qué hora?</h2>
-                                <p class="resv-panel__lead">Selecciona la franja y la hora que mejor te vengan.</p>
                             </div>
                             <div data-picker>
                                 <label>
@@ -147,7 +143,6 @@
                             <div data-panel-head>
                                 <span class="resv-panel__eyebrow">Paso 04 · Revisión</span>
                                 <h2>Confirma tu reserva</h2>
-                                <p class="resv-panel__lead">Comprueba que todo esté bien antes de enviar la solicitud.</p>
                             </div>
                             <div data-summary>
                                 <div><span>Nombre</span><strong>{{ $data['customer_name'] }}</strong></div>

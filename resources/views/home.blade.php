@@ -72,9 +72,7 @@
                             </div>
                         </div>
                     </div>
-                    <span class="menu-band__index">0{{ $i }}</span>
                     <h3>{{ $site->{"category{$i}_title"} }}</h3>
-                    <p>{{ $site->{"category{$i}_description"} }}</p>
                 </article>
             @endforeach
         </div>
@@ -134,7 +132,6 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">{!! $service['icon'] !!}</svg>
                 </span>
                 <h3>{{ $service['title'] }}</h3>
-                <p>{{ $service['text'] }}</p>
             </article>
         @endforeach
     </div>
@@ -165,7 +162,6 @@
     <div class="home-map__canvas" data-leaflet-map data-lat="{{ $mapLat }}" data-lng="{{ $mapLng }}" data-href="{{ $mapLink }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel, 6"></div>
     <p class="map-caption">
         <strong>{{ preg_replace('/\s+/', ' ', trim((string) $site->location_address)) }}</strong>
-        <span>Pulsa el mapa para abrirlo en Google Maps</span>
     </p>
 </section>
 

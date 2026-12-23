@@ -42,6 +42,7 @@
     --site-header-h: 4.3rem;
     --serif: "Cormorant Garamond", Georgia, serif;
     --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --script: "Pinyon Script", cursive;
 }
 
 * { box-sizing: border-box; }
@@ -164,24 +165,25 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--copp
 .site-header__brand {
     display: inline-flex;
     align-items: center;
-    gap: .7rem;
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: .01em;
+    gap: .5rem;
+    font-family: var(--script);
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
     color: var(--paper);
     text-decoration: none;
     white-space: nowrap;
     transition: color .45s ease;
 }
-/* Logo tal cual, sin círculo ni marco: solo la imagen a la altura de la cabecera. */
+/* Logo tal cual, sin círculo ni marco: alineado con el título caligráfico. */
 .site-header__brand-mark {
     display: flex;
     align-items: center;
-    height: 2.1rem;
+    height: 2.3rem;
     flex: none;
 }
-.site-header__brand-mark img { height: 100%; width: auto; object-fit: contain; }
+.site-header__brand-mark img { height: 100%; width: auto; object-fit: contain; transform: translateY(-1px); }
 .site-header__toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .site-header__burger { font-size: 1.3rem; line-height: 1; cursor: pointer; transition: color .45s ease; }
 .site-header[data-hero="true"] .site-header__brand,
@@ -1418,4 +1420,57 @@ body[data-page="admin"] header nav > a[data-cta] { padding: .45rem 1rem; }
     body[data-page] *,
     body[data-page] *::before,
     body[data-page] *::after { transition-property: transform, opacity !important; }
+}
+
+/* ── Móvil: reserva completa a simple vista, sin bajar ──────────────────────
+   Se compactan la tarjeta y los campos para que toda la fase de datos (y el
+   resto de pasos) quepa en pantalla sin scroll. «Comensales», «Niños» y
+   «Sillas altas» van en una sola fila, en cajas estrechas y bajas con botones
+   +/- más pequeños. */
+@media (max-width: 760px) {
+    /* La cabecera es fija (68px): el formulario empieza justo debajo, sin
+       huecos de más para que quepa entero en la primera pantalla. */
+    body[data-page="reservar"] main > section { padding-top: calc(var(--site-header-h) + 6px); padding-bottom: 18px; }
+    .resv { --resv-nav-h: 55px; padding: 14px 14px 12px; }
+    .resv form > [data-steps] { margin-bottom: 14px; }
+    .resv form > [data-steps] > button { padding: 4px 4px 2px; }
+    .resv form > [data-steps] > button > span:first-child { width: 32px; height: 32px; font-size: .92rem; }
+    .resv form > [data-steps]::before, .resv form > [data-steps]::after { top: 20px; }
+    .resv [data-panels] { min-height: 0; }
+    .resv [data-success] { min-height: 0; padding-block: 22px; }
+    .resv [data-panel-head] { margin-bottom: 6px; }
+    .resv [data-panel-head] h2 { margin-top: 3px; font-size: 1.35rem; }
+    .resv-panel__lead { display: none; }
+    .resv [data-field] { gap: 4px; margin-bottom: 8px; }
+    .resv [data-field] > label { font-size: .6rem; letter-spacing: .1em; }
+    .resv [data-field] > input:not(.resv-calendar__native),
+    .resv [data-field] > textarea,
+    .resv [data-field] > select,
+    .resv-quantity { min-height: 40px; }
+    .resv [data-field] > input:not(.resv-calendar__native) { padding-block: 8px; }
+    .resv-contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .resv [data-field-group] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .resv [data-field-group] > [data-field] { min-width: 0; }
+    .resv [data-field-group] [data-field] > label { gap: 0; font-size: .52rem; letter-spacing: .02em; white-space: nowrap; }
+    .resv [data-field-group] [data-field] > label::before { display: none; }
+    .resv [data-field-group] .resv-quantity { min-height: 36px; }
+    .resv [data-field-group] .resv-quantity > input[type="number"] { min-height: 36px; padding: 4px 6px; font-size: 1.1rem; }
+    .resv [data-field-group] .resv-quantity__controls { gap: 2px; margin-right: 3px; padding-left: 3px; }
+    .resv [data-field-group] .resv-quantity__controls > button { width: 18px; height: 18px; font-size: .78rem; }
+    .resv [data-nav] { margin-top: 14px; padding-top: 10px; }
+    .resv [data-nav] .btn { min-height: 44px; padding-inline: 16px; font-size: .75rem; }
+    .resv form > .error { bottom: calc(var(--resv-nav-h) - 11px); font-size: .7rem; }
+}
+@media (max-width: 400px) {
+    .resv [data-field-group] { gap: 4px; }
+    .resv [data-field-group] .resv-quantity > input[type="number"] { padding-inline: 4px; font-size: 1rem; }
+    .resv [data-field-group] .resv-quantity__controls { gap: 2px; margin-right: 2px; padding-left: 2px; }
+    .resv [data-field-group] .resv-quantity__controls > button { width: 16px; height: 16px; font-size: .72rem; }
+    .resv-calendar__days { gap: 3px; grid-auto-rows: 32px; }
+    .resv-calendar__day, .resv-calendar__empty { aspect-ratio: auto; height: 32px; min-height: 0; }
+}
+@media (max-width: 340px) {
+    .resv-calendar { padding: 10px; }
+    .resv-calendar__days { grid-auto-rows: 28px; }
+    .resv-calendar__day, .resv-calendar__empty { height: 28px; font-size: .88rem; }
 }

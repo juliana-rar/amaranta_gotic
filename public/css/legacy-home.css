@@ -263,47 +263,19 @@ main > section { padding: 0; }
     25% { opacity: 1; }
     100% { opacity: 0; transform: translateX(130%); }
 }
-.menu-band__index {
-    display: block;
-    margin-top: clamp(1.1rem, 1.6vw, 1.5rem);
-    color: var(--color-primary);
-    font-family: var(--font-body);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: var(--tracking-widest);
-    transition: color 500ms var(--ease), transform 500ms var(--ease);
-}
-.menu-band__index::after {
-    content: '';
-    display: block;
-    width: 1.9rem;
-    height: 1px;
-    margin: .55rem auto 0;
-    background: linear-gradient(90deg, transparent, rgba(211, 138, 80, .75), transparent);
-    transition: width 500ms var(--ease);
-}
-.menu-band__item:hover .menu-band__index { color: var(--color-accent-light); transform: translateY(-2px); }
-.menu-band__item:hover .menu-band__index::after { width: 2.6rem; }
 .menu-band__item h3 {
     color: var(--color-on-dark);
-    font-family: var(--font-heading);
-    font-size: clamp(1.45rem, 1.15rem + .9vw, 1.95rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -.012em;
-    margin: .6rem 0 .45rem;
+    font-family: var(--script, 'Pinyon Script', cursive);
+    font-size: clamp(2rem, 1.55rem + 1.4vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: clamp(1.1rem, 1.6vw, 1.5rem) 0 0;
     transition: color 500ms var(--ease);
 }
 .menu-band__item:hover h3 { color: var(--color-accent-light); }
-.menu-band__item p {
-    color: var(--color-on-dark-muted);
-    font-size: var(--text-sm);
-    line-height: 1.65;
-    max-width: 34ch;
-    margin: 0 auto;
-}
 @media (prefers-reduced-motion: reduce) {
-    .menu-band__figure, .menu-band__figure::before, .menu-band__figure::after, .menu-band__arch, .menu-band__arch-inner::before, .menu-band__arch img, .menu-band__fallback, .menu-band__index, .menu-band__index::after, .menu-band__item h3 { transition: none; }
+    .menu-band__figure, .menu-band__figure::before, .menu-band__figure::after, .menu-band__arch, .menu-band__arch-inner::before, .menu-band__arch img, .menu-band__fallback, .menu-band__item h3 { transition: none; }
     .menu-band__item:hover .menu-band__figure { transform: none; }
     .menu-band__item:hover .menu-band__arch-inner::after { animation: none; }
     .menu-band__item:hover .menu-band__arch img { transform: none; }
@@ -663,16 +635,14 @@ main > section { padding: 0; }
     gap: var(--space-3);
     margin-bottom: clamp(1.75rem, 2.5vw + .5rem, 3rem);
 }
-/* Mismo estilo que el eyebrow «Menús de grupo» de la propia home: etiqueta
-   corta en cobre, Inter, mayúsculas y tracking amplio (sin cursiva). */
+/* Título de sección en Garamond, con el mismo tono cobre. */
 .features__title {
     margin: 0;
-    font-family: var(--font-body);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.01em;
     color: var(--color-primary);
 }
 /* Filete ornamental: las dos líneas se dibujan desde fuera hacia dentro y

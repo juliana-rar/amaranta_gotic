@@ -45,7 +45,6 @@
     <div class="location-map" data-leaflet-map data-lat="{{ $mapLat }}" data-lng="{{ $mapLng }}" data-href="{{ $mapLink }}" role="img" aria-label="Mapa de Amaranta Gótico en la Baixada de Sant Miquel, 6"></div>
     <p class="map-caption">
         <strong>{{ $mapAddress }}</strong>
-        <span>Pulsa el mapa para abrirlo en Google Maps</span>
     </p>
 </section>
 @endsection

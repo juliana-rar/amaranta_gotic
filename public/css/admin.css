@@ -2953,3 +2953,18 @@ html[data-admin-theme="light"] .adm-nav__item::after { background: #fffdfa; colo
 @media (prefers-reduced-motion: reduce) {
     :root { scroll-behavior: auto; }
 }
+
+/* Reseñas / Google import */
+.adm-stars { color: #e3b86a; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+.adm-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; color: var(--adm-muted); font: inherit; font-size: 12px; cursor: pointer; }
+.adm-toggle__dot { position: relative; width: 32px; height: 18px; border-radius: 999px; background: rgba(150,138,122,.28); border: 1px solid rgba(150,138,122,.35); transition: background .18s ease, border-color .18s ease; flex: 0 0 auto; }
+.adm-toggle__dot::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #d8cfc0; transition: transform .18s ease, background .18s ease; }
+.adm-toggle.is-on { color: #9fd3a9; }
+.adm-toggle.is-on .adm-toggle__dot { background: rgba(126,197,154,.22); border-color: rgba(126,197,154,.45); }
+.adm-toggle.is-on .adm-toggle__dot::after { transform: translateX(14px); background: #9fd3a9; }
+.adm-toggle__label { min-width: 18px; }
+.adm-kv { display: grid; gap: 8px; margin: 0; }
+.adm-kv > div { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+.adm-kv dt { color: var(--adm-muted); }
+.adm-kv dd { margin: 0; color: var(--adm-text); text-align: right; word-break: break-word; }
+.adm-hint code { font-size: 11px; padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.06); }

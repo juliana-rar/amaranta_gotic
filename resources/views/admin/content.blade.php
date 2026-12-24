@@ -61,6 +61,14 @@
                 'contact_phone' => ['Teléfono', 'text'], 'contact_email' => ['Email', 'text'], 'contact_instagram' => ['Instagram', 'text'],
             ],
         ],
+        'Google Maps / Reseñas' => [
+            'description' => 'Conecta tu ficha de Google para importar reseñas y enlazar la valoración.',
+            'icon' => 'star',
+            'fields' => [
+                'google_place_id' => ['Place ID de Google', 'text'],
+                'google_maps_url' => ['Enlace a tu ficha de Google Maps', 'text'],
+            ],
+        ],
     ];
 @endphp
 
@@ -126,7 +134,12 @@
                                 :label="$definition[0]"
                                 :type="$definition[1]"
                                 :value="$content->{$field}"
-                                :hint="str_ends_with($field, '_image') ? 'Ruta local (/images/…) o URL completa de la imagen.' : null"
+                                :hint="match(true) {
+                                    str_ends_with($field, '_image') => 'Ruta local (/images/...) o URL completa de la imagen.',
+                                    $field === 'google_place_id' => 'ID de tu ficha (empieza por ChIJ...). Consíguelo en el buscador de Place ID de Google.',
+                                    $field === 'google_maps_url' => 'Enlace a tu ficha (se completa automáticamente al importar).',
+                                    default => null,
+                                }"
                             />
                             @if(str_ends_with($field, '_image') && filled($content->{$field}))
                                 <div class="adm-field-preview">

@@ -26,6 +26,7 @@ class SiteContent extends Model
         'story_eyebrow', 'story_title', 'story_paragraph1', 'story_paragraph2', 'story_quote', 'story_quote_author',
         'location_address', 'location_hours',
         'contact_phone', 'contact_email', 'contact_instagram',
+        'google_place_id', 'google_maps_url', 'google_rating', 'google_rating_count',
     ];
 
     protected $attributes = [
@@ -47,5 +48,9 @@ class SiteContent extends Model
         'story_quote' => '', 'story_quote_author' => '',
         'location_address' => '', 'location_hours' => '',
         'contact_phone' => '', 'contact_email' => '', 'contact_instagram' => '',
+        'google_place_id' => null,
+        'google_maps_url' => null,
+        'google_rating' => null,
+        'google_rating_count' => null,
     ];
 }

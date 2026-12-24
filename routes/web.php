@@ -88,6 +88,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
     Route::get('/testimonios', [TestimonialController::class, 'index'])->middleware('admin.permission:testimonials')->name('admin.testimonials');
     Route::post('/testimonios', [TestimonialController::class, 'store'])->middleware('admin.permission:testimonials')->name('admin.testimonials.store');
+    Route::post('/testimonios/importar-google', [TestimonialController::class, 'import'])->middleware('admin.permission:testimonials')->name('admin.testimonials.import');
+    Route::patch('/testimonios/{testimonial}/visibilidad', [TestimonialController::class, 'toggle'])->middleware('admin.permission:testimonials')->name('admin.testimonials.toggle');
     Route::delete('/testimonios/{testimonial}', [TestimonialController::class, 'destroy'])->middleware('admin.permission:testimonials')->name('admin.testimonials.destroy');
 
     Route::get('/horarios', [HourController::class, 'edit'])->middleware('admin.permission:hours')->name('admin.hours');

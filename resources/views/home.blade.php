@@ -226,6 +226,21 @@
         <div class="container">
             <div class="section-head reveal" data-align="center">
                 <span class="eyebrow">{{ t('home.testimonials.eyebrow') }}</span>
+                @if(filled($site->google_rating) || filled($site->google_maps_url))
+                    <p class="testimonial-source">
+                        @if(filled($site->google_rating))
+                            <strong class="testimonial-source__score">{{ number_format((float) $site->google_rating, 1, ',', '.') }} ★</strong>
+                            @if(filled($site->google_rating_count))<span>{{ $site->google_rating_count }} opiniones en</span>@else<span>en</span>@endif
+                        @else
+                            <span>Opiniones de</span>
+                        @endif
+                        @if(filled($site->google_maps_url))
+                            <a href="{{ $site->google_maps_url }}" target="_blank" rel="noopener">Google Maps</a>
+                        @else
+                            <span>Google Maps</span>
+                        @endif
+                    </p>
+                @endif
             </div>
         </div>
         <div class="testimonial-viewport">
@@ -233,11 +248,18 @@
                 <div class="testimonial-group">
                     @foreach($testimonials as $testimonial)
                         <article class="testimonial-card">
-                            <div class="testimonial-card__stars">★★★★★</div>
+                            <div class="testimonial-card__stars" aria-label="{{ $testimonial->rating ?? 5 }} de 5 estrellas">{{ str_repeat('★', $testimonial->rating ?? 5) }}</div>
                             <p class="testimonial-card__quote">“{{ $testimonial->quote }}”</p>
                             <p class="testimonial-card__author">
-                                <span class="testimonial-card__avatar">{{ mb_substr($testimonial->author_name, 0, 1) }}</span>
+                                @if($testimonial->author_avatar)
+                                    <img class="testimonial-card__avatar" src="{{ $testimonial->author_avatar }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                                @else
+                                    <span class="testimonial-card__avatar">{{ mb_substr($testimonial->author_name, 0, 1) }}</span>
+                                @endif
                                 {{ $testimonial->author_name }}
+                                @if($testimonial->source === 'google')
+                                    <span class="testimonial-card__source">Google</span>
+                                @endif
                             </p>
                         </article>
                     @endforeach

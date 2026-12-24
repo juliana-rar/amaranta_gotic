@@ -13,7 +13,7 @@ class HomeController extends Controller
     {
         return view('home', [
             'dishes' => Dish::where('show_on_home', true)->orderBy('display_order')->get(),
-            'testimonials' => Testimonial::orderBy('display_order')->get(),
+            'testimonials' => Testimonial::visible()->orderBy('display_order')->orderByDesc('published_at')->get(),
             'gallery' => GalleryImage::orderBy('display_order')->get(),
         ]);
     }

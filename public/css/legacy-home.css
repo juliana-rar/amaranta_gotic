@@ -1141,9 +1141,26 @@ main > section { padding: 0; }
     align-items: center;
     justify-content: center;
     border: 1px solid var(--color-border);
+    background: var(--color-surface);
     color: var(--color-primary);
     font-weight: 700;
+    flex: 0 0 auto;
 }
+img.testimonial-card__avatar { object-fit: cover; }
+.testimonial-card__source {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: 2px 7px;
+}
+.testimonial-source { margin: .6rem 0 0; font-size: .85rem; color: var(--color-muted); }
+.testimonial-source__score { color: var(--color-primary); margin-right: .35rem; }
+.testimonial-source a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
     .testimonial-track { animation: none; transform: none; }
 }
